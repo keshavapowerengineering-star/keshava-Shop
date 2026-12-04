@@ -310,3 +310,35 @@ export async function saveIrn(_: FormState, f: FormData): Promise<FormState> {
   revalidatePath(`/admin/orders/${id}`);
   return { ok: "Saved." };
 }
+
+/** Set a discount off the list price for a brand, on all products or one category / sub-category / product.
+ *  The list price is kept as the struck-through price (mrp); the shop price becomes list x (1 - %). 0% removes the discount. */
+export async function applyDiscount(_: FormState, f: FormData): Promise<FormState> {
+  await requireStaff();
+  const db = adminClient();
+  const brand = str(f, "brand", 80), scope = str(f, "scope", 100), pct = Number(str(f, "pct", 6));
+  if (!(pct >= 0 && pct < 95)) return { error: "Discount must be between 0 and 95%." };
+  let ids: string[] | null = null;
+  if (scope && scope !== "all") {
+    const [kind, id] = scope.split(":");
+    const col = kind === "cat" ? "category_id" : kind === "sub" ? "subcategory_id" : "id";
+    const { data } = await db.from("products").select("id").eq(col, id);
+    ids = (data || []).map((p) => p.id);
+    if (!ids.length) return { error: "No products in that selection." };
+  }
+  let q = db.from("list_prices").select("id,product_id,option,brand,price,mrp").eq("brand", brand);
+  if (ids) q = q.in("product_id", ids);
+  const { data: rows, error } = await q;
+  if (error) return { error: error.message };
+  if (!rows?.length) return { error: `No list prices for ${brand || "“any brand”"} in that selection.` };
+  const upd = rows.map((r) => {
+    const list = Number(r.mrp ?? r.price);
+    return pct === 0
+      ? { product_id: r.product_id, option: r.option, brand: r.brand, price: list, mrp: null }
+      : { product_id: r.product_id, option: r.option, brand: r.brand, price: Math.round(list * (1 - pct / 100) * 100) / 100, mrp: list };
+  });
+  const { error: e2 } = await db.from("list_prices").upsert(upd, { onConflict: "product_id,option,brand" });
+  if (e2) return { error: e2.message };
+  revalidatePath("/admin/prices");
+  return { ok: pct === 0 ? `Discount removed from ${upd.length} price(s); list price applies.` : `${pct}% off list now applies to ${upd.length} price(s). The list price shows struck through.` };
+}

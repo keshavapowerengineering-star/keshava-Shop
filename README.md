@@ -61,7 +61,10 @@ After that, staff can give other users admin access from Admin → Customers →
 ### 5. Load prices and brands
 - **Polycab price list (ready):** SQL editor → run `supabase/data/polycab_2026_12.sql`. It loads 746 Polycab prices
   (lists no. 8 w.e.f. 1 Dec 2026 and no. 6 w.e.f. 24 Oct 2026) onto 21 cable products, adds 14 new cable products and two
-  sub-categories (data & CCTV cables; submersible, welding & service cables). Prices are treated as before GST. The same
+  sub-categories (data & CCTV cables; submersible, welding & service cables). Prices are treated as before GST.
+  Shop prices are the list less Keshava's discount (44% house wire; 54% flexible, control, instrumentation, screened
+  and BMS; 40% armoured LT/HT and data/special cables), with the list price shown struck through. Change a discount
+  any time in Admin → List prices → “Discount off list”. The same
   prices are in `data/polycab_2026_12.csv` for checking. For a new Polycab list, update the figures in
   `scripts/pricelists/polycab_2026_12.py`, run it, and run the new SQL.
 - **List prices** (everyone sees them, shown with GST added): Admin → List prices. Fill the grid, or open
