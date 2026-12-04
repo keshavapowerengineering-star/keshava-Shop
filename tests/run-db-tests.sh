@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs the schema + seed + row-level-security checks on a throwaway local Postgres database.
+# Usage: PGURL=postgres://postgres@localhost:5432 sh tests/run-db-tests.sh     (NEVER point this at the live Supabase database)
+set -e
+: "${PGURL:?Set PGURL to a local Postgres server, e.g. postgres://postgres@localhost:5432}"
+cd "$(dirname "$0")/.."
+psql "$PGURL/postgres" -v ON_ERROR_STOP=1 -q -c "drop database if exists kp_shop_test" -c "create database kp_shop_test"
+for f in tests/supabase_stub.sql supabase/migrations/0001_init.sql supabase/seed.sql tests/rls_test.sql; do
+  psql "$PGURL/kp_shop_test" -v ON_ERROR_STOP=1 -q -f "$f" > /dev/null
+done
+echo "Database tests passed."

@@ -1,0 +1,8 @@
+# shop.keshavapower.in -- separate Netlify site from keshavapower.in.
+# Netlify detects Next.js and uses its Next.js runtime automatically.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

@@ -1,0 +1,111 @@
+# shop.keshavapower.in — Keshava Industrial Supplies
+
+B2B shop for Keshava Power and Engineering Pvt. Ltd., Cuttack. Next.js app on Netlify, data in Supabase
+(Postgres + login + file storage), payments through Cashfree (**test mode until the owner switches to live**).
+
+The main site **keshavapower.in stays in its own repo** (`keshava-website`) and is not changed by this project.
+Until you move the `shop.keshavapower.in` domain to this app (step 6 below), the old static shop stays live.
+
+## What it does
+
+| For customers | For Keshava staff (`/admin`) |
+|---|---|
+| Browse 87 product types on the same URLs as before (`/switchgear`, `/p/mccb`, …) | Approve company accounts after checking the GSTIN |
+| Quote list + RFQ form with BOQ upload (8 MB) and WhatsApp, open to anyone | Set prices per company, per product and per rating / size; copy a price list with a ± % |
+| Business account: company, GSTIN, several users per company (owner invites colleagues) | Answer RFQs: build a quote from catalogue lines or free text, send it to the customer's account, download a quotation PDF, WhatsApp the customer |
+| After approval: their own prices, everyone else sees “price on request” | Orders: status, delivery update, mark bank-transfer / credit payments paid |
+| Cart, checkout (delivery address, PO number), pay online (UPI / card / netbanking), bank transfer, or on credit if allowed | Issue the GST invoice (gap-free numbers per financial year: `KIS/2026-27/0001`), record IRN if e-invoicing applies |
+| Accept a quote and order it in one step | Add / edit / hide products, HSN, GST rate, sizes, picture |
+| Order history, re-order at today's prices, download GST invoice PDF | Dashboard of what needs doing today |
+
+No brand names or logos and no reviews are shown. Prices are never in the public pages: they are fetched per customer after login.
+
+## Cost
+
+Netlify free tier + Supabase free tier = ₹0 a month to start. Cashfree: no setup or annual fee. Its new-merchant offer
+(checked Dec 2026) waives the platform fee on the first ₹20 lakh until 31 Mar 2027, then 1.95% + GST per online payment.
+Bank transfers and credit orders cost nothing.
+Note: a free Supabase project **pauses after 7 days without any visits**. If that happens, the catalogue pages keep
+working from the bundled copy, but logins and orders need the project resumed from the Supabase dashboard (or move to the paid plan).
+
+## Setting it up (one time, about an hour)
+
+### 1. Supabase
+1. Create a project at supabase.com (region: Mumbai).
+2. SQL editor → paste and run `supabase/migrations/0001_init.sql`, then `supabase/seed.sql` (the 87 products).
+3. Authentication → URL configuration: Site URL `https://shop.keshavapower.in`; add redirect URL `https://shop.keshavapower.in/auth/callback`
+   (and your Netlify preview address while testing, e.g. `https://keshava-shop.netlify.app/auth/callback`).
+4. Authentication → Email: keep “Confirm email” on. For more than a few sign-ups a day, set up custom SMTP (the built-in sender is rate-limited).
+5. Project settings → API: copy the URL, the `anon` key and the `service_role` key.
+
+### 2. Netlify (a **new** site, separate from keshavapower.in)
+1. Add new site → Import from GitHub → `keshavapowerengineering-star/keshava-shop`, branch `main`. Build settings come from `netlify.toml`.
+2. Site configuration → Environment variables: everything in `.env.example`
+   (`NEXT_PUBLIC_SITE_URL`, the three Supabase values, `SITE_EMAIL`, the Cashfree **test** keys with `CASHFREE_ENV=sandbox`).
+   Optional: `BANK_DETAILS` (shown to bank-transfer customers, line breaks allowed), `RESEND_API_KEY` + `ALERT_EMAIL_TO` for email alerts on new RFQs, companies and orders.
+3. Deploy. Test on the `*.netlify.app` address first (set `NEXT_PUBLIC_SITE_URL` to that address while testing).
+
+### 3. Cashfree (test mode)
+1. Sign up at cashfree.com → Payment Gateway. The **Sandbox / Test** environment works before KYC.
+2. Developers → API keys (Test): put the App ID in `CASHFREE_CLIENT_ID` and the secret in `CASHFREE_CLIENT_SECRET`.
+3. Developers → Webhooks (Test): add `https://shop.keshavapower.in/api/cashfree/webhook` (payment events).
+4. Whitelist the shop domain if Cashfree asks (Developers → Whitelisting).
+
+### 4. Make yourself admin
+Sign up on the shop with your own email, then in the Supabase SQL editor:
+```sql
+update profiles set is_staff = true where email = 'you@example.com';
+```
+After that, staff can give other users admin access from Admin → Customers → (company) → Users.
+
+### 5. Check the HSN codes
+Every product has a **suggested** HSN code (`scripts/export_catalog.py`) and 18% GST. Have your CA confirm them in
+Admin → Products before issuing real invoices. The invoice button refuses lines without an HSN.
+
+### 6. Go live on shop.keshavapower.in
+1. On the **old** Netlify site (keshavapower.in): Domain management → remove the `shop.keshavapower.in` alias.
+2. On the **new** site: Domain management → add `shop.keshavapower.in`. DNS stays the same if it is a Netlify DNS / CNAME to Netlify.
+3. Set `NEXT_PUBLIC_SITE_URL=https://shop.keshavapower.in` and redeploy.
+   Product and category URLs are unchanged, and saved quote lists in visitors' browsers carry over.
+   The links from keshavapower.in to the shop keep working.
+
+### 7. Live payments (owner only)
+When Cashfree KYC is approved: switch Cashfree to Production, then in Netlify set `CASHFREE_ENV=production` and enter the **production**
+App ID and secret yourself, add the production webhook, and redeploy. The admin header shows “Cashfree: TEST mode” or “LIVE”.
+
+## Test checklist (on the Netlify test address, Cashfree sandbox)
+1. Sign up as a buyer → confirm email → add company with a GSTIN (try a wrong check digit: it must be refused).
+2. As admin: approve the company, give it prices for a few products (one “any size”, one per size).
+3. As buyer: product page shows the price; anonymous browser shows “Price on request”. Add to cart, change quantity, checkout to an Odisha address (CGST + SGST) and to another state (IGST).
+4. Pay online with Cashfree's sandbox test UPI / card details (cashfree.com/docs → Test data). The order turns Paid; check the webhook also arrives.
+5. Place a bank-transfer order; as admin mark it paid, set Confirmed → Dispatched with a delivery note; issue the invoice; download it as buyer.
+6. Re-order a past order. Invite a colleague; log in as them; they see the same orders and prices.
+7. Send an RFQ with an 8 MB PDF while logged out; as admin open the BOQ, build a quote, download the PDF. Send another RFQ logged in; send the quote to the account; accept it as the buyer.
+
+## Developing
+```sh
+npm install
+cp .env.example .env.local      # fill in a Supabase test project
+npm run dev                     # http://localhost:3000
+npm test                        # GST, GSTIN, invoice/quotation PDF, Cashfree signature
+PGURL=postgres://postgres@localhost:5432 sh tests/run-db-tests.sh   # schema + row-level security, on a LOCAL throwaway Postgres
+```
+Without Supabase settings the catalogue still renders from `data/catalog.json` (logins and ordering are off).
+
+### Updating the catalogue from the old site
+`python3 -I scripts/export_catalog.py ../keshava-website` re-exports `data/catalog.json` and `supabase/seed.sql`
+from `shopgen.py`. Re-running the seed updates names and specs but keeps prices and admin changes to HSN, GST and visibility.
+From now on, the admin area is the place to edit products.
+
+## How it is built
+- `app/` Next.js pages. Catalogue pages are static and refreshed every 5 minutes; prices load per customer from `/api/prices`.
+- `lib/gst.ts` GSTIN check digit, CGST/SGST vs IGST by place of supply (delivery state), paise rounding. `lib/invoice-pdf.ts` invoice and quotation PDFs.
+- `lib/cashfree.ts` Cashfree PG API (orders, status, webhook signature). Payment status is always re-read from Cashfree; the browser and webhook body are not trusted.
+- `supabase/migrations/0001_init.sql` tables, row-level security (browser can only read its own company's data; all writes go through the server), invoice numbering.
+- Security: no secrets in the repo; service-role key and Cashfree secret are server-only environment variables.
+
+## Not done yet / for later
+- Accounting link (Tally or Zoho Books): orders and invoices are in the database, ready for a CSV / Zoho sync when you choose.
+- E-invoice IRN generation is manual (field provided). E-way bills are made outside the shop.
+- Emails to customers (order confirmed, quote sent) need an email provider; staff alerts are already supported via Resend.
+- Terms of sale page is a draft for your lawyer.

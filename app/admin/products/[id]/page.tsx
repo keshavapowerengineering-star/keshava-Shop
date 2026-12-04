@@ -1,0 +1,47 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { adminClient } from "@/lib/supabase/server";
+import { ActionForm, Submit } from "@/components/form";
+import { Icon } from "@/components/product-card";
+import { saveProduct } from "@/app/actions/admin";
+
+const GST = [0, 0.25, 3, 5, 12, 18, 28, 40];
+
+export default async function EditProduct({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> }) {
+  const { id } = await params; const { saved } = await searchParams;
+  const db = adminClient();
+  const isNew = id === "new";
+  const [{ data: p }, { data: subs }, { data: cats }, { data: all }] = await Promise.all([
+    isNew ? Promise.resolve({ data: null }) : db.from("products").select("*").eq("id", id).maybeSingle(),
+    db.from("subcategories").select("id,name,category_id").order("sort"),
+    db.from("categories").select("id,name").order("sort"),
+    db.from("products").select("id,name").order("name"),
+  ]);
+  if (!isNew && !p) notFound();
+  const specs = ((p?.specs as [string, string][]) || []).map(([k, v]) => `${k}: ${v}`).join("\n");
+  return (
+    <section className="sec narrow-inner">
+      <nav className="crumbs flat"><Link href="/admin/products">Products</Link><span>/</span><b>{isNew ? "New" : p!.name}</b></nav>
+      <div className="sec-head"><h1>{isNew ? "Add a product" : p!.name}</h1>{!isNew && <p><Link href={`/p/${p!.id}`} target="_blank">View in shop ↗</Link></p>}</div>
+      {saved && <p className="notice okm">Saved.</p>}
+      <ActionForm action={saveProduct} className="scope">
+        <input type="hidden" name="is_new" value={isNew ? "1" : "0"} /><input type="hidden" name="orig_id" value={p?.id || ""} />
+        <div className="row2"><div className="field"><label htmlFor="id">Code (used in the web address /p/…)</label><input id="id" name="id" defaultValue={p?.id} readOnly={!isNew} required pattern="[a-z0-9][a-z0-9-]{1,60}" /></div>
+          <div className="field"><label htmlFor="sub">Sub-category</label><select id="sub" name="subcategory_id" defaultValue={p?.subcategory_id}>{cats?.map((c) => <optgroup key={c.id} label={c.name}>{subs?.filter((s) => s.category_id === c.id).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</optgroup>)}</select></div></div>
+        <div className="field"><label htmlFor="nm">Name</label><input id="nm" name="name" defaultValue={p?.name} required /></div>
+        <div className="field"><label htmlFor="sh">One-line description</label><input id="sh" name="short" defaultValue={p?.short} /></div>
+        <div className="field"><label htmlFor="sp">Specifications, one per line as “Label: value”</label><textarea id="sp" name="specs" rows={6} defaultValue={specs} /></div>
+        <div className="field"><label htmlFor="op">Ratings / sizes a buyer can choose, one per line (prices can be set per size)</label><textarea id="op" name="options" rows={5} defaultValue={((p?.options as string[]) || []).join("\n")} /></div>
+        <div className="row2"><div className="field"><label htmlFor="un">Unit</label><input id="un" name="unit" defaultValue={p?.unit || "nos"} list="units" /><datalist id="units">{["nos", "m", "set", "coil", "pair", "pkt", "bag", "job", "kg", "lot"].map((u) => <option key={u} value={u} />)}</datalist></div>
+          <div className="field"><label htmlFor="so">Order in list</label><input id="so" name="sort" type="number" defaultValue={p?.sort ?? 0} /></div></div>
+        <div className="row2"><div className="field"><label htmlFor="hs">HSN / SAC (4, 6 or 8 digits)</label><input id="hs" name="hsn" defaultValue={p?.hsn} inputMode="numeric" /></div>
+          <div className="field"><label htmlFor="gs">GST rate</label><select id="gs" name="gst_rate" defaultValue={String(Number(p?.gst_rate ?? 18))}>{GST.map((g) => <option key={g} value={g}>{g}%</option>)}</select></div></div>
+        <div className="field"><label htmlFor="ic">Picture: {p?.icon_svg ? <span className="mini-ic"><Icon svg={p.icon_svg} /></span> : "none yet"} — use the same line drawing as…</label>
+          <select id="ic" name="icon_from" defaultValue=""><option value="">{isNew ? "(choose a similar product)" : "(keep current picture)"}</option>{all?.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></div>
+        <div className="field chk"><label><input type="checkbox" name="active" defaultChecked={p?.active ?? true} /> Shown in the shop</label><label><input type="checkbox" name="popular" defaultChecked={p?.popular ?? false} /> Show under “Popular products”</label></div>
+        <Submit>Save product</Submit>
+        <p className="note">No brand names or logos unless Keshava is an authorised dealer for that brand.</p>
+      </ActionForm>
+    </section>
+  );
+}

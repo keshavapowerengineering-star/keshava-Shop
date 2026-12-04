@@ -1,0 +1,90 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { validateGSTIN, priceLines, financialYear, r2 } from "../lib/gst";
+import { amountInWords } from "../lib/money";
+import { cfVerifyWebhook, cfOrderIdFor } from "../lib/cashfree";
+import { invoicePdf, pdfSafe } from "../lib/invoice-pdf";
+
+test("GSTIN: Keshava's own GSTIN is valid", () => {
+  const r = validateGSTIN("21aamck1936a1z1");
+  assert.equal(r.ok, true);
+  if (r.ok) { assert.equal(r.gstin, "21AAMCK1936A1Z1"); assert.equal(r.stateCode, "21"); }
+});
+test("GSTIN: wrong check digit, bad state and bad format are refused", () => {
+  assert.equal(validateGSTIN("21AAMCK1936A1Z2").ok, false);
+  assert.equal(validateGSTIN("99AAMCK1936A1Z1").ok, false);
+  assert.equal(validateGSTIN("21AAMCK1936").ok, false);
+});
+
+test("GST: intra-state (Odisha) splits CGST + SGST", () => {
+  const { lines, totals } = priceLines([{ qty: 3, rate: 1234.56, gst_rate: 18 }, { qty: 10, rate: 85.5, gst_rate: 18 }], "21");
+  assert.equal(lines[0].taxable, 3703.68);
+  assert.equal(totals.subtotal, 4558.68);
+  assert.equal(totals.cgst, totals.sgst);
+  assert.equal(totals.igst, 0);
+  assert.equal(totals.total, r2(totals.subtotal + totals.cgst + totals.sgst));
+  assert.equal(totals.intraState, true);
+});
+test("GST: inter-state is IGST only", () => {
+  const { totals } = priceLines([{ qty: 2, rate: 100, gst_rate: 18 }, { qty: 1, rate: 50, gst_rate: 5 }], "20");
+  assert.deepEqual([totals.subtotal, totals.cgst, totals.sgst, totals.igst, totals.total], [250, 0, 0, 38.5, 288.5]);
+});
+test("GST: fractional quantities (cable metres) round to paise", () => {
+  const { lines } = priceLines([{ qty: 12.5, rate: 333.33, gst_rate: 18 }], "21");
+  assert.equal(lines[0].taxable, 4166.63);
+  assert.equal(lines[0].tax, 750);
+});
+
+test("Financial year runs April-March in IST", () => {
+  assert.equal(financialYear(new Date("2026-12-04T10:00:00Z")), "2026-27");
+  assert.equal(financialYear(new Date("2027-03-31T19:00:00Z")), "2027-28"); // 00:30 on 1 Apr 2027 IST
+  assert.equal(financialYear(new Date("2027-03-31T10:00:00Z")), "2026-27");
+});
+
+test("Amount in words (Indian system)", () => {
+  assert.equal(amountInWords(123456.5), "Rupees One Lakh Twenty Three Thousand Four Hundred Fifty Six and Fifty Paise Only");
+  assert.equal(amountInWords(10000000), "Rupees One Crore Only");
+  assert.equal(amountInWords(118), "Rupees One Hundred Eighteen Only");
+});
+
+test("Cashfree webhook signature", () => {
+  const body = '{"type":"PAYMENT_SUCCESS_WEBHOOK"}', ts = "1733300000000", secret = "testsecret";
+  const sig = createHmac("sha256", secret).update(ts + body).digest("base64");
+  assert.equal(cfVerifyWebhook(body, ts, sig, secret), true);
+  const dotted = createHmac("sha256", secret).update(ts + "." + body).digest("base64");
+  assert.equal(cfVerifyWebhook(body, ts, dotted, secret), true);
+  assert.equal(cfVerifyWebhook(body + " ", ts, sig, secret), false);
+  assert.equal(cfVerifyWebhook(body, ts, sig, "other"), false);
+  assert.equal(cfVerifyWebhook(body, null, sig, secret), false);
+});
+test("Cashfree order id is valid", () => {
+  const id = cfOrderIdFor("KO-00012", 2);
+  assert.match(id, /^[A-Za-z0-9_-]{3,45}$/);
+});
+
+test("PDF text sanitising", () => {
+  assert.equal(pdfSafe("CO₂ 0–10 kg/cm² ₹5"), "CO2 0–10 kg/cm2 Rs.5");
+});
+
+test("Invoice PDF builds, with many lines over several pages", async () => {
+  const lines = Array.from({ length: 40 }, (_, i) => ({ name: i % 7 ? "LT XLPE armoured cable, aluminium" : "Moulded case circuit breaker (MCCB) with a long description that wraps onto a second line",
+    option: "3.5C x 95 sq mm", hsn: "8544", qty: 100 + i, unit: "m", rate: 512.4, gst_rate: 18, taxable: r2((100 + i) * 512.4), tax: r2((100 + i) * 512.4 * 0.18) }));
+  const sub = r2(lines.reduce((a, l) => a + l.taxable, 0)), tax = r2(lines.reduce((a, l) => a + l.tax, 0));
+  const party = { name: "Alpha Steel Pvt Ltd", gstin: "21AAMCK1936A1Z1", address: "Plot 12, Industrial Estate", city: "Kalinganagar", state_code: "21", pincode: "755026", contact_name: "Stores", phone: "9000000000" };
+  const pdf = await invoicePdf({ number: "KIS/2026-27/0001", date: new Date(), orderNumber: "KO-00001", poNumber: "PO/123", paymentNote: "Paid online",
+    billTo: party, shipTo: party, placeOfSupply: "21", lines, subtotal: sub, cgst: r2(tax / 2), sgst: r2(tax / 2), igst: 0, total: r2(sub + tax) });
+  assert.ok(pdf.length > 3000);
+  writeFileSync("/tmp/invoice-test.pdf", pdf);
+});
+
+test("Quotation PDF for a visitor without an account (no address, no GSTIN)", async () => {
+  const party = { name: "Ravi Traders", address: "Paradip", city: "", state_code: "", pincode: "", contact_name: "Ravi", phone: "9000000000" };
+  const pdf = await invoicePdf({ kind: "quote", number: "KQ-00001", date: new Date(), orderNumber: "", poNumber: "RFQ-00001", paymentNote: "",
+    validUntil: "2027-01-03", delivery: "7-10 days from PO", notes: "Make: as per your specification.", billTo: party, shipTo: party, placeOfSupply: "21",
+    lines: [{ name: "LED flood light", option: "200 W", hsn: "9405", qty: 10, unit: "nos", rate: 4200, gst_rate: 18, taxable: 42000, tax: 7560 }],
+    subtotal: 42000, cgst: 3780, sgst: 3780, igst: 0, total: 49560 });
+  assert.ok(pdf.length > 2000);
+  writeFileSync("/tmp/quote-test.pdf", pdf);
+});

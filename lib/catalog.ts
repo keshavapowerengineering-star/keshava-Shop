@@ -1,0 +1,57 @@
+import "server-only";
+import { unstable_cache } from "next/cache";
+import { publicClient } from "./supabase/server";
+import type { Category, Product, Subcategory } from "./types";
+import bundled from "@/data/catalog.json";
+
+export type Catalog = { categories: Category[]; subcategories: Subcategory[]; products: Product[] };
+
+type Bundled = { categories: { id: string; name: string; blurb: string; sort: number; art: string }[]; subcategories: Subcategory[];
+  products: { id: string; category_id: string; subcategory_id: string; name: string; short: string; specs: [string, string][]; options: string[]; unit: string; icon: string; hsn: string; gst_rate: number; sort: number; popular: boolean }[];
+  icons: Record<string, string> };
+
+/** The catalogue as exported from shopgen.py, bundled with the app. Used only if the database cannot be reached
+ *  (e.g. a paused free-tier project or a build without database access), so product pages never go blank. */
+export function bundledCatalog(): Catalog {
+  const b = bundled as unknown as Bundled;
+  return {
+    categories: b.categories.map(({ art, ...c }) => ({ ...c, art_svg: art })),
+    subcategories: b.subcategories,
+    products: b.products.map(({ icon, ...p }) => ({ ...p, icon_svg: b.icons[icon] || b.icons.tag, active: true })),
+  };
+}
+
+/** Whole public catalogue (about 90 rows), cached for 5 minutes and refreshed when admin edits products. */
+export const getCatalog = unstable_cache(async (): Promise<Catalog> => {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return bundledCatalog();
+  try { return await loadFromDb(); }
+  catch (e) { console.error("Catalogue from database failed, using bundled copy:", (e as Error).message); return bundledCatalog(); }
+}, ["catalog"], { revalidate: 300, tags: ["catalog"] });
+
+async function loadFromDb(): Promise<Catalog> {
+  const sb = publicClient();
+  const [c, s, p] = await Promise.all([
+    sb.from("categories").select("*").order("sort"),
+    sb.from("subcategories").select("*").order("sort"),
+    sb.from("products").select("id,category_id,subcategory_id,name,short,specs,options,unit,icon_svg,hsn,gst_rate,sort,popular,active").eq("active", true).order("sort"),
+  ]);
+  if (c.error || s.error || p.error) throw new Error("Could not load catalogue: " + (c.error || s.error || p.error)?.message);
+  if (!p.data?.length) throw new Error("no products in database (has supabase/seed.sql been run?)");
+  return { categories: c.data as Category[], subcategories: s.data as Subcategory[], products: p.data as Product[] };
+}
+
+export function searchProducts(products: Product[], q: string): Product[] {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const scored = products.map((p) => {
+    const hay = [p.name, p.short, p.unit, ...p.options, ...p.specs.flat()].join(" ").toLowerCase();
+    const name = p.name.toLowerCase();
+    let score = 0;
+    for (const w of words) {
+      if (!hay.includes(w)) return { p, score: -1 };
+      score += name.includes(w) ? 3 : 1;
+    }
+    return { p, score };
+  });
+  return scored.filter((x) => x.score > 0).sort((a, b) => b.score - a.score).map((x) => x.p);
+}
