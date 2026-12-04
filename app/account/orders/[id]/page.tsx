@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { requireMe } from "@/lib/auth";
+import { canBuy, requireMe } from "@/lib/auth";
 import { adminClient } from "@/lib/supabase/server";
 import { ORDER_STATUS_LABEL, PAYMENT_LABEL, type OrderStatus } from "@/lib/types";
 import { AccountNav, StatusPill } from "@/components/account-nav";
@@ -26,7 +26,7 @@ export default async function OrderPage({ params, searchParams }: Props) {
     db.from("invoices").select("number,issued_at").eq("order_id", id).maybeSingle(),
   ]);
   const bank = process.env.BANK_DETAILS;
-  const canBuy = me.company.status === "approved";
+  const reorderOk = canBuy(me.company);
   return (
     <main id="main"><AccountNav me={me} cur="/account/orders" />
       <section className="sec">
@@ -38,7 +38,7 @@ export default async function OrderPage({ params, searchParams }: Props) {
         <div className="hero-cta">
           {o.payment_method === "online" && o.payment_status !== "paid" && o.status !== "cancelled" && <Link className="btn solid" href={`/pay/${o.id}`}>Pay now <span className="ar">→</span></Link>}
           {inv && <a className="btn solid" href={`/api/invoice/${o.id}`}>Download GST invoice {inv.number} <span className="ar">↓</span></a>}
-          {canBuy && <form action={reorder}><input type="hidden" name="order_id" value={o.id} /><Submit className="btn">Order these again</Submit></form>}
+          {reorderOk && <form action={reorder}><input type="hidden" name="order_id" value={o.id} /><Submit className="btn">Order these again</Submit></form>}
           {o.status === "pending_payment" && o.payment_status === "unpaid" && <form action={cancelOrder}><input type="hidden" name="order_id" value={o.id} /><Submit className="btn" confirm="Cancel this order?">Cancel order</Submit></form>}
         </div>
         {o.payment_method === "bank_transfer" && o.payment_status !== "paid" && <div className="callout"><h3>Bank transfer</h3><p>{bank ? <span style={{ whiteSpace: "pre-line" }}>{bank}</span> : "We will send our bank details with the order confirmation."}<br />Please quote <b>{o.number}</b> as the payment reference.</p></div>}

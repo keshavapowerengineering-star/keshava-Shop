@@ -92,4 +92,18 @@ do $$ begin
   exception when insufficient_privilege then null; end;
 end $$;
 reset role;
+-- list prices are public; brand-specific account prices
+insert into list_prices (product_id,option,brand,price,mrp) values ('mccb','','',6000,7500),('mccb','100 A 3P','BrandX',5800,null);
+insert into customer_prices (company_id,product_id,option,brand,price) values ('10000000-0000-0000-0000-00000000000a','mccb','','BrandX',4900);
+set role anon; select pg_temp.as_user(null);
+do $$ begin
+  assert (select count(*) from list_prices) = 2, 'anon reads list prices';
+  begin insert into list_prices (product_id,price) values ('acb',1); raise exception 'insert should fail';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+do $$ begin
+  begin insert into list_prices (product_id,option,brand,price,mrp) values ('acb','','',100,90); raise exception 'mrp below price should fail';
+  exception when check_violation then null; end;
+end $$;
 select 'ALL RLS CHECKS PASSED' as result;

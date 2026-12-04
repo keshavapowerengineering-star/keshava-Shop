@@ -2,35 +2,47 @@
 import Link from "next/link";
 import { createContext, useContext, useEffect, useState } from "react";
 import { loadQuote, saveQuote, quoteKey } from "@/lib/quote-list";
+import { effective, lowest, withGst, type Effective, type PRow } from "@/lib/price-pick";
 
-type PriceState = "loading" | "anon" | "nocompany" | "pending" | "approved";
-type Prices = Record<string, Record<string, number>>; // product -> option ('' = any) -> price ex-GST
-const Ctx = createContext<{ state: PriceState; prices: Prices }>({ state: "loading", prices: {} });
+type PriceState = "loading" | "anon" | "nocompany" | "pending" | "approved" | "suspended";
+type Map = Record<string, PRow[]>;
+type Ctx = { state: PriceState; list: Map; mine: Map };
+const Ctx = createContext<Ctx>({ state: "loading", list: {}, mine: {} });
 
 export const fmtINR = (n: number) => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-export const priceOf = (p: Prices, id: string, opt: string) => p[id]?.[opt] ?? p[id]?.[""] ?? null;
 
-/** Loads this customer's prices for the products on the page (none for visitors). */
+/** Loads prices for the products on the page: public list prices, plus account prices for approved companies. */
 export function PriceProvider({ ids, children }: { ids: string[]; children: React.ReactNode }) {
-  const [v, setV] = useState<{ state: PriceState; prices: Prices }>({ state: "loading", prices: {} });
+  const [v, setV] = useState<Ctx>({ state: "loading", list: {}, mine: {} });
   const key = ids.join(",");
   useEffect(() => {
     let live = true;
     fetch(`/api/prices?ids=${encodeURIComponent(key)}`, { cache: "no-store" })
-      .then((r) => r.json()).then((j) => live && setV({ state: j.state, prices: j.prices || {} }))
-      .catch(() => live && setV({ state: "anon", prices: {} }));
+      .then((r) => r.json()).then((j) => live && setV({ state: j.state, list: j.list || {}, mine: j.mine || {} }))
+      .catch(() => live && setV({ state: "anon", list: {}, mine: {} }));
     return () => { live = false; };
   }, [key]);
   return <Ctx.Provider value={v}>{children}</Ctx.Provider>;
 }
 
-/** Price line on product cards: "₹25.85 (+GST) /m" or "Price on request". */
-export function PriceTag({ id, unit }: { id: string; unit: string }) {
-  const { state, prices } = useContext(Ctx);
+/** "₹25.85 (incl GST)  ₹39.77  35% off" in the style of the cards. */
+function PriceLine({ e, gst, unit, from }: { e: Effective; gst: number; unit: string; from?: boolean }) {
+  const off = e.m ? Math.round((1 - e.p / e.m) * 100) : 0;
+  return (
+    <span className="ptag">
+      {from && <small>from </small>}{fmtINR(withGst(e.p, gst))} <small>(incl GST)</small>
+      {e.mine && <em className="mine">Your price</em>}
+      <span className="pt2">{e.m ? <><s>{fmtINR(withGst(e.m, gst))}</s>{off > 0 && <b className="off">{off}% off</b>}</> : null}<span>{fmtINR(e.p)} + GST / {unit}</span></span>
+    </span>
+  );
+}
+
+export function PriceTag({ id, unit, gst, options, brands }: { id: string; unit: string; gst: number; options: string[]; brands: string[] }) {
+  const { state, list, mine } = useContext(Ctx);
   if (state === "loading") return <span className="ptag dim">&nbsp;</span>;
-  const all = state === "approved" ? Object.values(prices[id] || {}) : [];
-  if (!all.length) return <span className="ptag dim">Price on request</span>;
-  return <span className="ptag">{all.length > 1 ? <small>from </small> : null}{fmtINR(Math.min(...all))} <small>(+GST) / {unit}</small></span>;
+  const lo = lowest(mine[id], list[id], options, brands);
+  if (!lo) return <span className="ptag dim">Price on request</span>;
+  return <PriceLine e={lo.e} gst={gst} unit={unit} from={lo.varies} />;
 }
 
 function useQuoteToggle(name: string) {
@@ -55,37 +67,43 @@ export function AddToQuote({ name, cat, unit, id, className = "btn" }: { name: s
 }
 
 /** Button at the foot of a product card. */
-export function CardAction({ id, name, cat, unit, options }: { id: string; name: string; cat: string; unit: string; options: string[] }) {
-  const { state, prices } = useContext(Ctx);
+export function CardAction({ id, name, cat, unit, options, brands }: { id: string; name: string; cat: string; unit: string; options: string[]; brands: string[] }) {
+  const { state, list, mine } = useContext(Ctx);
   const [msg, setMsg] = useState("");
-  const priced = state === "approved" && Object.keys(prices[id] || {}).length > 0;
+  const priced = state !== "loading" && !!lowest(mine[id], list[id], options, brands);
   if (!priced) return <AddToQuote name={name} cat={cat} unit={unit} id={id} />;
-  if (options.length) return <Link className="btn" href={`/p/${id}`}>Select size</Link>;
+  if (options.length || brands.length > 1) return <Link className="btn" href={`/p/${id}`}>Select options</Link>;
+  if (state === "anon") return <Link className="btn" href={`/login?next=/p/${id}`}>Add To Cart</Link>;
+  if (state === "nocompany") return <Link className="btn" href="/account/company">Add To Cart</Link>;
   return <button type="button" className="btn" onClick={async () => {
-    const r = await fetch("/api/cart", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ product_id: id, option: "", qty: 1, mode: "add" }) });
+    const r = await fetch("/api/cart", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ product_id: id, option: "", brand: brands[0] || "", qty: 1, mode: "add" }) });
     if (r.ok) { setMsg("Added ✓"); window.dispatchEvent(new CustomEvent("kp-cart")); setTimeout(() => setMsg(""), 2000); }
     else setMsg((await r.json().catch(() => ({}))).error || "Could not add");
   }}>{msg || "Add To Cart"}</button>;
 }
 
 /** Product page: size chips + details (left/middle) and the buy box (right). */
-export function ProductBuy({ id, name, cat, sub, unit, options, gst, pic, attrs, wa }: {
-  id: string; name: string; cat: string; sub: string; unit: string; options: string[]; gst: number;
+export function ProductBuy({ id, name, cat, sub, unit, options, brands, gst, pic, attrs, wa }: {
+  id: string; name: string; cat: string; sub: string; unit: string; options: string[]; brands: string[]; gst: number;
   pic: React.ReactNode; attrs: React.ReactNode; wa: string;
 }) {
-  const { state, prices } = useContext(Ctx);
+  const { state, list, mine } = useContext(Ctx);
   const [opt, setOpt] = useState(options[0] || "");
+  const [brand, setBrand] = useState(brands[0] || "");
   const [qty, setQty] = useState(1);
   const [msg, setMsg] = useState<React.ReactNode>("");
   const [busy, setBusy] = useState(false);
   const step = unit === "m" ? 10 : 1;
-  const price = state === "approved" ? priceOf(prices, id, opt) : null;
+  const e = state === "loading" ? null : effective(mine[id], list[id], opt, brand);
+  const price = e?.p ?? null;
   const ok = Number.isFinite(qty) && qty > 0;
 
   async function addCart() {
     if (!ok) { setMsg("Please enter a quantity."); return; }
+    if (state === "anon") { window.location.href = `/login?next=/p/${id}`; return; }
+    if (state === "nocompany") { setMsg(<>Please <Link href="/account/company">add your company</Link> first, for the GST invoice.</>); return; }
     setBusy(true); setMsg("");
-    const r = await fetch("/api/cart", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ product_id: id, option: opt, qty, mode: "add" }) });
+    const r = await fetch("/api/cart", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ product_id: id, option: opt, brand, qty, mode: "add" }) });
     const j = await r.json().catch(() => ({}));
     setBusy(false);
     if (!r.ok) { setMsg(j.error || "Could not add to cart."); return; }
@@ -93,7 +111,7 @@ export function ProductBuy({ id, name, cat, sub, unit, options, gst, pic, attrs,
     setMsg(<>Added to your cart. <Link href="/cart">Go to cart →</Link></>);
   }
   function addQuote() {
-    const item = { n: name, c: cat, u: unit, q: ok ? String(qty) : "", id, o: opt || undefined };
+    const item = { n: brand ? `${name} (${brand})` : name, c: cat, u: unit, q: ok ? String(qty) : "", id, o: opt || undefined };
     const l = loadQuote().slice(); const i = l.findIndex((x) => quoteKey(x) === quoteKey(item));
     if (i > -1) l[i] = item; else l.push(item);
     saveQuote(l);
@@ -105,9 +123,11 @@ export function ProductBuy({ id, name, cat, sub, unit, options, gst, pic, attrs,
       <div className="pd-main">
         {pic}
         <div className="pd-info">
-          <span className="lab">{sub}</span>
+          <span className="lab">{brand || sub}</span>
           <h1>{name}{opt ? ` - ${opt}` : ""}</h1>
           <p className="sku">Code: &nbsp;KIS-{id.toUpperCase()}</p>
+          {brands.length > 0 && <><h4>Brand</h4>
+            <div className="chips" role="group" aria-label="Brand">{brands.map((b) => <button key={b} type="button" className="chip" aria-pressed={b === brand} onClick={() => { setBrand(b); setMsg(""); }}>{b}</button>)}</div></>}
           {options.length > 0 && <><h4>Rating / size</h4>
             <div className="chips" role="group" aria-label="Rating / size">{options.map((o) => <button key={o} type="button" className="chip" aria-pressed={o === opt} onClick={() => { setOpt(o); setMsg(""); }}>{o}</button>)}</div></>}
           <a className="btn" href={wa}>Ask on WhatsApp</a>
@@ -122,7 +142,7 @@ export function ProductBuy({ id, name, cat, sub, unit, options, gst, pic, attrs,
       </div>
       <aside className="buybox" aria-label="Buy">
         <div className="row"><span>Delivery: <b>Odisha &amp; all India</b></span><Link href="/quote">Bulk quote</Link></div>
-        <p className="b">Unit: per {unit}{options.length ? ` · ${opt || "choose a size"}` : ""}</p>
+        <p className="b">Unit: per {unit}{[opt, brand].filter(Boolean).length ? ` · ${[opt, brand].filter(Boolean).join(" · ")}` : ""}</p>
         <label className="vh" htmlFor="qty">Quantity</label>
         <p style={{ margin: 0 }}>Select Quantity</p>
         <div className="qty">
@@ -131,11 +151,14 @@ export function ProductBuy({ id, name, cat, sub, unit, options, gst, pic, attrs,
           <button type="button" aria-label="More" onClick={() => setQty((q) => q + step)}>+</button>
         </div>
         {state === "loading" ? <p className="price">&nbsp;</p>
-          : price !== null ? <p className="price">{fmtINR(price)} <small>(+{gst}% GST) / {unit}</small>{ok && <span className="tot">{fmtINR(price * qty)} + GST for {qty} {unit}</span>}</p>
-          : <p className="lognote"><b>Note:</b> {state === "anon" ? <>Please <Link href={`/login?next=/p/${id}`}>log in</Link> to view your personalised, account-specific prices.</>
-            : state === "nocompany" ? <><Link href="/account/company">Add your company</Link> to get account-specific prices.</>
-            : state === "pending" ? <>Your company account is awaiting approval; prices appear once approved.</>
-            : <>Price on request for this item. Add it to your quote list and we will quote it.</>}</p>}
+          : e ? <p className="price">{fmtINR(withGst(e.p, gst))} <small>(Incl GST)</small>{e.m ? <> <s className="mrp">{fmtINR(withGst(e.m, gst))}</s> <b className="off">{Math.round((1 - e.p / e.m) * 100)}% Off</b></> : null}
+              <span className="tot">{fmtINR(e.p)} + {gst}% GST per {unit}{ok && qty !== 1 ? ` · ${fmtINR(withGst(e.p * qty, gst))} incl GST for ${qty} ${unit}` : ""}</span>
+              {e.mine && <span className="tot mine">Your company&#8217;s price</span>}</p>
+          : <p className="price na">Price on request</p>}
+        {state === "anon" && <p className="lognote"><b>Note:</b> Please <Link href={`/login?next=/p/${id}`}>log in</Link> to view your personalised, account-specific prices.</p>}
+        {state === "nocompany" && <p className="lognote"><b>Note:</b> <Link href="/account/company">Add your company</Link> to order and get account-specific prices.</p>}
+        {state === "pending" && <p className="lognote"><b>Note:</b> Your company account is awaiting approval; account-specific prices appear once approved.</p>}
+        {state === "approved" && price === null && <p className="lognote">Add it to your quote list and we will quote it.</p>}
         {price !== null
           ? <><button type="button" className="btn solid big" disabled={busy} onClick={addCart}><CartGlyph /> Add to Cart</button><button type="button" className="btn" onClick={addQuote}>Add to Quote</button></>
           : <button type="button" className="btn solid big" onClick={addQuote}><CartGlyph /> Add to Quote</button>}

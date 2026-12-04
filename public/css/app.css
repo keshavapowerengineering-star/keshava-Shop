@@ -17,12 +17,6 @@ code{font-family:var(--mono);font-size:.82em;color:var(--sky)}
 @media (max-width:860px){.sb-right{margin-left:auto}.sb-right .sb-q{padding:7px 9px;font-size:.66rem}}
 
 /* prices on cards and product page */
-.ptag{display:block;margin-top:8px;font-weight:600;color:var(--text);font-size:.95rem}
-.ptag small{font-weight:400;color:var(--dim);font-size:.75rem}
-.ptag.dim{font-weight:400;color:var(--dim);font-size:.85rem}
-.pp-price{margin:4px 0 6px;font-size:.95rem;color:var(--muted)}
-.pp-price b{font-size:1.4rem;color:var(--text)}
-.pp-price a{color:var(--text)}
 .pp-buy .hero-cta{margin-top:14px}
 
 /* account bar */
@@ -119,3 +113,10 @@ form.inline input{padding:9px 10px;background:var(--bg2);border:1px solid var(--
 .qtbl input,.qtbl select{width:100%;min-width:60px;padding:7px 8px;background:var(--bg2);border:1px solid var(--line2);color:var(--text);font:inherit;font-size:.88rem}
 .qtbl td{padding:6px 4px}
 .qtbl td:nth-child(2){min-width:220px}
+.ptbl{margin-bottom:12px}
+.ptbl input.mrpin{display:block;margin-top:4px;width:140px;margin-left:auto;font-size:.82rem;color:var(--dim)}
+.ptbl th{white-space:normal}
+.imp{background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 18px;margin-bottom:22px}
+.imp summary{cursor:pointer;padding:12px 0;list-style:none}.imp summary h2{display:inline;font-size:1.1rem}
+.imp summary::before{content:'+ ';color:var(--blue)}.imp[open] summary::before{content:'– '}
+.imp .scope{border:0;padding:0 0 16px}

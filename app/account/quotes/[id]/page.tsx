@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { requireMe } from "@/lib/auth";
+import { canBuy, requireMe } from "@/lib/auth";
 import { adminClient } from "@/lib/supabase/server";
 import { priceLines } from "@/lib/gst";
 import { inr } from "@/lib/money";
@@ -37,15 +37,15 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         <p><a className="btn" href={`/api/quote-pdf/${q.id}`}>Download quotation PDF ↓</a></p>
         {q.notes && <div className="callout"><p style={{ whiteSpace: "pre-line" }}>{q.notes}</p></div>}
         <table className="tbl"><thead><tr><th>Item</th><th>HSN</th><th className="num">Qty</th><th className="num">Rate</th><th className="num">Amount</th><th className="num">GST</th></tr></thead><tbody>
-          {items?.map((i) => <tr key={i.id}><td><b>{i.description}</b>{i.option && <><br /><small className="dim">{i.option}</small></>}</td><td>{i.hsn || "—"}</td><td className="num">{Number(i.qty)} {i.unit}</td><td className="num">{inr(i.rate)}</td><td className="num">{inr(Number(i.qty) * Number(i.rate))}</td><td className="num">{Number(i.gst_rate)}%</td></tr>)}</tbody></table>
+          {items?.map((i) => <tr key={i.id}><td><b>{i.description}</b>{(i.option || i.brand) && <><br /><small className="dim">{[i.option, i.brand].filter(Boolean).join(" · ")}</small></>}</td><td>{i.hsn || "—"}</td><td className="num">{Number(i.qty)} {i.unit}</td><td className="num">{inr(i.rate)}</td><td className="num">{inr(Number(i.qty) * Number(i.rate))}</td><td className="num">{Number(i.gst_rate)}%</td></tr>)}</tbody></table>
         <div className="totals"><div><span>Taxable value</span><b>{inr(est.totals.subtotal)}</b></div><div><span>GST (final split depends on the delivery state)</span><b>{inr(est.totals.total - est.totals.subtotal)}</b></div><div className="big"><span>Total</span><b>{inr(est.totals.total)}</b></div></div>
-        {open && me.company.status === "approved" && <ActionForm action={acceptQuote} className="scope narrow-inner"><h2>Order this quote</h2><input type="hidden" name="quote_id" value={q.id} />
+        {open && canBuy(me.company) && <ActionForm action={acceptQuote} className="scope narrow-inner"><h2>Order this quote</h2><input type="hidden" name="quote_id" value={q.id} />
           <AddressChoice addrs={addrs || []} />
           <div className="field"><label htmlFor="po">Your PO number (optional)</label><input id="po" name="po_number" maxLength={80} /></div>
           <div className="field"><label htmlFor="nt">Notes (optional)</label><textarea id="nt" name="notes" rows={2} /></div>
           <PaymentChoice credit={me.company.credit_allowed ? me.company.credit_days : null} sandbox={cfEnv() === "sandbox"} />
           <Submit>Accept and place order <span className="ar">→</span></Submit></ActionForm>}
-        {open && me.company.status !== "approved" && <p className="notice">Your company account must be approved before you can order online. You can also accept this quote by sending us your PO.</p>}
+        {open && !canBuy(me.company) && <p className="notice">Online ordering is on hold for your company. You can still accept this quote by sending us your PO.</p>}
       </section></main>
   );
 }

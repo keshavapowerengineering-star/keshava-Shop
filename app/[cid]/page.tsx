@@ -8,7 +8,7 @@ import { I } from "@/components/icons";
 import { SortSelect } from "@/components/sort-select";
 import type { Product } from "@/lib/types";
 
-type Props = { params: Promise<{ cid: string }>; searchParams: Promise<{ sub?: string; sort?: string; view?: string; unit?: string }> };
+type Props = { params: Promise<{ cid: string }>; searchParams: Promise<{ sub?: string; sort?: string; view?: string; unit?: string; brand?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { cid } = await params;
@@ -33,13 +33,14 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const all = products.filter((p) => p.category_id === c.id);
   const sub = subs.find((s) => s.id === sp.sub);
   const units = Array.from(new Set(all.map((p) => p.unit)));
+  const brands = Array.from(new Set(all.flatMap((p) => p.brands || []))).sort((a, b) => a.localeCompare(b));
   const sort = SORTS[sp.sort || ""] ? sp.sort! : "relevance";
-  let items = all.filter((p) => (!sub || p.subcategory_id === sub.id) && (!sp.unit || p.unit === sp.unit));
+  let items = all.filter((p) => (!sub || p.subcategory_id === sub.id) && (!sp.unit || p.unit === sp.unit) && (!sp.brand || (p.brands || []).includes(sp.brand)));
   if (sort === "relevance") items = subs.flatMap((s) => items.filter((p) => p.subcategory_id === s.id));
   else items = [...items].sort(SORTS[sort][1]);
   const list = sp.view === "list";
   const q = (patch: Record<string, string | undefined>) => {
-    const u = new URLSearchParams(Object.entries({ sub: sp.sub, sort: sp.sort, view: sp.view, unit: sp.unit, ...patch }).filter(([, v]) => v) as [string, string][]);
+    const u = new URLSearchParams(Object.entries({ sub: sp.sub, sort: sp.sort, view: sp.view, unit: sp.unit, brand: sp.brand, ...patch }).filter(([, v]) => v) as [string, string][]);
     const s = u.toString(); return `/${c.id}${s ? "?" + s : ""}`;
   };
   return (
@@ -50,16 +51,18 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           <aside className="filters" aria-label="Filters"><h2>Filters</h2>
             <details open><summary>Sub Categories</summary><div className="opts">
               {subs.map((s) => <Link key={s.id} className={sub?.id === s.id ? "on" : ""} href={q({ sub: sub?.id === s.id ? undefined : s.id })}>{s.name}<small>{all.filter((p) => p.subcategory_id === s.id).length}</small></Link>)}</div></details>
+            {brands.length > 0 && <details open={!!sp.brand}><summary>Brand</summary><div className="opts">
+              {brands.map((b) => <Link key={b} className={sp.brand === b ? "on" : ""} href={q({ brand: sp.brand === b ? undefined : b })}>{b}<small>{all.filter((p) => (p.brands || []).includes(b)).length}</small></Link>)}</div></details>}
             <details><summary>Main Category</summary><div className="opts">
               {categories.map((x) => <Link key={x.id} className={x.id === c.id ? "on" : ""} href={`/${x.id}`}>{x.name}</Link>)}</div></details>
             <details open={!!sp.unit}><summary>Sold Per</summary><div className="opts">
               {units.map((u) => <Link key={u} className={sp.unit === u ? "on" : ""} href={q({ unit: sp.unit === u ? undefined : u })}>{u === "m" ? "metre" : u}<small>{all.filter((p) => p.unit === u).length}</small></Link>)}</div></details>
-            <details><summary>Price</summary><div className="opts"><p className="note" style={{ margin: 0 }}>Business accounts see their own prices. <Link href="/login">Log in</Link> or <Link href="/signup">register</Link>.</p></div></details>
+            <details><summary>Price</summary><div className="opts"><p className="note" style={{ margin: 0 }}>Prices include GST. Business accounts may see their own, lower prices: <Link href="/login">log in</Link> or <Link href="/signup">register</Link>.</p></div></details>
             <details><summary>Can&#8217;t find it?</summary><div className="opts"><p className="note" style={{ margin: 0 }}>We source to your specification. <Link href="/quote">Send your list or BOQ</Link>.</p></div></details>
           </aside>
           <section className="results" aria-label="Products">
             <div className="rbar"><p>Showing {items.length}/{all.length} Products{sub ? ` in ${sub.name}` : ` in ${c.name}`}</p>
-              <form method="get">{sub && <input type="hidden" name="sub" value={sub.id} />}{sp.unit && <input type="hidden" name="unit" value={sp.unit} />}{list && <input type="hidden" name="view" value="list" />}
+              <form method="get">{sub && <input type="hidden" name="sub" value={sub.id} />}{sp.unit && <input type="hidden" name="unit" value={sp.unit} />}{sp.brand && <input type="hidden" name="brand" value={sp.brand} />}{list && <input type="hidden" name="view" value="list" />}
                 <label htmlFor="sort">Sort by</label>
                 <SortSelect value={sort} options={Object.entries(SORTS).map(([k, [l]]) => [k, l])} />
                 <noscript><button className="btn" type="submit">Go</button></noscript>

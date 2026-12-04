@@ -13,12 +13,12 @@ Until you move the `shop.keshavapower.in` domain to this app (step 6 below), the
 | Browse 87 product types on the same URLs as before (`/switchgear`, `/p/mccb`, …) | Approve company accounts after checking the GSTIN |
 | Quote list + RFQ form with BOQ upload (8 MB) and WhatsApp, open to anyone | Set prices per company, per product and per rating / size; copy a price list with a ± % |
 | Business account: company, GSTIN, several users per company (owner invites colleagues) | Answer RFQs: build a quote from catalogue lines or free text, send it to the customer's account, download a quotation PDF, WhatsApp the customer |
-| After approval: their own prices, everyone else sees “price on request” | Orders: status, delivery update, mark bank-transfer / credit payments paid |
+| Public list prices (with GST) and brands on every priced product; approved companies see their own account prices | Orders: status, delivery update, mark bank-transfer / credit payments paid |
 | Cart, checkout (delivery address, PO number), pay online (UPI / card / netbanking), bank transfer, or on credit if allowed | Issue the GST invoice (gap-free numbers per financial year: `KIS/2026-27/0001`), record IRN if e-invoicing applies |
 | Accept a quote and order it in one step | Add / edit / hide products, HSN, GST rate, sizes, picture |
 | Order history, re-order at today's prices, download GST invoice PDF | Dashboard of what needs doing today |
 
-No brand names or logos and no reviews are shown. Prices are never in the public pages: they are fetched per customer after login.
+Brands are shown as text only (no logos) and no reviews are shown. List prices are public; account prices are fetched per customer after login.
 
 ## Cost
 
@@ -32,7 +32,7 @@ working from the bundled copy, but logins and orders need the project resumed fr
 
 ### 1. Supabase
 1. Create a project at supabase.com (region: Mumbai).
-2. SQL editor → paste and run `supabase/migrations/0001_init.sql`, then `supabase/seed.sql` (the 87 products).
+2. SQL editor → paste and run `supabase/migrations/0001_init.sql`, then `supabase/migrations/0002_brands_list_prices.sql`, then `supabase/seed.sql` (the 87 products).
 3. Authentication → URL configuration: Site URL `https://shop.keshavapower.in`; add redirect URL `https://shop.keshavapower.in/auth/callback`
    (and your Netlify preview address while testing, e.g. `https://keshava-shop.netlify.app/auth/callback`).
 4. Authentication → Email: keep “Confirm email” on. For more than a few sign-ups a day, set up custom SMTP (the built-in sender is rate-limited).
@@ -58,18 +58,28 @@ update profiles set is_staff = true where email = 'you@example.com';
 ```
 After that, staff can give other users admin access from Admin → Customers → (company) → Users.
 
-### 5. Check the HSN codes
+### 5. Load prices and brands
+- **List prices** (everyone sees them, shown with GST added): Admin → List prices. Fill the grid, or open
+  `data/price-list-template.csv` in Excel (every product code and size), fill `brand`, `price_before_gst` and optional `mrp`,
+  then paste the rows into “Import from Excel / CSV”. A row can be repeated for each brand. New sizes and brands are added automatically.
+  Products without a price keep showing “Price on request”.
+- **Account prices** for a company: Admin → Customers → (company) → Prices. Same grid and import, plus “copy from list prices ± %”.
+- **Brands**: Admin → Products → (product) → Brands, one per line. Shown as text on cards and product pages, with a Brand filter.
+  Use a maker's logo only with their written permission.
+- Anyone logged in with a company (approved or awaiting approval) can buy at list prices; approved companies get their account prices and credit terms.
+
+### 6. Check the HSN codes
 Every product has a **suggested** HSN code (`scripts/export_catalog.py`) and 18% GST. Have your CA confirm them in
 Admin → Products before issuing real invoices. The invoice button refuses lines without an HSN.
 
-### 6. Go live on shop.keshavapower.in
+### 7. Go live on shop.keshavapower.in
 1. On the **old** Netlify site (keshavapower.in): Domain management → remove the `shop.keshavapower.in` alias.
 2. On the **new** site: Domain management → add `shop.keshavapower.in`. DNS stays the same if it is a Netlify DNS / CNAME to Netlify.
 3. Set `NEXT_PUBLIC_SITE_URL=https://shop.keshavapower.in` and redeploy.
    Product and category URLs are unchanged, and saved quote lists in visitors' browsers carry over.
    The links from keshavapower.in to the shop keep working.
 
-### 7. Live payments (owner only)
+### 8. Live payments (owner only)
 When Cashfree KYC is approved: switch Cashfree to Production, then in Netlify set `CASHFREE_ENV=production` and enter the **production**
 App ID and secret yourself, add the production webhook, and redeploy. The admin header shows “Cashfree: TEST mode” or “LIVE”.
 

@@ -17,7 +17,7 @@ export function bundledCatalog(): Catalog {
   return {
     categories: b.categories.map(({ art, ...c }) => ({ ...c, art_svg: art })),
     subcategories: b.subcategories,
-    products: b.products.map(({ icon, ...p }) => ({ ...p, icon_svg: b.icons[icon] || b.icons.tag, active: true })),
+    products: b.products.map(({ icon, ...p }) => ({ ...p, icon_svg: b.icons[icon] || b.icons.tag, active: true, brands: (p as { brands?: string[] }).brands || [] })),
   };
 }
 
@@ -33,7 +33,7 @@ async function loadFromDb(): Promise<Catalog> {
   const [c, s, p] = await Promise.all([
     sb.from("categories").select("*").order("sort"),
     sb.from("subcategories").select("*").order("sort"),
-    sb.from("products").select("id,category_id,subcategory_id,name,short,specs,options,unit,icon_svg,hsn,gst_rate,sort,popular,active").eq("active", true).order("sort"),
+    sb.from("products").select("id,category_id,subcategory_id,name,short,specs,options,unit,icon_svg,hsn,gst_rate,sort,popular,active,brands").eq("active", true).order("sort"),
   ]);
   if (c.error || s.error || p.error) throw new Error("Could not load catalogue: " + (c.error || s.error || p.error)?.message);
   if (!p.data?.length) throw new Error("no products in database (has supabase/seed.sql been run?)");
@@ -44,7 +44,7 @@ export function searchProducts(products: Product[], q: string): Product[] {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) return [];
   const scored = products.map((p) => {
-    const hay = [p.name, p.short, p.unit, p.id, "kis-" + p.id, ...p.options, ...p.specs.flat()].join(" ").toLowerCase();
+    const hay = [p.name, p.short, p.unit, p.id, "kis-" + p.id, ...p.options, ...(p.brands || []), ...p.specs.flat()].join(" ").toLowerCase();
     const name = p.name.toLowerCase();
     let score = 0;
     for (const w of words) {

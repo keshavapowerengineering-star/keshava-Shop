@@ -26,7 +26,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ orderId: s
     number: inv.number, date: new Date(inv.issued_at), orderNumber: o.number, poNumber: o.po_number, irn: inv.irn, sellerEmail: siteEmail() || undefined,
     paymentNote: o.payment_status === "paid" ? "Paid" : (PAYMENT_LABEL[o.payment_method] || o.payment_method).split(" (")[0],
     billTo: o.bill_to, shipTo: o.ship_to, placeOfSupply: o.place_of_supply,
-    lines: (items || []).map((i) => ({ name: i.name, option: i.option, hsn: i.hsn, qty: n(i.qty), unit: i.unit, rate: n(i.rate), gst_rate: n(i.gst_rate), taxable: n(i.taxable), tax: n(i.tax) })),
+    lines: (items || []).map((i) => ({ name: i.name, option: i.option, brand: i.brand || "", hsn: i.hsn, qty: n(i.qty), unit: i.unit, rate: n(i.rate), gst_rate: n(i.gst_rate), taxable: n(i.taxable), tax: n(i.tax) })),
     subtotal: n(o.subtotal), cgst: n(o.cgst), sgst: n(o.sgst), igst: n(o.igst), total: n(o.total),
   });
   return new NextResponse(Buffer.from(pdf), { headers: { "content-type": "application/pdf", "content-disposition": `attachment; filename="Invoice-${inv.number.replace(/\//g, "-")}.pdf"`, "cache-control": "private, no-store" } });

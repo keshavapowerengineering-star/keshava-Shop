@@ -4,7 +4,7 @@ import { priceLines } from "./gst";
 import { SELLER } from "./config";
 import type { Address, Company } from "./types";
 
-export type DraftLine = { product_id: string | null; name: string; option: string; hsn: string; unit: string; qty: number; rate: number; gst_rate: number };
+export type DraftLine = { product_id: string | null; name: string; option: string; brand?: string; hsn: string; unit: string; qty: number; rate: number; gst_rate: number };
 
 /** Writes an order with GST worked out from the delivery state. Prices must already be checked by the caller. */
 export async function createOrder(args: {
@@ -23,7 +23,7 @@ export async function createOrder(args: {
     subtotal: totals.subtotal, cgst: totals.cgst, sgst: totals.sgst, igst: totals.igst, total: totals.total,
   }).select("id,number,total").single();
   if (error || !order) throw new Error("Could not create the order: " + error?.message);
-  const items = lines.map((l, i) => ({ order_id: order.id, product_id: l.product_id, name: l.name, option: l.option, hsn: l.hsn, unit: l.unit, qty: l.qty, rate: l.rate, gst_rate: l.gst_rate, taxable: l.taxable, tax: l.tax, sort: i }));
+  const items = lines.map((l, i) => ({ order_id: order.id, product_id: l.product_id, name: l.name, option: l.option, brand: l.brand || "", hsn: l.hsn, unit: l.unit, qty: l.qty, rate: l.rate, gst_rate: l.gst_rate, taxable: l.taxable, tax: l.tax, sort: i }));
   const ins = await db.from("order_items").insert(items);
   if (ins.error) { await db.from("orders").delete().eq("id", order.id); throw new Error("Could not save the order lines."); }
   await db.from("order_events").insert({ order_id: order.id, status, note: "Order placed online", by_user: args.userId });

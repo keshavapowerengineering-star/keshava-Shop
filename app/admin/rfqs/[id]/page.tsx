@@ -13,7 +13,7 @@ export default async function RfqAdmin({ params }: { params: Promise<{ id: strin
   const db = adminClient();
   const [{ data: r }, { data: prods }, { data: companies }, { data: quotes }] = await Promise.all([
     db.from("rfqs").select("*").eq("id", id).maybeSingle(),
-    db.from("products").select("id,name,unit,hsn,gst_rate,options").eq("active", true).order("name"),
+    db.from("products").select("id,name,unit,hsn,gst_rate,options,brands").eq("active", true).order("name"),
     db.from("companies").select("id,name").eq("status", "approved").order("name"),
     db.from("quotes").select("id,number,status,created_at").eq("rfq_id", id).order("created_at"),
   ]);
@@ -21,7 +21,7 @@ export default async function RfqAdmin({ params }: { params: Promise<{ id: strin
   const items = r.items as { n: string; c: string; u: string; q: string; o?: string; id?: string }[];
   const byName = new Map((prods || []).map((p) => [p.name, p]));
   const initial = items.map((it) => { const p = (it.id && prods?.find((x) => x.id === it.id)) || byName.get(it.n);
-    return { product_id: p?.id || "", description: it.n, option: it.o || "", hsn: p?.hsn || "", unit: it.u || p?.unit || "nos", qty: (it.q || "").replace(/[^0-9.]/g, ""), rate: "", gst_rate: String(p ? Number(p.gst_rate) : 18) }; });
+    return { product_id: p?.id || "", description: it.n, option: it.o || "", brand: "", hsn: p?.hsn || "", unit: it.u || p?.unit || "nos", qty: (it.q || "").replace(/[^0-9.]/g, ""), rate: "", gst_rate: String(p ? Number(p.gst_rate) : 18) }; });
   const phone = (r.phone || "").replace(/\D/g, "").slice(-10);
   return (
     <section className="sec">
@@ -49,7 +49,7 @@ export default async function RfqAdmin({ params }: { params: Promise<{ id: strin
         </ActionForm>
       </div>
       <h2 style={{ marginTop: 40 }}>Make a quote</h2>
-      <QuoteBuilder action={saveQuote} products={(prods || []).map((p) => ({ ...p, gst_rate: Number(p.gst_rate), options: p.options as string[] }))} initial={initial} rfqId={r.id} companies={companies || []} companyId={r.company_id} />
+      <QuoteBuilder action={saveQuote} products={(prods || []).map((p) => ({ ...p, gst_rate: Number(p.gst_rate), options: p.options as string[], brands: p.brands as string[] }))} initial={initial} rfqId={r.id} companies={companies || []} companyId={r.company_id} />
     </section>
   );
 }

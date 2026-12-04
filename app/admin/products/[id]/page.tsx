@@ -32,6 +32,7 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
         <div className="field"><label htmlFor="sh">One-line description</label><input id="sh" name="short" defaultValue={p?.short} /></div>
         <div className="field"><label htmlFor="sp">Specifications, one per line as “Label: value”</label><textarea id="sp" name="specs" rows={6} defaultValue={specs} /></div>
         <div className="field"><label htmlFor="op">Ratings / sizes a buyer can choose, one per line (prices can be set per size)</label><textarea id="op" name="options" rows={5} defaultValue={((p?.options as string[]) || []).join("\n")} /></div>
+        <div className="field"><label htmlFor="br">Brands you supply for this product, one per line (text only, no logos)</label><textarea id="br" name="brands" rows={3} defaultValue={((p?.brands as string[]) || []).join("\n")} /></div>
         <div className="row2"><div className="field"><label htmlFor="un">Unit</label><input id="un" name="unit" defaultValue={p?.unit || "nos"} list="units" /><datalist id="units">{["nos", "m", "set", "coil", "pair", "pkt", "bag", "job", "kg", "lot"].map((u) => <option key={u} value={u} />)}</datalist></div>
           <div className="field"><label htmlFor="so">Order in list</label><input id="so" name="sort" type="number" defaultValue={p?.sort ?? 0} /></div></div>
         <div className="row2"><div className="field"><label htmlFor="hs">HSN / SAC (4, 6 or 8 digits)</label><input id="hs" name="hsn" defaultValue={p?.hsn} inputMode="numeric" /></div>
@@ -40,7 +41,7 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
           <select id="ic" name="icon_from" defaultValue=""><option value="">{isNew ? "(choose a similar product)" : "(keep current picture)"}</option>{all?.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></div>
         <div className="field chk"><label><input type="checkbox" name="active" defaultChecked={p?.active ?? true} /> Shown in the shop</label><label><input type="checkbox" name="popular" defaultChecked={p?.popular ?? false} /> Show under “Popular products”</label></div>
         <Submit>Save product</Submit>
-        <p className="note">No brand names or logos unless Keshava is an authorised dealer for that brand.</p>
+        <p className="note">Prices are set on <a href="/admin/prices">List prices</a> and per customer. Show brand names as text only; use a maker&#8217;s logo only with their written permission.</p>
       </ActionForm>
     </section>
   );

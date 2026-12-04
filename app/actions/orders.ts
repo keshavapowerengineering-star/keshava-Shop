@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireBuyer } from "@/lib/auth";
 import { adminClient } from "@/lib/supabase/server";
-import { companyPrices, pickPrice } from "@/lib/pricing";
+import { priceFor, pricesFor } from "@/lib/pricing";
 import { createOrder, type DraftLine } from "@/lib/orders";
 import { alertStaff } from "@/lib/notify";
 import { siteUrl } from "@/lib/config";
@@ -32,15 +32,15 @@ export async function checkout(_: FormState, f: FormData): Promise<FormState> {
   if (!ship) return { error: "Please choose a delivery address." };
   const pm = payMethod(f, me.company.credit_allowed);
   if (!pm) return { error: "Please choose how you will pay." };
-  const { data: cart } = await db.from("cart_items").select("product_id,option,qty,products(name,hsn,unit,gst_rate,active)").eq("user_id", me.userId).order("created_at");
+  const { data: cart } = await db.from("cart_items").select("product_id,option,brand,qty,products(name,hsn,unit,gst_rate,active)").eq("user_id", me.userId).order("created_at");
   if (!cart?.length) return { error: "Your cart is empty." };
-  const prices = await companyPrices(me.company.id, cart.map((c) => c.product_id));
+  const prices = await pricesFor(me.company, cart.map((c) => c.product_id));
   const lines: DraftLine[] = [];
   for (const c of cart) {
     const p = c.products as unknown as { name: string; hsn: string; unit: string; gst_rate: number; active: boolean } | null;
-    const rate = pickPrice(prices, c.product_id, c.option);
-    if (!p || !p.active || rate === null) return { error: `“${p?.name || c.product_id}” no longer has an account price. Please remove it from the cart and add it to your quote list.` };
-    lines.push({ product_id: c.product_id, name: p.name, option: c.option, hsn: p.hsn, unit: p.unit, qty: Number(c.qty), rate, gst_rate: Number(p.gst_rate) });
+    const rate = priceFor(prices, c.product_id, c.option, c.brand);
+    if (!p || !p.active || rate === null) return { error: `“${p?.name || c.product_id}” no longer has a price. Please remove it from the cart and add it to your quote list.` };
+    lines.push({ product_id: c.product_id, name: p.name, option: c.option, brand: c.brand, hsn: p.hsn, unit: p.unit, qty: Number(c.qty), rate, gst_rate: Number(p.gst_rate) });
   }
   let order;
   try { order = await createOrder({ company: me.company, userId: me.userId, ship, lines, paymentMethod: pm, poNumber: str(f, "po_number", 80), notes: str(f, "notes", 2000) }); }
@@ -57,20 +57,20 @@ export async function reorder(f: FormData) {
   const db = adminClient();
   const { data: order } = await db.from("orders").select("id").eq("id", str(f, "order_id", 40)).eq("company_id", me.company.id).maybeSingle();
   if (!order) redirect("/account/orders");
-  const { data: items } = await db.from("order_items").select("product_id,option,qty,products(active)").eq("order_id", order.id);
+  const { data: items } = await db.from("order_items").select("product_id,option,brand,qty,products(active)").eq("order_id", order.id);
   const ids = (items || []).map((i) => i.product_id).filter(Boolean) as string[];
-  const prices = await companyPrices(me.company.id, ids);
-  const { data: cart } = await db.from("cart_items").select("product_id,option,qty").eq("user_id", me.userId);
-  const merged = new Map((cart || []).map((c) => [`${c.product_id}|${c.option}`, { user_id: me.userId, product_id: c.product_id, option: c.option, qty: Number(c.qty) }]));
+  const prices = await pricesFor(me.company, ids);
+  const { data: cart } = await db.from("cart_items").select("product_id,option,brand,qty").eq("user_id", me.userId);
+  const merged = new Map((cart || []).map((c) => [`${c.product_id}|${c.option}|${c.brand}`, { user_id: me.userId, product_id: c.product_id, option: c.option, brand: c.brand, qty: Number(c.qty) }]));
   let added = 0, skipped = 0;
   for (const it of items || []) {
     const active = (it.products as unknown as { active: boolean } | null)?.active;
-    if (!it.product_id || !active || pickPrice(prices, it.product_id, it.option) === null) { skipped++; continue; }
-    const k = `${it.product_id}|${it.option}`, ex = merged.get(k);
-    merged.set(k, { user_id: me.userId, product_id: it.product_id, option: it.option, qty: Number(it.qty) + (ex ? ex.qty : 0) });
+    if (!it.product_id || !active || priceFor(prices, it.product_id, it.option, it.brand) === null) { skipped++; continue; }
+    const k = `${it.product_id}|${it.option}|${it.brand}`, ex = merged.get(k);
+    merged.set(k, { user_id: me.userId, product_id: it.product_id, option: it.option, brand: it.brand, qty: Number(it.qty) + (ex ? ex.qty : 0) });
     added++;
   }
-  if (added) await db.from("cart_items").upsert([...merged.values()], { onConflict: "user_id,product_id,option" });
+  if (added) await db.from("cart_items").upsert([...merged.values()], { onConflict: "user_id,product_id,option,brand" });
   redirect(`/cart?reordered=${added}&skipped=${skipped}`);
 }
 
@@ -99,7 +99,7 @@ export async function acceptQuote(_: FormState, f: FormData): Promise<FormState>
   let order;
   try {
     order = await createOrder({ company: me.company, userId: me.userId, ship, paymentMethod: pm, poNumber: str(f, "po_number", 80), notes: str(f, "notes", 2000), quoteId: q.id,
-      lines: items.map((i) => ({ product_id: i.product_id, name: i.description, option: i.option, hsn: i.hsn, unit: i.unit, qty: Number(i.qty), rate: Number(i.rate), gst_rate: Number(i.gst_rate) })) });
+      lines: items.map((i) => ({ product_id: i.product_id, name: i.description, option: i.option, brand: i.brand || "", hsn: i.hsn, unit: i.unit, qty: Number(i.qty), rate: Number(i.rate), gst_rate: Number(i.gst_rate) })) });
   } catch (e) { return { error: (e as Error).message }; }
   await db.from("quotes").update({ status: "accepted" }).eq("id", q.id);
   if (q.rfq_id) await db.from("rfqs").update({ status: "accepted" }).eq("id", q.rfq_id);

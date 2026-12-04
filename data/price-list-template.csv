@@ -1,0 +1,389 @@
+code,size,brand,price_before_gst,mrp_optional,product (for reference),unit,category
+mcb,,,,,Miniature circuit breaker (MCB),nos,Switchgear & protection
+mcb,SP,,,,Miniature circuit breaker (MCB),nos,Switchgear & protection
+mcb,DP,,,,Miniature circuit breaker (MCB),nos,Switchgear & protection
+mcb,TP,,,,Miniature circuit breaker (MCB),nos,Switchgear & protection
+mcb,TPN,,,,Miniature circuit breaker (MCB),nos,Switchgear & protection
+mcb,FP,,,,Miniature circuit breaker (MCB),nos,Switchgear & protection
+rccb,,,,,Residual current circuit breaker (RCCB),nos,Switchgear & protection
+rccb,2 pole 30 mA,,,,Residual current circuit breaker (RCCB),nos,Switchgear & protection
+rccb,4 pole 30 mA,,,,Residual current circuit breaker (RCCB),nos,Switchgear & protection
+rccb,4 pole 100 mA,,,,Residual current circuit breaker (RCCB),nos,Switchgear & protection
+rccb,4 pole 300 mA,,,,Residual current circuit breaker (RCCB),nos,Switchgear & protection
+isolator,,,,,Isolator / switch disconnector,nos,Switchgear & protection
+isolator,DP,,,,Isolator / switch disconnector,nos,Switchgear & protection
+isolator,TP,,,,Isolator / switch disconnector,nos,Switchgear & protection
+isolator,FP,,,,Isolator / switch disconnector,nos,Switchgear & protection
+dist-board,,,,,Distribution board (DB),nos,Switchgear & protection
+dist-board,SPN 8-way,,,,Distribution board (DB),nos,Switchgear & protection
+dist-board,TPN 4-way,,,,Distribution board (DB),nos,Switchgear & protection
+dist-board,TPN 8-way,,,,Distribution board (DB),nos,Switchgear & protection
+dist-board,VTPN 6-way,,,,Distribution board (DB),nos,Switchgear & protection
+dist-board,VTPN 12-way,,,,Distribution board (DB),nos,Switchgear & protection
+mccb,,,,,Moulded case circuit breaker (MCCB),nos,Switchgear & protection
+mccb,100 A 3P,,,,Moulded case circuit breaker (MCCB),nos,Switchgear & protection
+mccb,250 A 3P,,,,Moulded case circuit breaker (MCCB),nos,Switchgear & protection
+mccb,400 A 4P,,,,Moulded case circuit breaker (MCCB),nos,Switchgear & protection
+mccb,630 A 4P,,,,Moulded case circuit breaker (MCCB),nos,Switchgear & protection
+mccb,800 A 4P,,,,Moulded case circuit breaker (MCCB),nos,Switchgear & protection
+acb,,,,,Air circuit breaker (ACB),nos,Switchgear & protection
+acb,1250 A draw-out,,,,Air circuit breaker (ACB),nos,Switchgear & protection
+acb,2000 A draw-out,,,,Air circuit breaker (ACB),nos,Switchgear & protection
+acb,3200 A draw-out,,,,Air circuit breaker (ACB),nos,Switchgear & protection
+changeover,,,,,Changeover switch / ATS,nos,Switchgear & protection
+changeover,Manual 125 A,,,,Changeover switch / ATS,nos,Switchgear & protection
+changeover,Manual 400 A,,,,Changeover switch / ATS,nos,Switchgear & protection
+changeover,Automatic 250 A,,,,Changeover switch / ATS,nos,Switchgear & protection
+changeover,Automatic 630 A,,,,Changeover switch / ATS,nos,Switchgear & protection
+contactor,,,,,Power contactor,nos,Switchgear & protection
+contactor,9 A,,,,Power contactor,nos,Switchgear & protection
+contactor,25 A,,,,Power contactor,nos,Switchgear & protection
+contactor,40 A,,,,Power contactor,nos,Switchgear & protection
+contactor,65 A,,,,Power contactor,nos,Switchgear & protection
+contactor,95 A,,,,Power contactor,nos,Switchgear & protection
+contactor,150 A,,,,Power contactor,nos,Switchgear & protection
+olr,,,,,Thermal overload relay,nos,Switchgear & protection
+olr,0.6–1 A,,,,Thermal overload relay,nos,Switchgear & protection
+olr,2.5–4 A,,,,Thermal overload relay,nos,Switchgear & protection
+olr,9–14 A,,,,Thermal overload relay,nos,Switchgear & protection
+olr,20–33 A,,,,Thermal overload relay,nos,Switchgear & protection
+olr,55–80 A,,,,Thermal overload relay,nos,Switchgear & protection
+mpcb,,,,,Motor protection circuit breaker (MPCB),nos,Switchgear & protection
+mpcb,1–1.6 A,,,,Motor protection circuit breaker (MPCB),nos,Switchgear & protection
+mpcb,4–6.3 A,,,,Motor protection circuit breaker (MPCB),nos,Switchgear & protection
+mpcb,9–14 A,,,,Motor protection circuit breaker (MPCB),nos,Switchgear & protection
+mpcb,20–25 A,,,,Motor protection circuit breaker (MPCB),nos,Switchgear & protection
+dol-starter,,,,,DOL starter,nos,Switchgear & protection
+dol-starter,1.5 kW,,,,DOL starter,nos,Switchgear & protection
+dol-starter,3.7 kW,,,,DOL starter,nos,Switchgear & protection
+dol-starter,5.5 kW,,,,DOL starter,nos,Switchgear & protection
+dol-starter,7.5 kW,,,,DOL starter,nos,Switchgear & protection
+star-delta,,,,,Automatic star-delta starter,nos,Switchgear & protection
+star-delta,11 kW,,,,Automatic star-delta starter,nos,Switchgear & protection
+star-delta,22 kW,,,,Automatic star-delta starter,nos,Switchgear & protection
+star-delta,37 kW,,,,Automatic star-delta starter,nos,Switchgear & protection
+star-delta,55 kW,,,,Automatic star-delta starter,nos,Switchgear & protection
+star-delta,75 kW,,,,Automatic star-delta starter,nos,Switchgear & protection
+timer,,,,,Timer relay,nos,Switchgear & protection
+timer,On-delay,,,,Timer relay,nos,Switchgear & protection
+timer,Off-delay,,,,Timer relay,nos,Switchgear & protection
+timer,Star-delta,,,,Timer relay,nos,Switchgear & protection
+timer,Multi-function,,,,Timer relay,nos,Switchgear & protection
+push-button,,,,,Push buttons & selector switches,nos,Switchgear & protection
+push-button,Green flush,,,,Push buttons & selector switches,nos,Switchgear & protection
+push-button,Red flush,,,,Push buttons & selector switches,nos,Switchgear & protection
+push-button,Red mushroom (stop),,,,Push buttons & selector switches,nos,Switchgear & protection
+push-button,2-position selector,,,,Push buttons & selector switches,nos,Switchgear & protection
+push-button,3-position selector,,,,Push buttons & selector switches,nos,Switchgear & protection
+lamp,,,,,LED indicating lamps,nos,Switchgear & protection
+lamp,24 V,,,,LED indicating lamps,nos,Switchgear & protection
+lamp,110 V,,,,LED indicating lamps,nos,Switchgear & protection
+lamp,230 V,,,,LED indicating lamps,nos,Switchgear & protection
+mfm,,,,,Digital multifunction meter,nos,Switchgear & protection
+mfm,Without communication,,,,Digital multifunction meter,nos,Switchgear & protection
+mfm,With RS-485,,,,Digital multifunction meter,nos,Switchgear & protection
+ct,,,,,Current transformer (CT),nos,Switchgear & protection
+ct,100/5 A,,,,Current transformer (CT),nos,Switchgear & protection
+ct,200/5 A,,,,Current transformer (CT),nos,Switchgear & protection
+ct,400/5 A,,,,Current transformer (CT),nos,Switchgear & protection
+ct,800/5 A,,,,Current transformer (CT),nos,Switchgear & protection
+ct,1600/5 A,,,,Current transformer (CT),nos,Switchgear & protection
+lt-xlpe-al,,,,,"LT XLPE armoured cable, aluminium",m,Cables & accessories
+lt-xlpe-al,4C x 16 sq mm,,,,"LT XLPE armoured cable, aluminium",m,Cables & accessories
+lt-xlpe-al,4C x 35 sq mm,,,,"LT XLPE armoured cable, aluminium",m,Cables & accessories
+lt-xlpe-al,3.5C x 95 sq mm,,,,"LT XLPE armoured cable, aluminium",m,Cables & accessories
+lt-xlpe-al,3.5C x 185 sq mm,,,,"LT XLPE armoured cable, aluminium",m,Cables & accessories
+lt-xlpe-al,3.5C x 300 sq mm,,,,"LT XLPE armoured cable, aluminium",m,Cables & accessories
+lt-xlpe-cu,,,,,"LT XLPE armoured cable, copper",m,Cables & accessories
+lt-xlpe-cu,3C x 2.5 sq mm,,,,"LT XLPE armoured cable, copper",m,Cables & accessories
+lt-xlpe-cu,4C x 4 sq mm,,,,"LT XLPE armoured cable, copper",m,Cables & accessories
+lt-xlpe-cu,4C x 10 sq mm,,,,"LT XLPE armoured cable, copper",m,Cables & accessories
+lt-xlpe-cu,4C x 25 sq mm,,,,"LT XLPE armoured cable, copper",m,Cables & accessories
+lt-xlpe-cu,3.5C x 70 sq mm,,,,"LT XLPE armoured cable, copper",m,Cables & accessories
+ht-xlpe,,,,,"HT XLPE cable, 11 kV",m,Cables & accessories
+ht-xlpe,3C x 95 sq mm 11 kV,,,,"HT XLPE cable, 11 kV",m,Cables & accessories
+ht-xlpe,3C x 185 sq mm 11 kV,,,,"HT XLPE cable, 11 kV",m,Cables & accessories
+ht-xlpe,3C x 300 sq mm 11 kV,,,,"HT XLPE cable, 11 kV",m,Cables & accessories
+control-cable,,,,,"Control cable, armoured",m,Cables & accessories
+control-cable,4C x 1.5 sq mm,,,,"Control cable, armoured",m,Cables & accessories
+control-cable,7C x 1.5 sq mm,,,,"Control cable, armoured",m,Cables & accessories
+control-cable,12C x 1.5 sq mm,,,,"Control cable, armoured",m,Cables & accessories
+control-cable,19C x 1.5 sq mm,,,,"Control cable, armoured",m,Cables & accessories
+control-cable,24C x 1.5 sq mm,,,,"Control cable, armoured",m,Cables & accessories
+instr-cable,,,,,Instrumentation cable,m,Cables & accessories
+instr-cable,1 pair,,,,Instrumentation cable,m,Cables & accessories
+instr-cable,2 pair,,,,Instrumentation cable,m,Cables & accessories
+instr-cable,6 pair,,,,Instrumentation cable,m,Cables & accessories
+instr-cable,12 pair,,,,Instrumentation cable,m,Cables & accessories
+instr-cable,1 triad,,,,Instrumentation cable,m,Cables & accessories
+flex-cable,,,,,Flexible cable,m,Cables & accessories
+flex-cable,3C x 1.5 sq mm,,,,Flexible cable,m,Cables & accessories
+flex-cable,3C x 2.5 sq mm,,,,Flexible cable,m,Cables & accessories
+flex-cable,4C x 4 sq mm,,,,Flexible cable,m,Cables & accessories
+frls-wire,,,,,FR / FRLS house wire,coil,Cables & accessories
+frls-wire,1 sq mm,,,,FR / FRLS house wire,coil,Cables & accessories
+frls-wire,1.5 sq mm,,,,FR / FRLS house wire,coil,Cables & accessories
+frls-wire,2.5 sq mm,,,,FR / FRLS house wire,coil,Cables & accessories
+frls-wire,4 sq mm,,,,FR / FRLS house wire,coil,Cables & accessories
+frls-wire,6 sq mm,,,,FR / FRLS house wire,coil,Cables & accessories
+frls-wire,10 sq mm,,,,FR / FRLS house wire,coil,Cables & accessories
+earth-wire,,,,,Earthing wire (green / yellow-green),coil,Cables & accessories
+earth-wire,2.5 sq mm,,,,Earthing wire (green / yellow-green),coil,Cables & accessories
+earth-wire,4 sq mm,,,,Earthing wire (green / yellow-green),coil,Cables & accessories
+earth-wire,6 sq mm,,,,Earthing wire (green / yellow-green),coil,Cables & accessories
+earth-wire,10 sq mm,,,,Earthing wire (green / yellow-green),coil,Cables & accessories
+lugs,,,,,Cable lugs,nos,Cables & accessories
+lugs,Cu 16 sq mm,,,,Cable lugs,nos,Cables & accessories
+lugs,Cu 35 sq mm,,,,Cable lugs,nos,Cables & accessories
+lugs,Al 95 sq mm,,,,Cable lugs,nos,Cables & accessories
+lugs,Al 185 sq mm,,,,Cable lugs,nos,Cables & accessories
+lugs,Bimetal 300 sq mm,,,,Cable lugs,nos,Cables & accessories
+glands,,,,,Cable glands,nos,Cables & accessories
+glands,20 mm,,,,Cable glands,nos,Cables & accessories
+glands,25 mm,,,,Cable glands,nos,Cables & accessories
+glands,32 mm,,,,Cable glands,nos,Cables & accessories
+glands,40 mm,,,,Cable glands,nos,Cables & accessories
+glands,50 mm,,,,Cable glands,nos,Cables & accessories
+glands,63 mm,,,,Cable glands,nos,Cables & accessories
+heat-shrink,,,,,Heat-shrink termination kit,set,Cables & accessories
+heat-shrink,1.1 kV 4C up to 95 sq mm,,,,Heat-shrink termination kit,set,Cables & accessories
+heat-shrink,11 kV 3C indoor,,,,Heat-shrink termination kit,set,Cables & accessories
+heat-shrink,11 kV 3C outdoor,,,,Heat-shrink termination kit,set,Cables & accessories
+joint-kit,,,,,Straight-through joint kit,set,Cables & accessories
+joint-kit,1.1 kV up to 70 sq mm,,,,Straight-through joint kit,set,Cables & accessories
+joint-kit,1.1 kV up to 300 sq mm,,,,Straight-through joint kit,set,Cables & accessories
+joint-kit,11 kV 3C,,,,Straight-through joint kit,set,Cables & accessories
+ties-ferrules,,,,,"Cable ties, ferrules & markers",pkt,Cables & accessories
+ties-ferrules,Cable ties 200 mm,,,,"Cable ties, ferrules & markers",pkt,Cables & accessories
+ties-ferrules,Cable ties 300 mm,,,,"Cable ties, ferrules & markers",pkt,Cables & accessories
+ties-ferrules,Ferrule set,,,,"Cable ties, ferrules & markers",pkt,Cables & accessories
+ties-ferrules,Aluminium tags,,,,"Cable ties, ferrules & markers",pkt,Cables & accessories
+ladder-tray,,,,,Ladder cable tray,m,Cables & accessories
+ladder-tray,300 mm,,,,Ladder cable tray,m,Cables & accessories
+ladder-tray,450 mm,,,,Ladder cable tray,m,Cables & accessories
+ladder-tray,600 mm,,,,Ladder cable tray,m,Cables & accessories
+ladder-tray,900 mm,,,,Ladder cable tray,m,Cables & accessories
+perforated-tray,,,,,Perforated cable tray,m,Cables & accessories
+perforated-tray,100 mm,,,,Perforated cable tray,m,Cables & accessories
+perforated-tray,150 mm,,,,Perforated cable tray,m,Cables & accessories
+perforated-tray,300 mm,,,,Perforated cable tray,m,Cables & accessories
+perforated-tray,450 mm,,,,Perforated cable tray,m,Cables & accessories
+conduit,,,,,Conduits & accessories,m,Cables & accessories
+conduit,PVC 25 mm,,,,Conduits & accessories,m,Cables & accessories
+conduit,GI 25 mm,,,,Conduits & accessories,m,Cables & accessories
+conduit,Flexible 25 mm,,,,Conduits & accessories,m,Cables & accessories
+led-high-bay,,,,,LED high-bay,nos,Industrial lighting
+led-high-bay,100 W,,,,LED high-bay,nos,Industrial lighting
+led-high-bay,150 W,,,,LED high-bay,nos,Industrial lighting
+led-high-bay,200 W,,,,LED high-bay,nos,Industrial lighting
+led-high-bay,250 W,,,,LED high-bay,nos,Industrial lighting
+led-well-glass,,,,,LED well-glass fitting,nos,Industrial lighting
+led-well-glass,30 W,,,,LED well-glass fitting,nos,Industrial lighting
+led-well-glass,50 W,,,,LED well-glass fitting,nos,Industrial lighting
+led-well-glass,80 W,,,,LED well-glass fitting,nos,Industrial lighting
+led-flood,,,,,LED flood light,nos,Industrial lighting
+led-flood,50 W,,,,LED flood light,nos,Industrial lighting
+led-flood,100 W,,,,LED flood light,nos,Industrial lighting
+led-flood,200 W,,,,LED flood light,nos,Industrial lighting
+led-flood,300 W,,,,LED flood light,nos,Industrial lighting
+led-flood,400 W,,,,LED flood light,nos,Industrial lighting
+led-street,,,,,LED street light,nos,Industrial lighting
+led-street,30 W,,,,LED street light,nos,Industrial lighting
+led-street,45 W,,,,LED street light,nos,Industrial lighting
+led-street,70 W,,,,LED street light,nos,Industrial lighting
+led-street,90 W,,,,LED street light,nos,Industrial lighting
+led-street,120 W,,,,LED street light,nos,Industrial lighting
+light-pole,,,,,Street light pole,nos,Industrial lighting
+light-pole,6 m single arm,,,,Street light pole,nos,Industrial lighting
+light-pole,8 m single arm,,,,Street light pole,nos,Industrial lighting
+light-pole,9 m double arm,,,,Street light pole,nos,Industrial lighting
+light-pole,12 m,,,,Street light pole,nos,Industrial lighting
+photocell,,,,,Timer & photocell switch,nos,Industrial lighting
+photocell,Photocell 10 A,,,,Timer & photocell switch,nos,Industrial lighting
+photocell,Astronomical timer,,,,Timer & photocell switch,nos,Industrial lighting
+flp-well-glass,,,,,Flameproof LED well-glass,nos,Industrial lighting
+flp-well-glass,20 W,,,,Flameproof LED well-glass,nos,Industrial lighting
+flp-well-glass,40 W,,,,Flameproof LED well-glass,nos,Industrial lighting
+flp-well-glass,60 W,,,,Flameproof LED well-glass,nos,Industrial lighting
+flp-well-glass,80 W,,,,Flameproof LED well-glass,nos,Industrial lighting
+flp-tube,,,,,Flameproof LED tube-light fitting,nos,Industrial lighting
+flp-tube,1 x 20 W,,,,Flameproof LED tube-light fitting,nos,Industrial lighting
+flp-tube,2 x 20 W,,,,Flameproof LED tube-light fitting,nos,Industrial lighting
+flp-junction,,,,,Flameproof junction box,nos,Industrial lighting
+flp-junction,2-way,,,,Flameproof junction box,nos,Industrial lighting
+flp-junction,3-way,,,,Flameproof junction box,nos,Industrial lighting
+flp-junction,4-way,,,,Flameproof junction box,nos,Industrial lighting
+led-batten,,,,,LED batten,nos,Industrial lighting
+led-batten,20 W 4 ft,,,,LED batten,nos,Industrial lighting
+led-batten,36 W 4 ft,,,,LED batten,nos,Industrial lighting
+led-panel,,,,,LED panel light,nos,Industrial lighting
+led-panel,2 x 2 ft 36 W,,,,LED panel light,nos,Industrial lighting
+led-panel,1 x 4 ft 36 W,,,,LED panel light,nos,Industrial lighting
+emergency-light,,,,,Emergency light / exit sign,nos,Industrial lighting
+emergency-light,Exit sign,,,,Emergency light / exit sign,nos,Industrial lighting
+emergency-light,Twin-spot 2 x 3 W,,,,Emergency light / exit sign,nos,Industrial lighting
+emergency-light,Bulkhead 8 W,,,,Emergency light / exit sign,nos,Industrial lighting
+tefc-motor,,,,,Three-phase induction motor (TEFC),nos,"Motors, pumps & spares"
+tefc-motor,2.2 kW 4P,,,,Three-phase induction motor (TEFC),nos,"Motors, pumps & spares"
+tefc-motor,7.5 kW 4P,,,,Three-phase induction motor (TEFC),nos,"Motors, pumps & spares"
+tefc-motor,15 kW 4P,,,,Three-phase induction motor (TEFC),nos,"Motors, pumps & spares"
+tefc-motor,37 kW 4P,,,,Three-phase induction motor (TEFC),nos,"Motors, pumps & spares"
+tefc-motor,75 kW 4P,,,,Three-phase induction motor (TEFC),nos,"Motors, pumps & spares"
+flp-motor,,,,,Flameproof motor,nos,"Motors, pumps & spares"
+flp-motor,5 HP,,,,Flameproof motor,nos,"Motors, pumps & spares"
+flp-motor,10 HP,,,,Flameproof motor,nos,"Motors, pumps & spares"
+flp-motor,20 HP,,,,Flameproof motor,nos,"Motors, pumps & spares"
+flp-motor,30 HP,,,,Flameproof motor,nos,"Motors, pumps & spares"
+flp-motor,50 HP,,,,Flameproof motor,nos,"Motors, pumps & spares"
+geared-motor,,,,,Geared motor,nos,"Motors, pumps & spares"
+geared-motor,0.75 kW,,,,Geared motor,nos,"Motors, pumps & spares"
+geared-motor,2.2 kW,,,,Geared motor,nos,"Motors, pumps & spares"
+geared-motor,5.5 kW,,,,Geared motor,nos,"Motors, pumps & spares"
+geared-motor,11 kW,,,,Geared motor,nos,"Motors, pumps & spares"
+centrifugal-pump,,,,,Centrifugal pump set,set,"Motors, pumps & spares"
+centrifugal-pump,Selection to your duty point,,,,Centrifugal pump set,set,"Motors, pumps & spares"
+monoblock-pump,,,,,Monoblock pump,nos,"Motors, pumps & spares"
+monoblock-pump,1 HP,,,,Monoblock pump,nos,"Motors, pumps & spares"
+monoblock-pump,3 HP,,,,Monoblock pump,nos,"Motors, pumps & spares"
+monoblock-pump,5 HP,,,,Monoblock pump,nos,"Motors, pumps & spares"
+monoblock-pump,10 HP,,,,Monoblock pump,nos,"Motors, pumps & spares"
+dewatering-pump,,,,,Submersible dewatering pump,nos,"Motors, pumps & spares"
+dewatering-pump,2 HP,,,,Submersible dewatering pump,nos,"Motors, pumps & spares"
+dewatering-pump,5 HP,,,,Submersible dewatering pump,nos,"Motors, pumps & spares"
+dewatering-pump,10 HP,,,,Submersible dewatering pump,nos,"Motors, pumps & spares"
+dewatering-pump,20 HP,,,,Submersible dewatering pump,nos,"Motors, pumps & spares"
+bearings,,,,,Ball & roller bearings,nos,"Motors, pumps & spares"
+bearings,6205,,,,Ball & roller bearings,nos,"Motors, pumps & spares"
+bearings,6308,,,,Ball & roller bearings,nos,"Motors, pumps & spares"
+bearings,6312 C3,,,,Ball & roller bearings,nos,"Motors, pumps & spares"
+bearings,22216,,,,Ball & roller bearings,nos,"Motors, pumps & spares"
+bearings,NU 310,,,,Ball & roller bearings,nos,"Motors, pumps & spares"
+couplings,,,,,Couplings,nos,"Motors, pumps & spares"
+couplings,Jaw coupling,,,,Couplings,nos,"Motors, pumps & spares"
+couplings,Pin-bush coupling,,,,Couplings,nos,"Motors, pumps & spares"
+couplings,Tyre coupling,,,,Couplings,nos,"Motors, pumps & spares"
+couplings,Spare spider,,,,Couplings,nos,"Motors, pumps & spares"
+v-belts,,,,,V-belts & pulleys,nos,"Motors, pumps & spares"
+v-belts,A-section,,,,V-belts & pulleys,nos,"Motors, pumps & spares"
+v-belts,B-section,,,,V-belts & pulleys,nos,"Motors, pumps & spares"
+v-belts,SPB,,,,V-belts & pulleys,nos,"Motors, pumps & spares"
+v-belts,Taper-lock pulley,,,,V-belts & pulleys,nos,"Motors, pumps & spares"
+mech-seals,,,,,Mechanical seals,nos,"Motors, pumps & spares"
+mech-seals,To suit pump model,,,,Mechanical seals,nos,"Motors, pumps & spares"
+motor-rewinding,,,,,Motor rewinding,job,"Motors, pumps & spares"
+motor-rewinding,Up to 10 HP,,,,Motor rewinding,job,"Motors, pumps & spares"
+motor-rewinding,10–50 HP,,,,Motor rewinding,job,"Motors, pumps & spares"
+motor-rewinding,50–150 HP,,,,Motor rewinding,job,"Motors, pumps & spares"
+motor-rewinding,Flameproof motor,,,,Motor rewinding,job,"Motors, pumps & spares"
+pump-overhaul,,,,,Pump overhaul,job,"Motors, pumps & spares"
+pump-overhaul,Monoblock,,,,Pump overhaul,job,"Motors, pumps & spares"
+pump-overhaul,End-suction set,,,,Pump overhaul,job,"Motors, pumps & spares"
+pump-overhaul,Dewatering pump,,,,Pump overhaul,job,"Motors, pumps & spares"
+hydrant-valve,,,,,Landing / hydrant valve,nos,Fire-fighting
+hydrant-valve,Single outlet,,,,Landing / hydrant valve,nos,Fire-fighting
+hydrant-valve,Double outlet,,,,Landing / hydrant valve,nos,Fire-fighting
+fire-hose,,,,,Fire hose with couplings,nos,Fire-fighting
+fire-hose,15 m Type A,,,,Fire hose with couplings,nos,Fire-fighting
+fire-hose,15 m Type B,,,,Fire hose with couplings,nos,Fire-fighting
+fire-hose,30 m Type B,,,,Fire hose with couplings,nos,Fire-fighting
+branch-pipe,,,,,Branch pipe & nozzles,nos,Fire-fighting
+branch-pipe,Short branch pipe,,,,Branch pipe & nozzles,nos,Fire-fighting
+branch-pipe,Universal,,,,Branch pipe & nozzles,nos,Fire-fighting
+branch-pipe,Jet-spray,,,,Branch pipe & nozzles,nos,Fire-fighting
+hose-reel,,,,,Hose reel drum,nos,Fire-fighting
+hose-reel,19 mm x 30 m,,,,Hose reel drum,nos,Fire-fighting
+hose-reel,25 mm x 30 m,,,,Hose reel drum,nos,Fire-fighting
+hose-box,,,,,Hose box,nos,Fire-fighting
+hose-box,Single door,,,,Hose box,nos,Fire-fighting
+hose-box,Double door,,,,Hose box,nos,Fire-fighting
+sprinkler-head,,,,,Sprinkler heads,nos,Fire-fighting
+sprinkler-head,Pendent 68 °C,,,,Sprinkler heads,nos,Fire-fighting
+sprinkler-head,Upright 68 °C,,,,Sprinkler heads,nos,Fire-fighting
+sprinkler-head,Sidewall 68 °C,,,,Sprinkler heads,nos,Fire-fighting
+butterfly-valve,,,,,Butterfly valve,nos,Fire-fighting
+butterfly-valve,80 mm,,,,Butterfly valve,nos,Fire-fighting
+butterfly-valve,100 mm,,,,Butterfly valve,nos,Fire-fighting
+butterfly-valve,150 mm,,,,Butterfly valve,nos,Fire-fighting
+butterfly-valve,200 mm,,,,Butterfly valve,nos,Fire-fighting
+gate-valve,,,,,Gate valve,nos,Fire-fighting
+gate-valve,80 mm,,,,Gate valve,nos,Fire-fighting
+gate-valve,100 mm,,,,Gate valve,nos,Fire-fighting
+gate-valve,150 mm,,,,Gate valve,nos,Fire-fighting
+gate-valve,200 mm,,,,Gate valve,nos,Fire-fighting
+pressure-gauge,,,,,Pressure gauge & switch,nos,Fire-fighting
+pressure-gauge,0–10 kg/cm²,,,,Pressure gauge & switch,nos,Fire-fighting
+pressure-gauge,0–16 kg/cm²,,,,Pressure gauge & switch,nos,Fire-fighting
+pressure-gauge,Pressure switch,,,,Pressure gauge & switch,nos,Fire-fighting
+abc-extinguisher,,,,,ABC dry powder extinguisher,nos,Fire-fighting
+abc-extinguisher,2 kg,,,,ABC dry powder extinguisher,nos,Fire-fighting
+abc-extinguisher,4 kg,,,,ABC dry powder extinguisher,nos,Fire-fighting
+abc-extinguisher,6 kg,,,,ABC dry powder extinguisher,nos,Fire-fighting
+abc-extinguisher,9 kg,,,,ABC dry powder extinguisher,nos,Fire-fighting
+abc-extinguisher,25 kg trolley,,,,ABC dry powder extinguisher,nos,Fire-fighting
+co2-extinguisher,,,,,CO₂ extinguisher,nos,Fire-fighting
+co2-extinguisher,2 kg,,,,CO₂ extinguisher,nos,Fire-fighting
+co2-extinguisher,4.5 kg,,,,CO₂ extinguisher,nos,Fire-fighting
+co2-extinguisher,6.5 kg,,,,CO₂ extinguisher,nos,Fire-fighting
+co2-extinguisher,9 kg,,,,CO₂ extinguisher,nos,Fire-fighting
+co2-extinguisher,22.5 kg trolley,,,,CO₂ extinguisher,nos,Fire-fighting
+foam-extinguisher,,,,,Mechanical foam extinguisher,nos,Fire-fighting
+foam-extinguisher,9 L,,,,Mechanical foam extinguisher,nos,Fire-fighting
+foam-extinguisher,50 L trolley,,,,Mechanical foam extinguisher,nos,Fire-fighting
+modular-extinguisher,,,,,Modular (ceiling) ABC extinguisher,nos,Fire-fighting
+modular-extinguisher,5 kg,,,,Modular (ceiling) ABC extinguisher,nos,Fire-fighting
+modular-extinguisher,10 kg,,,,Modular (ceiling) ABC extinguisher,nos,Fire-fighting
+earth-electrode,,,,,Earth electrode,nos,"Earthing, safety & tools"
+earth-electrode,Cu-bonded 17.2 mm x 3 m,,,,Earth electrode,nos,"Earthing, safety & tools"
+earth-electrode,GI pipe 40 mm x 3 m,,,,Earth electrode,nos,"Earthing, safety & tools"
+earth-electrode,Chemical electrode 3 m,,,,Earth electrode,nos,"Earthing, safety & tools"
+earth-compound,,,,,Earth enhancing compound,bag,"Earthing, safety & tools"
+earth-compound,25 kg bag,,,,Earth enhancing compound,bag,"Earthing, safety & tools"
+earth-strip,,,,,Earthing strip,m,"Earthing, safety & tools"
+earth-strip,GI 25 x 3 mm,,,,Earthing strip,m,"Earthing, safety & tools"
+earth-strip,GI 50 x 6 mm,,,,Earthing strip,m,"Earthing, safety & tools"
+earth-strip,Cu 25 x 3 mm,,,,Earthing strip,m,"Earthing, safety & tools"
+pit-cover,,,,,Earth pit cover & chamber,nos,"Earthing, safety & tools"
+pit-cover,Polymer cover,,,,Earth pit cover & chamber,nos,"Earthing, safety & tools"
+pit-cover,CI cover with frame,,,,Earth pit cover & chamber,nos,"Earthing, safety & tools"
+ese-arrester,,,,,ESE lightning arrester,nos,"Earthing, safety & tools"
+ese-arrester,Level I,,,,ESE lightning arrester,nos,"Earthing, safety & tools"
+ese-arrester,Level II,,,,ESE lightning arrester,nos,"Earthing, safety & tools"
+ese-arrester,Level III,,,,ESE lightning arrester,nos,"Earthing, safety & tools"
+air-terminal,,,,,Conventional air terminal,nos,"Earthing, safety & tools"
+air-terminal,Copper 600 mm,,,,Conventional air terminal,nos,"Earthing, safety & tools"
+air-terminal,GI 600 mm,,,,Conventional air terminal,nos,"Earthing, safety & tools"
+helmet,,,,,Safety helmet,nos,"Earthing, safety & tools"
+helmet,White,,,,Safety helmet,nos,"Earthing, safety & tools"
+helmet,Yellow,,,,Safety helmet,nos,"Earthing, safety & tools"
+helmet,Blue,,,,Safety helmet,nos,"Earthing, safety & tools"
+helmet,Red,,,,Safety helmet,nos,"Earthing, safety & tools"
+safety-shoes,,,,,Safety shoes,pair,"Earthing, safety & tools"
+safety-shoes,Sizes 6–11,,,,Safety shoes,pair,"Earthing, safety & tools"
+elec-gloves,,,,,Electrical insulating gloves,pair,"Earthing, safety & tools"
+elec-gloves,Class 0,,,,Electrical insulating gloves,pair,"Earthing, safety & tools"
+elec-gloves,Class 2,,,,Electrical insulating gloves,pair,"Earthing, safety & tools"
+elec-gloves,Class 3,,,,Electrical insulating gloves,pair,"Earthing, safety & tools"
+harness,,,,,Full-body safety harness,nos,"Earthing, safety & tools"
+harness,Single lanyard,,,,Full-body safety harness,nos,"Earthing, safety & tools"
+harness,Double lanyard,,,,Full-body safety harness,nos,"Earthing, safety & tools"
+insulating-mat,,,,,Electrical insulating mat,m,"Earthing, safety & tools"
+insulating-mat,Class A 1.1 kV,,,,Electrical insulating mat,m,"Earthing, safety & tools"
+insulating-mat,Class B 3.3 kV,,,,Electrical insulating mat,m,"Earthing, safety & tools"
+insulating-mat,Class C 11 kV,,,,Electrical insulating mat,m,"Earthing, safety & tools"
+reflective-jacket,,,,,Reflective jacket,nos,"Earthing, safety & tools"
+reflective-jacket,Orange,,,,Reflective jacket,nos,"Earthing, safety & tools"
+reflective-jacket,Lime,,,,Reflective jacket,nos,"Earthing, safety & tools"
+insulation-tester,,,,,Insulation resistance tester,nos,"Earthing, safety & tools"
+insulation-tester,500 V / 1 kV,,,,Insulation resistance tester,nos,"Earthing, safety & tools"
+insulation-tester,Up to 5 kV,,,,Insulation resistance tester,nos,"Earthing, safety & tools"
+earth-tester,,,,,Earth resistance tester,nos,"Earthing, safety & tools"
+earth-tester,Digital 4-pole kit,,,,Earth resistance tester,nos,"Earthing, safety & tools"
+clamp-meter,,,,,Clamp meter,nos,"Earthing, safety & tools"
+clamp-meter,AC 600 A,,,,Clamp meter,nos,"Earthing, safety & tools"
+clamp-meter,AC/DC 1000 A,,,,Clamp meter,nos,"Earthing, safety & tools"
+crimping-tool,,,,,Crimping tool,nos,"Earthing, safety & tools"
+crimping-tool,Hand 1.5–16 sq mm,,,,Crimping tool,nos,"Earthing, safety & tools"
+crimping-tool,Hydraulic 16–400 sq mm,,,,Crimping tool,nos,"Earthing, safety & tools"
+insulation-tape,,,,,Insulation tape & consumables,pkt,"Earthing, safety & tools"
+insulation-tape,PVC tape,,,,Insulation tape & consumables,pkt,"Earthing, safety & tools"
+insulation-tape,Self-amalgamating tape,,,,Insulation tape & consumables,pkt,"Earthing, safety & tools"

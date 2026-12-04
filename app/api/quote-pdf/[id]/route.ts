@@ -21,7 +21,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
   const party = co ? { name: co.name, gstin: co.gstin, address: co.billing_address, city: co.city, state_code: co.state_code, pincode: co.pincode }
     : { name: rf?.company_name || rf?.name || "", gstin: rf?.gstin, address: rf?.deliver_to || "", city: "", state_code: rf?.gstin?.slice(0, 2) || "", pincode: "", contact_name: rf?.name, phone: rf?.phone };
   const pos = party.state_code || SELLER.stateCode;
-  const { lines, totals } = priceLines((items || []).map((i) => ({ name: i.description, option: i.option, hsn: i.hsn, unit: i.unit, qty: Number(i.qty), rate: Number(i.rate), gst_rate: Number(i.gst_rate) })), pos);
+  const { lines, totals } = priceLines((items || []).map((i) => ({ name: i.description, option: i.option, brand: i.brand || "", hsn: i.hsn, unit: i.unit, qty: Number(i.qty), rate: Number(i.rate), gst_rate: Number(i.gst_rate) })), pos);
   const pdf = await invoicePdf({ kind: "quote", number: q.number, date: new Date(q.created_at), orderNumber: "", poNumber: rf?.number || null, paymentNote: "",
     validUntil: q.valid_until, delivery: q.delivery, notes: q.notes, billTo: party, shipTo: party, placeOfSupply: pos, sellerEmail: siteEmail() || undefined,
     lines, subtotal: totals.subtotal, cgst: totals.cgst, sgst: totals.sgst, igst: totals.igst, total: totals.total });

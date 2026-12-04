@@ -32,10 +32,11 @@ export async function requireMe(next = "/account"): Promise<Me> {
   return me;
 }
 
-/** Signed in, member of an approved company. */
+/** Signed in, member of a company that is not on hold. (Account prices still need approval; list prices do not.) */
+export const canBuy = (c: Company | null) => !!c && c.status !== "suspended";
 export async function requireBuyer(next = "/account"): Promise<Me & { company: Company }> {
   const me = await requireMe(next);
-  if (!me.company || me.company.status !== "approved") redirect("/account");
+  if (!canBuy(me.company)) redirect(me.company ? "/account" : "/account/company");
   return me as Me & { company: Company };
 }
 

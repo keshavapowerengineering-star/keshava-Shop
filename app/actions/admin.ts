@@ -5,6 +5,7 @@ import { requireStaff } from "@/lib/auth";
 import { adminClient } from "@/lib/supabase/server";
 import { STATES, validateGSTIN } from "@/lib/gst";
 import type { FormState } from "@/components/form";
+import { splitRow } from "@/lib/csv";
 
 const str = (f: FormData, k: string, n = 500) => String(f.get(k) || "").trim().slice(0, n);
 const GST_RATES = [0, 0.25, 3, 5, 12, 18, 28, 40];
@@ -24,11 +25,13 @@ export async function saveProduct(_: FormState, f: FormData): Promise<FormState>
     const i = l.indexOf(":"); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : [l, ""];
   });
   const options = Array.from(new Set(str(f, "options", 3000).split("\n").map((l) => l.trim()).filter(Boolean)));
+  const brands = Array.from(new Set(str(f, "brands", 2000).split("\n").map((l) => l.trim()).filter(Boolean)));
+  if ([...options, ...brands].some((x) => x.includes("|"))) return { error: "Sizes and brands cannot contain “|”." };
   const hsn = str(f, "hsn", 8), gst = Number(str(f, "gst_rate", 6));
   if (hsn && !/^([0-9]{4}|[0-9]{6}|[0-9]{8})$/.test(hsn)) return { error: "HSN / SAC must be 4, 6 or 8 digits." };
   if (!GST_RATES.includes(gst)) return { error: "Choose a GST rate." };
   const row: Record<string, unknown> = {
-    id, category_id: s.category_id, subcategory_id: s.id, name: str(f, "name", 200), short: str(f, "short", 400), specs, options,
+    id, category_id: s.category_id, subcategory_id: s.id, name: str(f, "name", 200), short: str(f, "short", 400), specs, options, brands,
     unit: str(f, "unit", 20) || "nos", hsn, gst_rate: gst, sort: Number(str(f, "sort", 6)) || 0,
     popular: f.get("popular") === "on", active: f.get("active") === "on",
   };
@@ -74,49 +77,121 @@ export async function updateCompanyAdmin(_: FormState, f: FormData): Promise<For
   return { ok: "Saved." };
 }
 
-/** Saves the whole price list of one company. Inputs are named  p|<product>|<option>  ('' option = any size). Empty = no price. */
-export async function savePrices(_: FormState, f: FormData): Promise<FormState> {
-  await requireStaff();
+type Cell = { product_id: string; option: string; brand: string; price: number | null; mrp: number | null };
+/** Reads the price grid (inputs  p|product|size|brand  and optional  m|…  for MRP). */
+function readGrid(f: FormData): { cells: Cell[] } | { error: string } {
+  const cells = new Map<string, Cell>();
+  for (const [k, v] of f.entries()) {
+    if (!k.startsWith("p|") && !k.startsWith("m|")) continue;
+    const parts = k.split("|"); if (parts.length !== 4) continue;
+    const [kind, product_id, option, brand] = parts, key = `${product_id}|${option}|${brand}`;
+    const c = cells.get(key) || { product_id, option, brand, price: null, mrp: null };
+    const raw = String(v).replace(/[,₹\s]/g, "");
+    if (raw) {
+      const n = Number(raw);
+      if (!(n > 0) || n > 1e9) return { error: `“${raw}” for ${product_id}${option ? " / " + option : ""}${brand ? " / " + brand : ""} is not a valid amount.` };
+      if (kind === "p") c.price = Math.round(n * 100) / 100; else c.mrp = Math.round(n * 100) / 100;
+    }
+    cells.set(key, c);
+  }
+  for (const c of cells.values()) if (c.mrp !== null && c.price !== null && c.mrp < c.price) return { error: `MRP is below the price for ${c.product_id}${c.option ? " / " + c.option : ""}.` };
+  return { cells: [...cells.values()] };
+}
+
+/** Saves a whole price grid: the public list prices (company_id = null) or one company's account prices. */
+async function saveGrid(f: FormData, company: string | null): Promise<FormState> {
   const db = adminClient();
-  const company = str(f, "company_id", 40);
+  const g = readGrid(f); if ("error" in g) return g;
   const valid = str(f, "valid_until", 10) || null;
   if (valid && !/^\d{4}-\d{2}-\d{2}$/.test(valid)) return { error: "Bad date." };
-  const upserts: { company_id: string; product_id: string; option: string; price: number; valid_until: string | null }[] = [];
-  const clear: { product_id: string; option: string }[] = [];
-  for (const [k, v] of f.entries()) {
-    if (!k.startsWith("p|")) continue;
-    const [, product_id, ...rest] = k.split("|"); const option = rest.join("|");
-    const raw = String(v).replace(/[,₹\s]/g, "");
-    if (!raw) { clear.push({ product_id, option }); continue; }
-    const price = Number(raw);
-    if (!(price > 0) || price > 1e9) return { error: `Price for ${product_id}${option ? " / " + option : ""} is not a valid amount.` };
-    upserts.push({ company_id: company, product_id, option, price: Math.round(price * 100) / 100, valid_until: valid });
-  }
-  if (upserts.length) {
-    const { error } = await db.from("customer_prices").upsert(upserts, { onConflict: "company_id,product_id,option" });
+  const table = company ? "customer_prices" : "list_prices";
+  const keep = g.cells.filter((c) => c.price !== null);
+  if (keep.length) {
+    const rows = keep.map((c) => company
+      ? { company_id: company, product_id: c.product_id, option: c.option, brand: c.brand, price: c.price!, valid_until: valid }
+      : { product_id: c.product_id, option: c.option, brand: c.brand, price: c.price!, mrp: c.mrp });
+    const { error } = await db.from(table).upsert(rows, { onConflict: company ? "company_id,product_id,option,brand" : "product_id,option,brand" });
     if (error) return { error: error.message };
   }
-  // delete only prices that existed and were emptied (one query), not every empty box on the form
-  if (clear.length) {
-    const { data: existing } = await db.from("customer_prices").select("id,product_id,option").eq("company_id", company);
-    const emptied = new Set(clear.map((c) => `${c.product_id}|${c.option}`));
-    const ids = (existing || []).filter((r) => emptied.has(`${r.product_id}|${r.option}`)).map((r) => r.id);
-    if (ids.length) await db.from("customer_prices").delete().in("id", ids);
+  // delete only rows that existed and were emptied
+  const emptied = new Set(g.cells.filter((c) => c.price === null).map((c) => `${c.product_id}|${c.option}|${c.brand}`));
+  if (emptied.size) {
+    let q = db.from(table).select("id,product_id,option,brand");
+    if (company) q = q.eq("company_id", company);
+    const { data: existing } = await q;
+    const ids = (existing || []).filter((r) => emptied.has(`${r.product_id}|${r.option}|${r.brand}`)).map((r) => r.id);
+    if (ids.length) await db.from(table).delete().in("id", ids);
   }
+  return { ok: `Saved ${keep.length} price(s).` };
+}
+
+export async function savePrices(_: FormState, f: FormData): Promise<FormState> {
+  await requireStaff();
+  const company = str(f, "company_id", 40);
+  const r = await saveGrid(f, company);
   revalidatePath(`/admin/companies/${company}/prices`);
-  return { ok: `Saved ${upserts.length} price(s).` };
+  return r;
+}
+
+export async function saveListPrices(_: FormState, f: FormData): Promise<FormState> {
+  await requireStaff();
+  const r = await saveGrid(f, null);
+  revalidatePath("/admin/prices");
+  return r;
+}
+
+/** Paste from Excel (tab-separated) or upload a CSV:  code, size, brand, price, mrp.  Unknown sizes and brands are added to the product. */
+export async function importPrices(_: FormState, f: FormData): Promise<FormState> {
+  await requireStaff();
+  const db = adminClient();
+  const company = str(f, "company_id", 40) || null;
+  let text = String(f.get("paste") || "");
+  const file = f.get("file");
+  if (file instanceof File && file.size > 0) { if (file.size > 2_000_000) return { error: "File too large (max 2 MB)." }; text += "\n" + await file.text(); }
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (!lines.length) return { error: "Paste rows or choose a CSV file." };
+  const split = splitRow;
+  const { data: prods } = await db.from("products").select("id,options,brands");
+  const byId = new Map((prods || []).map((p) => [p.id, { options: [...(p.options as string[])], brands: [...(p.brands as string[])], changed: false }]));
+  const rows: Record<string, unknown>[] = [], errors: string[] = [];
+  lines.forEach((l, i) => {
+    const [code = "", size = "", brand = "", price = "", mrp = ""] = split(l);
+    if (i === 0 && /code|product/i.test(code) && !/\d/.test(price)) return; // header row
+    const id = code.toLowerCase().replace(/^kis-/, "");
+    const p = byId.get(id);
+    const n = Number(price.replace(/[,₹\s]/g, "")), m = mrp ? Number(mrp.replace(/[,₹\s]/g, "")) : null;
+    if (!price.trim()) return; // row left blank in the template: skip
+    if (!p) { errors.push(`line ${i + 1}: unknown product code “${code}”`); return; }
+    if (!(n > 0)) { errors.push(`line ${i + 1}: price “${price}” is not a number`); return; }
+    if (m !== null && !(m >= n)) { errors.push(`line ${i + 1}: MRP must be at least the price`); return; }
+    if (brand.includes("|") || size.includes("|")) { errors.push(`line ${i + 1}: “|” is not allowed`); return; }
+    if (size && !p.options.includes(size)) { p.options.push(size); p.changed = true; }
+    if (brand && !p.brands.includes(brand)) { p.brands.push(brand); p.changed = true; }
+    rows.push(company ? { company_id: company, product_id: id, option: size, brand, price: Math.round(n * 100) / 100 }
+                      : { product_id: id, option: size, brand, price: Math.round(n * 100) / 100, mrp: m });
+  });
+  if (errors.length) return { error: `Nothing saved. Please fix: ${errors.slice(0, 8).join("; ")}${errors.length > 8 ? ` (and ${errors.length - 8} more)` : ""}.` };
+  if (!rows.length) return { error: "No price rows found." };
+  for (const [id, p] of byId) if (p.changed) await db.from("products").update({ options: p.options, brands: p.brands }).eq("id", id);
+  const { error } = await db.from(company ? "customer_prices" : "list_prices").upsert(rows, { onConflict: company ? "company_id,product_id,option,brand" : "product_id,option,brand" });
+  if (error) return { error: error.message };
+  revalidateTag("catalog"); revalidatePath(company ? `/admin/companies/${company}/prices` : "/admin/prices");
+  const added = [...byId.values()].filter((p) => p.changed).length;
+  return { ok: `Imported ${rows.length} price(s).${added ? ` New sizes or brands were added to ${added} product(s).` : ""}` };
 }
 
 export async function copyPrices(_: FormState, f: FormData): Promise<FormState> {
   await requireStaff();
   const db = adminClient();
   const to = str(f, "company_id", 40), from = str(f, "from_company", 40), pct = Number(str(f, "adjust_pct", 6) || 0);
-  if (!from || from === to) return { error: "Choose another company to copy from." };
+  if (!from || from === to) return { error: "Choose where to copy from." };
   if (!(pct > -90 && pct < 500)) return { error: "Adjustment should be a percentage, e.g. -5 or 3." };
-  const { data } = await db.from("customer_prices").select("product_id,option,price,valid_until").eq("company_id", from);
-  if (!data?.length) return { error: "That company has no prices." };
-  const rows = data.map((r) => ({ company_id: to, product_id: r.product_id, option: r.option, price: Math.round(Number(r.price) * (1 + pct / 100) * 100) / 100, valid_until: r.valid_until }));
-  const { error } = await db.from("customer_prices").upsert(rows, { onConflict: "company_id,product_id,option" });
+  const { data } = from === "list"
+    ? await db.from("list_prices").select("product_id,option,brand,price")
+    : await db.from("customer_prices").select("product_id,option,brand,price,valid_until").eq("company_id", from);
+  if (!data?.length) return { error: "There are no prices to copy." };
+  const rows = data.map((r) => ({ company_id: to, product_id: r.product_id, option: r.option, brand: r.brand, price: Math.round(Number(r.price) * (1 + pct / 100) * 100) / 100, valid_until: (r as { valid_until?: string | null }).valid_until ?? null }));
+  const { error } = await db.from("customer_prices").upsert(rows, { onConflict: "company_id,product_id,option,brand" });
   if (error) return { error: error.message };
   revalidatePath(`/admin/companies/${to}/prices`);
   return { ok: `Copied ${rows.length} price(s)${pct ? ` with ${pct > 0 ? "+" : ""}${pct}%` : ""}.` };
@@ -141,7 +216,7 @@ export async function updateRfq(_: FormState, f: FormData): Promise<FormState> {
   return { ok: "Saved." };
 }
 
-type QLine = { product_id?: string | null; description: string; option?: string; hsn?: string; unit?: string; qty: number; rate: number; gst_rate: number };
+type QLine = { product_id?: string | null; description: string; option?: string; brand?: string; hsn?: string; unit?: string; qty: number; rate: number; gst_rate: number };
 
 export async function saveQuote(_: FormState, f: FormData): Promise<FormState> {
   const me = await requireStaff();
@@ -163,7 +238,7 @@ export async function saveQuote(_: FormState, f: FormData): Promise<FormState> {
   const { data: prods } = await db.from("products").select("id").in("id", lines.map((l) => l.product_id).filter(Boolean) as string[]);
   const known = new Set((prods || []).map((p) => p.id));
   const { error: e2 } = await db.from("quote_items").insert(lines.map((l, i) => ({
-    quote_id: q.id, product_id: l.product_id && known.has(l.product_id) ? l.product_id : null, description: l.description.trim().slice(0, 300), option: (l.option || "").slice(0, 120),
+    quote_id: q.id, product_id: l.product_id && known.has(l.product_id) ? l.product_id : null, description: l.description.trim().slice(0, 300), option: (l.option || "").slice(0, 120), brand: (l.brand || "").slice(0, 80),
     hsn: l.hsn || "", unit: (l.unit || "nos").slice(0, 20), qty: Number(l.qty), rate: Math.round(Number(l.rate) * 100) / 100, gst_rate: Number(l.gst_rate), sort: i,
   })));
   if (e2) { await db.from("quotes").delete().eq("id", q.id); return { error: e2.message }; }

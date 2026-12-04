@@ -266,3 +266,13 @@ main{min-height:60vh}
 .ftr .fb a{color:var(--dim)}
 @media (max-width:860px){.ftr .g{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.ftr .g{grid-template-columns:1fr}}
+
+/* prices & brands */
+.ptag em.mine,.tot.mine{display:inline-block;font-style:normal;font-size:.72rem;font-weight:600;color:var(--teal);background:var(--teal-l);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.ptag .pt2{display:block;font-size:.84rem;font-weight:400;color:var(--muted);margin-top:2px}
+.ptag .pt2 s,.price s.mrp{color:var(--dim);margin-right:8px;font-weight:400}
+.ptag .pt2 span{display:block}
+.off{display:inline-block;color:var(--green);background:#E6F4E8;border-radius:4px;padding:1px 7px;font-size:.82rem;font-weight:600}
+.price.na{color:var(--dim);font-size:1.1rem}
+.brandname{display:block;color:var(--blue);font-size:1.15rem;font-weight:600;margin:-12px 0 14px}
+.tot.mine{margin:6px 0 0}

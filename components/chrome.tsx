@@ -50,7 +50,7 @@ export function CategoriesMenu({ cats }: { cats: { id: string; name: string }[] 
 /** Track Order · Quick Order · Cart (approved buyers) or Quote list (everyone else). */
 export function HeaderIcons() {
   const { me, q } = useMe();
-  const buyer = !!me?.user && me.company?.status === "approved";
+  const buyer = !!me?.user && !!me.company && me.company.status !== "suspended";
   return (
     <div className="hicons">
       <Link className="hicon" href="/account/orders">{I.track}<span className="l">Track Order</span></Link>

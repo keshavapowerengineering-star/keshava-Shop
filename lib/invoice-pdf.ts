@@ -8,7 +8,7 @@ export type InvoiceParty = { name: string; gstin?: string | null; address: strin
 export type InvoiceData = {
   number: string; date: Date; orderNumber: string; poNumber?: string | null; paymentNote: string;
   billTo: InvoiceParty; shipTo: InvoiceParty; placeOfSupply: string; sellerEmail?: string;
-  lines: { name: string; option: string; hsn: string; qty: number; unit: string; rate: number; gst_rate: number; taxable: number; tax: number }[];
+  lines: { name: string; option: string; brand?: string; hsn: string; qty: number; unit: string; rate: number; gst_rate: number; taxable: number; tax: number }[];
   subtotal: number; cgst: number; sgst: number; igst: number; total: number;
   irn?: string | null;
   /** "quote" prints a quotation instead of a tax invoice. */
@@ -125,7 +125,7 @@ export async function invoicePdf(d: InvoiceData): Promise<Uint8Array> {
     text(`${isQ ? "Quotation" : "Tax invoice"} ${d.number} (continued)`, M, y - 10, { size: 9, font: bold }); y -= 30; header();
   };
   d.lines.forEach((l, i) => {
-    const desc = wrap(l.option ? `${l.name} - ${l.option}` : l.name, reg, 8.5, cols[1][1] - 6);
+    const desc = wrap([l.name, l.option, l.brand ? `Make: ${l.brand}` : ""].filter(Boolean).join(" - "), reg, 8.5, cols[1][1] - 6);
     const h = (desc.length - 1) * 10.5 + 17;
     if (y - h < M + 24) newPage();
     text(String(i + 1), xs[0] + 3, y, { size: 8.5 });

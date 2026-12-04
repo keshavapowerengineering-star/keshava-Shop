@@ -3,7 +3,7 @@ export type Subcategory = { id: string; category_id: string; name: string; descr
 export type Product = {
   id: string; category_id: string; subcategory_id: string; name: string; short: string;
   specs: [string, string][]; options: string[]; unit: string; icon_svg: string;
-  hsn: string; gst_rate: number; sort: number; popular: boolean; active: boolean;
+  hsn: string; gst_rate: number; sort: number; popular: boolean; active: boolean; brands: string[];
 };
 export type Company = {
   id: string; name: string; gstin: string | null; state_code: string; billing_address: string; city: string;

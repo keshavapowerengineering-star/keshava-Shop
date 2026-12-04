@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-export function CartQty({ pid, option, qty, unit }: { pid: string; option: string; qty: number; unit: string }) {
+export function CartQty({ pid, option, brand, qty, unit }: { pid: string; option: string; brand: string; qty: number; unit: string }) {
   const router = useRouter();
   const [v, setV] = useState(String(qty));
   const [busy, setBusy] = useState(false);
@@ -10,7 +10,7 @@ export function CartQty({ pid, option, qty, unit }: { pid: string; option: strin
     const n = Number(v);
     if (mode === "set" && (!(n > 0) || n === qty)) { setV(String(qty)); return; }
     setBusy(true);
-    await fetch("/api/cart", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ product_id: pid, option, qty: n, mode }) });
+    await fetch("/api/cart", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ product_id: pid, option, brand, qty: n, mode }) });
     setBusy(false); window.dispatchEvent(new CustomEvent("kp-cart")); router.refresh();
   }
   return (

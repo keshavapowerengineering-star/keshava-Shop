@@ -88,3 +88,25 @@ test("Quotation PDF for a visitor without an account (no address, no GSTIN)", as
   assert.ok(pdf.length > 2000);
   writeFileSync("/tmp/quote-test.pdf", pdf);
 });
+
+import { pick, effective, lowest, withGst } from "../lib/price-pick";
+test("Price choice: specific beats general, account beats list", () => {
+  const list = [{ o: "", b: "", p: 100, m: 120 }, { o: "4 sq mm", b: "", p: 150 }, { o: "4 sq mm", b: "B", p: 160 }];
+  const mine = [{ o: "", b: "", p: 90 }];
+  assert.equal(pick(list, "4 sq mm", "B")!.p, 160);
+  assert.equal(pick(list, "4 sq mm", "A")!.p, 150);
+  assert.equal(pick(list, "1 sq mm", "A")!.p, 100);
+  assert.deepEqual(effective(undefined, list, "1 sq mm", ""), { p: 100, m: 120, mine: false });
+  assert.deepEqual(effective(mine, list, "4 sq mm", "B"), { p: 90, m: 160, mine: true });
+  assert.equal(effective([], [], "", ""), null);
+  const lo = lowest(undefined, list, ["1 sq mm", "4 sq mm"], ["A", "B"])!;
+  assert.equal(lo.e.p, 100); assert.equal(lo.varies, true);
+  assert.equal(withGst(25.85 / 1.18, 18), 25.85);
+});
+
+import { splitRow } from "../lib/csv";
+test("Price import rows: CSV with quotes, and Excel paste", () => {
+  assert.deepEqual(splitRow('mccb,100 A 3P,"Brand, Ltd",5400,6200'), ["mccb", "100 A 3P", "Brand, Ltd", "5400", "6200"]);
+  assert.deepEqual(splitRow("frls-wire\t1.5 sq mm\t\t1850"), ["frls-wire", "1.5 sq mm", "", "1850"]);
+  assert.deepEqual(splitRow('a,"say ""hi""",3'), ["a", 'say "hi"', "3"]);
+});

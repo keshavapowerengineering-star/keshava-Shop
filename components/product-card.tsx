@@ -15,13 +15,13 @@ export function ProductCard({ p, sub, cat }: { p: Product; sub: string; cat: str
     <article className="pc">
       <Link className="pc-pic" href={`/p/${p.id}`} tabIndex={-1} aria-hidden="true"><Icon svg={p.icon_svg} /></Link>
       <div className="pc-b">
-        <span className="lab">{sub}</span>
+        <span className="lab">{p.brands?.length ? p.brands.join(" · ") : sub}</span>
         <h3><Link href={`/p/${p.id}`}>{p.name}</Link></h3>
         <p className="sku">Code: {sku(p.id)}</p>
         {key && <p className="pc-k"><b>{key[0]}:</b> {key[1]}</p>}
-        <PriceTag id={p.id} unit={p.unit} />
+        <PriceTag id={p.id} unit={p.unit} gst={Number(p.gst_rate)} options={p.options} brands={p.brands || []} />
       </div>
-      <div className="pc-f"><CardAction id={p.id} name={p.name} cat={cat} unit={p.unit} options={p.options} /></div>
+      <div className="pc-f"><CardAction id={p.id} name={p.name} cat={cat} unit={p.unit} options={p.options} brands={p.brands || []} /></div>
     </article>
   );
 }
