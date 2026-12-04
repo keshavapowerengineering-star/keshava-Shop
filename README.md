@@ -99,6 +99,7 @@ From now on, the admin area is the place to edit products.
 
 ## How it is built
 - `app/` Next.js pages. Catalogue pages are static and refreshed every 5 minutes; prices load per customer from `/api/prices`.
+- Look: `public/css/store.css` (light B2B store layout: two-row header with Categories menu and big search, banners, category tiles, filter sidebar, product cards, split product page with buy box) and `public/css/app.css` (account, cart and admin pages). Colours are set at the top of `store.css`.
 - `lib/gst.ts` GSTIN check digit, CGST/SGST vs IGST by place of supply (delivery state), paise rounding. `lib/invoice-pdf.ts` invoice and quotation PDFs.
 - `lib/cashfree.ts` Cashfree PG API (orders, status, webhook signature). Payment status is always re-read from Cashfree; the browser and webhook body are not trusted.
 - `supabase/migrations/0001_init.sql` tables, row-level security (browser can only read its own company's data; all writes go through the server), invoice numbering.

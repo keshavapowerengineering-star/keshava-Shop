@@ -1,10 +1,13 @@
 import Link from "next/link";
 import type { Product } from "@/lib/types";
-import { AddToQuote, PriceTag } from "./prices";
+import { CardAction, PriceTag } from "./prices";
 
 export function Icon({ svg, className = "pic" }: { svg: string; className?: string }) {
   return <svg className={className} viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: svg }} />;
 }
+
+/** Product code shown like a SKU, e.g. KIS-MCCB */
+export const sku = (id: string) => "KIS-" + id.toUpperCase();
 
 export function ProductCard({ p, sub, cat }: { p: Product; sub: string; cat: string }) {
   const key = p.specs[0];
@@ -14,11 +17,11 @@ export function ProductCard({ p, sub, cat }: { p: Product; sub: string; cat: str
       <div className="pc-b">
         <span className="lab">{sub}</span>
         <h3><Link href={`/p/${p.id}`}>{p.name}</Link></h3>
-        <p>{p.short}</p>
+        <p className="sku">Code: {sku(p.id)}</p>
         {key && <p className="pc-k"><b>{key[0]}:</b> {key[1]}</p>}
-        <PriceTag id={p.id} />
+        <PriceTag id={p.id} unit={p.unit} />
       </div>
-      <div className="pc-f"><Link className="pc-v" href={`/p/${p.id}`}>Details →</Link><AddToQuote name={p.name} cat={cat} unit={p.unit} id={p.id} /></div>
+      <div className="pc-f"><CardAction id={p.id} name={p.name} cat={cat} unit={p.unit} options={p.options} /></div>
     </article>
   );
 }

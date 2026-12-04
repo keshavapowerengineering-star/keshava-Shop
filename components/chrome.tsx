@@ -1,52 +1,64 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { loadQuote } from "@/lib/quote-list";
+import { I } from "./icons";
 
 type MeInfo = { user: { name: string } | null; company: { name: string; status: string } | null; staff: boolean; cart: number };
 
-export function HeaderButtons() {
+function useMe() {
+  const [me, setMe] = useState<MeInfo | null>(null);
+  const [q, setQ] = useState(0);
+  useEffect(() => {
+    const sync = () => setQ(loadQuote().length);
+    const loadMe = () => fetch("/api/me", { cache: "no-store" }).then((r) => r.json()).then(setMe).catch(() => setMe({ user: null, company: null, staff: false, cart: 0 }));
+    sync(); loadMe();
+    window.addEventListener("kp-rfq", sync); window.addEventListener("storage", sync); window.addEventListener("kp-cart", loadMe);
+    return () => { window.removeEventListener("kp-rfq", sync); window.removeEventListener("storage", sync); window.removeEventListener("kp-cart", loadMe); };
+  }, []);
+  return { me, q };
+}
+
+/** "Login / Register" button (or "My account") at the right of the first header row. */
+export function LoginButton() {
+  const { me } = useMe();
+  if (me?.user) return <Link className="login-btn" href="/account">My Account</Link>;
+  return <Link className="login-btn" href="/login">Login / Register</Link>;
+}
+
+/** Categories drop-down button. */
+export function CategoriesMenu({ cats }: { cats: { id: string; name: string }[] }) {
   const [open, setOpen] = useState(false);
-  const [light, setLight] = useState(false);
-  useEffect(() => { setLight(document.documentElement.getAttribute("data-theme") === "light"); }, []);
-  useEffect(() => { document.getElementById("nav")?.classList.toggle("open", open); document.body.classList.toggle("nav-open", open); }, [open]);
-  const toggleTheme = () => {
-    const t = light ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", t);
-    try { localStorage.setItem("kp-theme", t); } catch { /* ignore */ }
-    setLight(!light);
-  };
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const close = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("click", close); document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("click", close); document.removeEventListener("keydown", esc); };
+  }, []);
   return (
-    <>
-      <button className="burger" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>MENU</button>
-      <button className="theme-tg" type="button" aria-label={light ? "Switch to dark mode" : "Switch to light mode"} title="Switch theme" onClick={toggleTheme}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><g className="sun"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></g><path className="moon" d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z" /></svg>
-      </button>
-    </>
+    <div ref={ref}>
+      <button type="button" className="cat-btn" aria-expanded={open} aria-controls="catmenu" onClick={() => setOpen(!open)}>{I.menu}<span>Categories</span></button>
+      <nav id="catmenu" className="catmenu" hidden={!open} aria-label="Product categories">
+        {cats.map((c) => <Link key={c.id} href={`/${c.id}`} onClick={() => setOpen(false)}>{c.name}{I.chev}</Link>)}
+        <Link className="more" href="/#categories" onClick={() => setOpen(false)}>View all categories</Link>
+      </nav>
+    </div>
   );
 }
 
-/** Quote-list count, account and cart links in the shop bar. */
-export function ShopBarRight() {
-  const [q, setQ] = useState(0);
-  const [me, setMe] = useState<MeInfo | null>(null);
-  useEffect(() => {
-    const sync = () => setQ(loadQuote().length);
-    sync();
-    window.addEventListener("kp-rfq", sync); window.addEventListener("storage", sync);
-    const loadMe = () => fetch("/api/me", { cache: "no-store" }).then((r) => r.json()).then(setMe).catch(() => setMe(null));
-    loadMe();
-    window.addEventListener("kp-cart", loadMe);
-    return () => { window.removeEventListener("kp-rfq", sync); window.removeEventListener("storage", sync); window.removeEventListener("kp-cart", loadMe); };
-  }, []);
+/** Track Order · Quick Order · Cart (approved buyers) or Quote list (everyone else). */
+export function HeaderIcons() {
+  const { me, q } = useMe();
+  const buyer = !!me?.user && me.company?.status === "approved";
   return (
-    <div className="sb-right">
-      <Link className="sb-q" href="/quote">Quote list <b className="qn">{q}</b></Link>
-      {me?.user && me.company?.status === "approved" && <Link className="sb-q" href="/cart">Cart <b>{me.cart}</b></Link>}
-      {me?.staff && <Link className="sb-q" href="/admin">Admin</Link>}
-      {me === null ? null : me.user
-        ? <Link className="sb-q acc" href="/account" title={me.company?.name || ""}>Account</Link>
-        : <Link className="sb-q acc" href="/login">Log in</Link>}
+    <div className="hicons">
+      <Link className="hicon" href="/account/orders">{I.track}<span className="l">Track Order</span></Link>
+      <Link className="hicon" href="/quote">{I.bolt}<span className="l">Quick Order</span>{buyer && q > 0 && <b className="cnt">{q}</b>}</Link>
+      {buyer
+        ? <Link className="hicon" href="/cart">{I.cart}<span className="l">Cart</span>{me!.cart > 0 && <b className="cnt">{me!.cart}</b>}</Link>
+        : <Link className="hicon" href="/quote">{I.cart}<span className="l">Quote list</span>{q > 0 && <b className="cnt">{q}</b>}</Link>}
+      {me?.staff && <Link className="hicon" href="/admin">{I.list}<span className="l">Admin</span></Link>}
     </div>
   );
 }

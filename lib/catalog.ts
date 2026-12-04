@@ -44,7 +44,7 @@ export function searchProducts(products: Product[], q: string): Product[] {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) return [];
   const scored = products.map((p) => {
-    const hay = [p.name, p.short, p.unit, ...p.options, ...p.specs.flat()].join(" ").toLowerCase();
+    const hay = [p.name, p.short, p.unit, p.id, "kis-" + p.id, ...p.options, ...p.specs.flat()].join(" ").toLowerCase();
     const name = p.name.toLowerCase();
     let score = 0;
     for (const w of words) {
