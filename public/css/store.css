@@ -276,3 +276,4 @@ main{min-height:60vh}
 .price.na{color:var(--dim);font-size:1.1rem}
 .brandname{display:block;color:var(--blue);font-size:1.15rem;font-weight:600;margin:-12px 0 14px}
 .tot.mine{margin:6px 0 0}
+.optsel{width:100%;max-width:520px;padding:12px 14px;border:1.5px solid var(--blue);border-radius:6px;font:inherit;font-size:1rem;color:var(--text);background:#fff;margin-bottom:24px}

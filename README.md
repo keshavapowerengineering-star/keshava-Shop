@@ -59,6 +59,11 @@ update profiles set is_staff = true where email = 'you@example.com';
 After that, staff can give other users admin access from Admin → Customers → (company) → Users.
 
 ### 5. Load prices and brands
+- **Polycab price list (ready):** SQL editor → run `supabase/data/polycab_2026_12.sql`. It loads 746 Polycab prices
+  (lists no. 8 w.e.f. 1 Dec 2026 and no. 6 w.e.f. 24 Oct 2026) onto 21 cable products, adds 14 new cable products and two
+  sub-categories (data & CCTV cables; submersible, welding & service cables). Prices are treated as before GST. The same
+  prices are in `data/polycab_2026_12.csv` for checking. For a new Polycab list, update the figures in
+  `scripts/pricelists/polycab_2026_12.py`, run it, and run the new SQL.
 - **List prices** (everyone sees them, shown with GST added): Admin → List prices. Fill the grid, or open
   `data/price-list-template.csv` in Excel (every product code and size), fill `brand`, `price_before_gst` and optional `mrp`,
   then paste the rows into “Import from Excel / CSV”. A row can be repeated for each brand. New sizes and brands are added automatically.

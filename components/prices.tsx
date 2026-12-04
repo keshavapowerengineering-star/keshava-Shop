@@ -128,8 +128,12 @@ export function ProductBuy({ id, name, cat, sub, unit, options, brands, gst, pic
           <p className="sku">Code: &nbsp;KIS-{id.toUpperCase()}</p>
           {brands.length > 0 && <><h4>Brand</h4>
             <div className="chips" role="group" aria-label="Brand">{brands.map((b) => <button key={b} type="button" className="chip" aria-pressed={b === brand} onClick={() => { setBrand(b); setMsg(""); }}>{b}</button>)}</div></>}
-          {options.length > 0 && <><h4>Rating / size</h4>
+          {options.length > 0 && options.length <= 16 && <><h4>Rating / size</h4>
             <div className="chips" role="group" aria-label="Rating / size">{options.map((o) => <button key={o} type="button" className="chip" aria-pressed={o === opt} onClick={() => { setOpt(o); setMsg(""); }}>{o}</button>)}</div></>}
+          {options.length > 16 && <><h4><label htmlFor="optsel">Rating / size ({options.length} available)</label></h4>
+            <select id="optsel" className="optsel" value={opt} onChange={(e) => { setOpt(e.target.value); setMsg(""); }}>
+              {options.map((o) => { const x = effective(mine[id], list[id], o, brand); return <option key={o} value={o}>{o}{x ? ` — ${fmtINR(withGst(x.p, gst))} incl GST` : ""}</option>; })}
+            </select></>}
           <a className="btn" href={wa}>Ask on WhatsApp</a>
           <div className="feats">
             <div><Glyph k="gst" />GST invoice, claim input credit</div>

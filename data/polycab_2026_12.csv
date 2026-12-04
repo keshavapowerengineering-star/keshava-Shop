@@ -1,0 +1,747 @@
+code,size,brand,price_before_gst,unit,product
+flex-cable,1C x 0.5 sq mm,Polycab,21.30,m,Flexible cable
+flex-cable,1C x 0.75 sq mm,Polycab,30.70,m,Flexible cable
+flex-cable,1C x 1 sq mm,Polycab,39.50,m,Flexible cable
+flex-cable,1C x 1.5 sq mm,Polycab,56.75,m,Flexible cable
+flex-cable,1C x 2.5 sq mm,Polycab,95.00,m,Flexible cable
+flex-cable,1C x 4 sq mm,Polycab,151.40,m,Flexible cable
+flex-cable,1C x 6 sq mm,Polycab,223.30,m,Flexible cable
+flex-cable,1C x 10 sq mm,Polycab,381.25,m,Flexible cable
+flex-cable,1C x 16 sq mm,Polycab,587.00,m,Flexible cable
+flex-cable,1C x 25 sq mm,Polycab,954.00,m,Flexible cable
+flex-cable,1C x 35 sq mm,Polycab,1319.00,m,Flexible cable
+flex-cable,1C x 50 sq mm,Polycab,1882.00,m,Flexible cable
+flex-cable,1C x 70 sq mm,Polycab,2638.00,m,Flexible cable
+flex-cable,1C x 95 sq mm,Polycab,3489.00,m,Flexible cable
+flex-cable,1C x 120 sq mm,Polycab,4506.00,m,Flexible cable
+flex-cable,1C x 150 sq mm,Polycab,5642.00,m,Flexible cable
+flex-cable,1C x 185 sq mm,Polycab,6989.00,m,Flexible cable
+flex-cable,1C x 240 sq mm,Polycab,9063.00,m,Flexible cable
+flex-cable,1C x 300 sq mm,Polycab,11333.00,m,Flexible cable
+flex-cable,1C x 400 sq mm,Polycab,14934.00,m,Flexible cable
+flex-cable,2C x 0.5 sq mm,Polycab,57.00,m,Flexible cable
+flex-cable,2C x 0.75 sq mm,Polycab,79.10,m,Flexible cable
+flex-cable,2C x 1 sq mm,Polycab,98.00,m,Flexible cable
+flex-cable,2C x 1.5 sq mm,Polycab,136.50,m,Flexible cable
+flex-cable,2C x 2.5 sq mm,Polycab,217.00,m,Flexible cable
+flex-cable,2C x 4 sq mm,Polycab,329.00,m,Flexible cable
+flex-cable,2C x 6 sq mm,Polycab,485.00,m,Flexible cable
+flex-cable,2C x 10 sq mm,Polycab,833.00,m,Flexible cable
+flex-cable,2C x 16 sq mm,Polycab,1269.00,m,Flexible cable
+flex-cable,2C x 25 sq mm,Polycab,2129.00,m,Flexible cable
+flex-cable,2C x 35 sq mm,Polycab,2959.00,m,Flexible cable
+flex-cable,2C x 50 sq mm,Polycab,4199.00,m,Flexible cable
+flex-cable,2C x 70 sq mm,Polycab,5897.00,m,Flexible cable
+flex-cable,3C x 0.5 sq mm,Polycab,78.00,m,Flexible cable
+flex-cable,3C x 0.75 sq mm,Polycab,107.85,m,Flexible cable
+flex-cable,3C x 1 sq mm,Polycab,139.00,m,Flexible cable
+flex-cable,3C x 1.5 sq mm,Polycab,193.05,m,Flexible cable
+flex-cable,3C x 2.5 sq mm,Polycab,309.00,m,Flexible cable
+flex-cable,3C x 4 sq mm,Polycab,479.00,m,Flexible cable
+flex-cable,3C x 6 sq mm,Polycab,706.00,m,Flexible cable
+flex-cable,3C x 10 sq mm,Polycab,1216.00,m,Flexible cable
+flex-cable,3C x 16 sq mm,Polycab,1858.00,m,Flexible cable
+flex-cable,3C x 25 sq mm,Polycab,3114.00,m,Flexible cable
+flex-cable,3C x 35 sq mm,Polycab,4345.00,m,Flexible cable
+flex-cable,3C x 50 sq mm,Polycab,6189.00,m,Flexible cable
+flex-cable,3C x 70 sq mm,Polycab,8611.00,m,Flexible cable
+flex-cable,3C x 95 sq mm,Polycab,11863.00,m,Flexible cable
+flex-cable,3C x 120 sq mm,Polycab,15165.00,m,Flexible cable
+flex-cable,3C x 150 sq mm,Polycab,19108.00,m,Flexible cable
+flex-cable,3C x 185 sq mm,Polycab,23059.00,m,Flexible cable
+flex-cable,3C x 240 sq mm,Polycab,30734.00,m,Flexible cable
+flex-cable,3C x 300 sq mm,Polycab,37503.00,m,Flexible cable
+flex-cable,3C x 400 sq mm,Polycab,49062.00,m,Flexible cable
+flex-cable,4C x 0.5 sq mm,Polycab,101.35,m,Flexible cable
+flex-cable,4C x 0.75 sq mm,Polycab,142.20,m,Flexible cable
+flex-cable,4C x 1 sq mm,Polycab,181.65,m,Flexible cable
+flex-cable,4C x 1.5 sq mm,Polycab,258.00,m,Flexible cable
+flex-cable,4C x 2.5 sq mm,Polycab,420.00,m,Flexible cable
+flex-cable,4C x 4 sq mm,Polycab,626.00,m,Flexible cable
+flex-cable,4C x 6 sq mm,Polycab,930.00,m,Flexible cable
+flex-cable,4C x 10 sq mm,Polycab,1600.00,m,Flexible cable
+flex-cable,4C x 16 sq mm,Polycab,2457.00,m,Flexible cable
+flex-cable,4C x 25 sq mm,Polycab,4130.00,m,Flexible cable
+flex-cable,4C x 35 sq mm,Polycab,5755.00,m,Flexible cable
+flex-cable,4C x 50 sq mm,Polycab,8182.00,m,Flexible cable
+flex-cable,4C x 70 sq mm,Polycab,11424.00,m,Flexible cable
+flex-cable,4C x 95 sq mm,Polycab,15700.00,m,Flexible cable
+flex-cable,4C x 120 sq mm,Polycab,20185.00,m,Flexible cable
+flex-cable,4C x 150 sq mm,Polycab,25251.00,m,Flexible cable
+flex-cable,4C x 185 sq mm,Polycab,30485.00,m,Flexible cable
+flex-cable,4C x 240 sq mm,Polycab,40361.00,m,Flexible cable
+flex-cable,4C x 300 sq mm,Polycab,50576.00,m,Flexible cable
+flex-cable,4C x 400 sq mm,Polycab,67439.00,m,Flexible cable
+flex-cable,5C x 0.5 sq mm,Polycab,125.90,m,Flexible cable
+flex-cable,5C x 0.75 sq mm,Polycab,181.30,m,Flexible cable
+flex-cable,5C x 1 sq mm,Polycab,236.85,m,Flexible cable
+flex-cable,5C x 1.5 sq mm,Polycab,334.45,m,Flexible cable
+flex-cable,5C x 2.5 sq mm,Polycab,545.00,m,Flexible cable
+flex-cable,5C x 4 sq mm,Polycab,889.00,m,Flexible cable
+flex-cable,5C x 6 sq mm,Polycab,1317.00,m,Flexible cable
+flex-cable,5C x 10 sq mm,Polycab,2275.00,m,Flexible cable
+flex-cable,5C x 16 sq mm,Polycab,3448.00,m,Flexible cable
+flex-cable,5C x 25 sq mm,Polycab,5484.00,m,Flexible cable
+flex-cable,5C x 35 sq mm,Polycab,7634.00,m,Flexible cable
+flex-cable,5C x 50 sq mm,Polycab,10897.00,m,Flexible cable
+flex-cable,5C x 70 sq mm,Polycab,15156.00,m,Flexible cable
+flex-cable,6C x 0.5 sq mm,Polycab,150.05,m,Flexible cable
+flex-cable,6C x 0.75 sq mm,Polycab,216.35,m,Flexible cable
+flex-cable,6C x 1 sq mm,Polycab,282.15,m,Flexible cable
+flex-cable,6C x 1.5 sq mm,Polycab,396.85,m,Flexible cable
+flex-cable,6C x 2.5 sq mm,Polycab,658.00,m,Flexible cable
+flex-cable,6C x 4 sq mm,Polycab,1064.00,m,Flexible cable
+flex-cable,6C x 6 sq mm,Polycab,1579.00,m,Flexible cable
+flex-cable,7C x 0.5 sq mm,Polycab,169.75,m,Flexible cable
+flex-cable,7C x 0.75 sq mm,Polycab,248.75,m,Flexible cable
+flex-cable,7C x 1 sq mm,Polycab,323.75,m,Flexible cable
+flex-cable,7C x 1.5 sq mm,Polycab,461.25,m,Flexible cable
+flex-cable,7C x 2.5 sq mm,Polycab,760.00,m,Flexible cable
+flex-cable,7C x 4 sq mm,Polycab,1293.00,m,Flexible cable
+flex-cable,8C x 0.5 sq mm,Polycab,199.00,m,Flexible cable
+flex-cable,8C x 0.75 sq mm,Polycab,285.75,m,Flexible cable
+flex-cable,8C x 1 sq mm,Polycab,372.50,m,Flexible cable
+flex-cable,8C x 1.5 sq mm,Polycab,529.50,m,Flexible cable
+flex-cable,8C x 2.5 sq mm,Polycab,870.00,m,Flexible cable
+flex-cable,10C x 0.5 sq mm,Polycab,245.75,m,Flexible cable
+flex-cable,10C x 0.75 sq mm,Polycab,353.00,m,Flexible cable
+flex-cable,10C x 1 sq mm,Polycab,461.25,m,Flexible cable
+flex-cable,10C x 1.5 sq mm,Polycab,658.00,m,Flexible cable
+flex-cable,10C x 2.5 sq mm,Polycab,1086.00,m,Flexible cable
+flex-cable,12C x 0.5 sq mm,Polycab,287.75,m,Flexible cable
+flex-cable,12C x 0.75 sq mm,Polycab,420.00,m,Flexible cable
+flex-cable,12C x 1 sq mm,Polycab,547.00,m,Flexible cable
+flex-cable,12C x 1.5 sq mm,Polycab,793.00,m,Flexible cable
+flex-cable,12C x 2.5 sq mm,Polycab,1297.00,m,Flexible cable
+flex-cable,14C x 0.5 sq mm,Polycab,332.50,m,Flexible cable
+flex-cable,14C x 0.75 sq mm,Polycab,488.00,m,Flexible cable
+flex-cable,14C x 1 sq mm,Polycab,623.00,m,Flexible cable
+flex-cable,14C x 1.5 sq mm,Polycab,917.00,m,Flexible cable
+flex-cable,14C x 2.5 sq mm,Polycab,1510.00,m,Flexible cable
+flex-cable,16C x 0.5 sq mm,Polycab,383.00,m,Flexible cable
+flex-cable,16C x 0.75 sq mm,Polycab,555.00,m,Flexible cable
+flex-cable,16C x 1 sq mm,Polycab,729.00,m,Flexible cable
+flex-cable,16C x 1.5 sq mm,Polycab,1045.00,m,Flexible cable
+flex-cable,16C x 2.5 sq mm,Polycab,1722.00,m,Flexible cable
+flex-cable,19C x 0.5 sq mm,Polycab,449.50,m,Flexible cable
+flex-cable,19C x 0.75 sq mm,Polycab,657.00,m,Flexible cable
+flex-cable,19C x 1 sq mm,Polycab,859.00,m,Flexible cable
+flex-cable,19C x 1.5 sq mm,Polycab,1237.00,m,Flexible cable
+flex-cable,19C x 2.5 sq mm,Polycab,2048.00,m,Flexible cable
+flex-cable,24C x 0.5 sq mm,Polycab,565.00,m,Flexible cable
+flex-cable,24C x 0.75 sq mm,Polycab,825.00,m,Flexible cable
+flex-cable,24C x 1 sq mm,Polycab,1080.00,m,Flexible cable
+flex-cable,24C x 1.5 sq mm,Polycab,1562.00,m,Flexible cable
+flex-cable,24C x 2.5 sq mm,Polycab,2586.00,m,Flexible cable
+telephone-cable,"1 pair, 0.5 mm, unarmoured",Polycab,16.40,m,Telephone & switchboard cable
+telephone-cable,"1 pair, 0.4 mm, unarmoured",Polycab,11.95,m,Telephone & switchboard cable
+telephone-cable,"2 pair, 0.5 mm, unarmoured",Polycab,31.10,m,Telephone & switchboard cable
+telephone-cable,"2 pair, 0.4 mm, unarmoured",Polycab,20.30,m,Telephone & switchboard cable
+telephone-cable,"2 pair, 0.5 mm, armoured",Polycab,170.00,m,Telephone & switchboard cable
+telephone-cable,"3 pair, 0.5 mm, unarmoured",Polycab,44.30,m,Telephone & switchboard cable
+telephone-cable,"3 pair, 0.4 mm, unarmoured",Polycab,29.60,m,Telephone & switchboard cable
+telephone-cable,"4 pair, 0.5 mm, unarmoured",Polycab,58.75,m,Telephone & switchboard cable
+telephone-cable,"4 pair, 0.4 mm, unarmoured",Polycab,39.70,m,Telephone & switchboard cable
+telephone-cable,"5 pair, 0.5 mm, unarmoured",Polycab,73.50,m,Telephone & switchboard cable
+telephone-cable,"5 pair, 0.4 mm, unarmoured",Polycab,51.75,m,Telephone & switchboard cable
+telephone-cable,"5 pair, 0.5 mm, armoured",Polycab,194.00,m,Telephone & switchboard cable
+telephone-cable,"10 pair, 0.5 mm, unarmoured",Polycab,146.95,m,Telephone & switchboard cable
+telephone-cable,"10 pair, 0.5 mm, armoured",Polycab,371.00,m,Telephone & switchboard cable
+telephone-cable,"20 pair, 0.5 mm, unarmoured",Polycab,287.65,m,Telephone & switchboard cable
+telephone-cable,"20 pair, 0.5 mm, armoured",Polycab,575.00,m,Telephone & switchboard cable
+telephone-cable,"50 pair, 0.5 mm, unarmoured",Polycab,755.35,m,Telephone & switchboard cable
+telephone-cable,"100 pair, 0.5 mm, unarmoured",Polycab,1510.70,m,Telephone & switchboard cable
+coaxial-cable,"RG-59, 100 m coil",Polycab,4135.00,coil,Co-axial cable (coils)
+coaxial-cable,"RG-59, 305 m coil",Polycab,12620.00,coil,Co-axial cable (coils)
+coaxial-cable,"RG-6, 100 m coil",Polycab,4230.00,coil,Co-axial cable (coils)
+coaxial-cable,"RG-6, 305 m coil",Polycab,12895.00,coil,Co-axial cable (coils)
+coaxial-cable,"RG-11, 100 m coil",Polycab,9990.00,coil,Co-axial cable (coils)
+coaxial-cable,"RG-11, 305 m coil",Polycab,30460.00,coil,Co-axial cable (coils)
+coaxial-cable,"RG-6 CCS, 100 m coil",Polycab,2870.00,coil,Co-axial cable (coils)
+coaxial-cable,"RG-6 CCS, 305 m coil",Polycab,8755.00,coil,Co-axial cable (coils)
+coaxial-cable,"RG-11 CCS, 100 m coil",Polycab,5625.00,coil,Co-axial cable (coils)
+coaxial-cable,"RG-11 CCS, 305 m coil",Polycab,17150.00,coil,Co-axial cable (coils)
+coaxial-cable-armoured,RG-6,Polycab,100.79,m,"Co-axial cable, armoured"
+coaxial-cable-armoured,RG-11,Polycab,183.81,m,"Co-axial cable, armoured"
+screened-cable,2C x 0.5 sq mm,Polycab,149.00,m,"Braided screened cable, unarmoured"
+screened-cable,2C x 0.75 sq mm,Polycab,175.25,m,"Braided screened cable, unarmoured"
+screened-cable,2C x 1 sq mm,Polycab,207.00,m,"Braided screened cable, unarmoured"
+screened-cable,2C x 1.5 sq mm,Polycab,260.00,m,"Braided screened cable, unarmoured"
+screened-cable,2C x 2.5 sq mm,Polycab,407.00,m,"Braided screened cable, unarmoured"
+screened-cable,2C x 4 sq mm,Polycab,594.00,m,"Braided screened cable, unarmoured"
+screened-cable,2C x 6 sq mm,Polycab,789.00,m,"Braided screened cable, unarmoured"
+screened-cable,3C x 0.5 sq mm,Polycab,175.25,m,"Braided screened cable, unarmoured"
+screened-cable,3C x 0.75 sq mm,Polycab,219.40,m,"Braided screened cable, unarmoured"
+screened-cable,3C x 1 sq mm,Polycab,263.00,m,"Braided screened cable, unarmoured"
+screened-cable,3C x 1.5 sq mm,Polycab,343.00,m,"Braided screened cable, unarmoured"
+screened-cable,3C x 2.5 sq mm,Polycab,532.00,m,"Braided screened cable, unarmoured"
+screened-cable,3C x 4 sq mm,Polycab,794.00,m,"Braided screened cable, unarmoured"
+screened-cable,3C x 6 sq mm,Polycab,1129.00,m,"Braided screened cable, unarmoured"
+screened-cable,4C x 0.5 sq mm,Polycab,210.00,m,"Braided screened cable, unarmoured"
+screened-cable,4C x 0.75 sq mm,Polycab,265.75,m,"Braided screened cable, unarmoured"
+screened-cable,4C x 1 sq mm,Polycab,330.50,m,"Braided screened cable, unarmoured"
+screened-cable,4C x 1.5 sq mm,Polycab,431.00,m,"Braided screened cable, unarmoured"
+screened-cable,4C x 2.5 sq mm,Polycab,678.00,m,"Braided screened cable, unarmoured"
+screened-cable,4C x 4 sq mm,Polycab,1020.00,m,"Braided screened cable, unarmoured"
+screened-cable,4C x 6 sq mm,Polycab,1466.00,m,"Braided screened cable, unarmoured"
+screened-cable,5C x 0.5 sq mm,Polycab,268.75,m,"Braided screened cable, unarmoured"
+screened-cable,5C x 0.75 sq mm,Polycab,332.00,m,"Braided screened cable, unarmoured"
+screened-cable,5C x 1 sq mm,Polycab,412.00,m,"Braided screened cable, unarmoured"
+screened-cable,5C x 1.5 sq mm,Polycab,538.00,m,"Braided screened cable, unarmoured"
+screened-cable,5C x 2.5 sq mm,Polycab,821.00,m,"Braided screened cable, unarmoured"
+screened-cable,6C x 0.5 sq mm,Polycab,305.00,m,"Braided screened cable, unarmoured"
+screened-cable,6C x 0.75 sq mm,Polycab,385.00,m,"Braided screened cable, unarmoured"
+screened-cable,6C x 1 sq mm,Polycab,483.75,m,"Braided screened cable, unarmoured"
+screened-cable,6C x 1.5 sq mm,Polycab,621.00,m,"Braided screened cable, unarmoured"
+screened-cable,6C x 2.5 sq mm,Polycab,961.00,m,"Braided screened cable, unarmoured"
+screened-cable,7C x 0.5 sq mm,Polycab,330.00,m,"Braided screened cable, unarmoured"
+screened-cable,7C x 0.75 sq mm,Polycab,425.00,m,"Braided screened cable, unarmoured"
+screened-cable,7C x 1 sq mm,Polycab,526.00,m,"Braided screened cable, unarmoured"
+screened-cable,7C x 1.5 sq mm,Polycab,701.00,m,"Braided screened cable, unarmoured"
+screened-cable,7C x 2.5 sq mm,Polycab,1118.00,m,"Braided screened cable, unarmoured"
+screened-cable,8C x 0.5 sq mm,Polycab,361.00,m,"Braided screened cable, unarmoured"
+screened-cable,8C x 0.75 sq mm,Polycab,475.00,m,"Braided screened cable, unarmoured"
+screened-cable,8C x 1 sq mm,Polycab,592.00,m,"Braided screened cable, unarmoured"
+screened-cable,8C x 1.5 sq mm,Polycab,796.00,m,"Braided screened cable, unarmoured"
+screened-cable,8C x 2.5 sq mm,Polycab,1293.00,m,"Braided screened cable, unarmoured"
+screened-cable,10C x 0.5 sq mm,Polycab,430.00,m,"Braided screened cable, unarmoured"
+screened-cable,10C x 0.75 sq mm,Polycab,571.00,m,"Braided screened cable, unarmoured"
+screened-cable,10C x 1 sq mm,Polycab,710.00,m,"Braided screened cable, unarmoured"
+screened-cable,10C x 1.5 sq mm,Polycab,964.00,m,"Braided screened cable, unarmoured"
+screened-cable,10C x 2.5 sq mm,Polycab,1443.00,m,"Braided screened cable, unarmoured"
+screened-cable,12C x 0.5 sq mm,Polycab,493.00,m,"Braided screened cable, unarmoured"
+screened-cable,12C x 0.75 sq mm,Polycab,673.00,m,"Braided screened cable, unarmoured"
+screened-cable,12C x 1 sq mm,Polycab,842.00,m,"Braided screened cable, unarmoured"
+screened-cable,12C x 1.5 sq mm,Polycab,1160.00,m,"Braided screened cable, unarmoured"
+screened-cable,12C x 2.5 sq mm,Polycab,1846.00,m,"Braided screened cable, unarmoured"
+screened-cable,14C x 0.5 sq mm,Polycab,582.00,m,"Braided screened cable, unarmoured"
+screened-cable,14C x 0.75 sq mm,Polycab,786.00,m,"Braided screened cable, unarmoured"
+screened-cable,14C x 1 sq mm,Polycab,977.00,m,"Braided screened cable, unarmoured"
+screened-cable,14C x 1.5 sq mm,Polycab,1323.00,m,"Braided screened cable, unarmoured"
+screened-cable,14C x 2.5 sq mm,Polycab,2034.00,m,"Braided screened cable, unarmoured"
+screened-cable,16C x 0.5 sq mm,Polycab,637.00,m,"Braided screened cable, unarmoured"
+screened-cable,16C x 0.75 sq mm,Polycab,861.00,m,"Braided screened cable, unarmoured"
+screened-cable,16C x 1 sq mm,Polycab,1099.00,m,"Braided screened cable, unarmoured"
+screened-cable,16C x 1.5 sq mm,Polycab,1496.00,m,"Braided screened cable, unarmoured"
+screened-cable,16C x 2.5 sq mm,Polycab,2394.00,m,"Braided screened cable, unarmoured"
+screened-cable,19C x 0.5 sq mm,Polycab,730.00,m,"Braided screened cable, unarmoured"
+screened-cable,19C x 0.75 sq mm,Polycab,994.00,m,"Braided screened cable, unarmoured"
+screened-cable,19C x 1 sq mm,Polycab,1294.00,m,"Braided screened cable, unarmoured"
+screened-cable,19C x 1.5 sq mm,Polycab,1736.00,m,"Braided screened cable, unarmoured"
+screened-cable,19C x 2.5 sq mm,Polycab,3090.00,m,"Braided screened cable, unarmoured"
+screened-cable,24C x 0.5 sq mm,Polycab,907.00,m,"Braided screened cable, unarmoured"
+screened-cable,24C x 0.75 sq mm,Polycab,1216.00,m,"Braided screened cable, unarmoured"
+screened-cable,24C x 1 sq mm,Polycab,1572.00,m,"Braided screened cable, unarmoured"
+screened-cable,24C x 1.5 sq mm,Polycab,2178.00,m,"Braided screened cable, unarmoured"
+screened-cable,24C x 2.5 sq mm,Polycab,3874.00,m,"Braided screened cable, unarmoured"
+screened-cable,4C x 10 sq mm,Polycab,2459.00,m,"Braided screened cable, unarmoured"
+screened-cable,4C x 16 sq mm,Polycab,3801.00,m,"Braided screened cable, unarmoured"
+screened-cable,4C x 25 sq mm,Polycab,6583.00,m,"Braided screened cable, unarmoured"
+cctv-cable,"3+1, unarmoured",Polycab,54.06,m,CCTV cable
+cctv-cable,"4+1, unarmoured",Polycab,62.50,m,CCTV cable
+cctv-cable,Armoured,Polycab,142.16,m,CCTV cable
+cctv-cable-coil,"3+1, 90 m coil",Polycab,4865.00,coil,CCTV cable (coils)
+cctv-cable-coil,"3+1, 180 m coil",Polycab,9730.00,coil,CCTV cable (coils)
+cctv-cable-coil,"3+1, 300 m coil",Polycab,16217.00,coil,CCTV cable (coils)
+cctv-cable-coil,"4+1, 90 m coil",Polycab,5625.00,coil,CCTV cable (coils)
+cctv-cable-coil,"4+1, 180 m coil",Polycab,11250.00,coil,CCTV cable (coils)
+cctv-cable-coil,"4+1, 300 m coil",Polycab,18750.00,coil,CCTV cable (coils)
+speaker-wire,"23/36, 90 m coil",Polycab,2640.00,coil,"Speaker wire, oxygen-free copper"
+speaker-wire,"40/36, 90 m coil",Polycab,4220.00,coil,"Speaker wire, oxygen-free copper"
+speaker-wire,"70/36, 90 m coil",Polycab,6275.00,coil,"Speaker wire, oxygen-free copper"
+speaker-wire,"1 sq mm, 90 m coil",Polycab,6185.00,coil,"Speaker wire, oxygen-free copper"
+speaker-wire,"1.5 sq mm, 90 m coil",Polycab,8805.00,coil,"Speaker wire, oxygen-free copper"
+speaker-wire,"2.5 sq mm, 90 m coil",Polycab,14615.00,coil,"Speaker wire, oxygen-free copper"
+speaker-wire,"23/38, 90 m coil",Polycab,1745.00,coil,"Speaker wire, oxygen-free copper"
+speaker-wire,"40/38, 90 m coil",Polycab,2945.00,coil,"Speaker wire, oxygen-free copper"
+speaker-wire,"70/38, 90 m coil",Polycab,4595.00,coil,"Speaker wire, oxygen-free copper"
+frls-wire,"0.75 sq mm, FR, 90 m coil",Polycab,2200.00,coil,frls-wire
+frls-wire,"0.75 sq mm, FR, 300 m coil",Polycab,9545.00,coil,frls-wire
+frls-wire,"0.75 sq mm, FRLSH, 300 m coil",Polycab,9725.00,coil,frls-wire
+frls-wire,"1 sq mm, FR, 90 m coil",Polycab,2960.00,coil,frls-wire
+frls-wire,"1 sq mm, FR, 300 m coil",Polycab,12250.00,coil,frls-wire
+frls-wire,"1 sq mm, FRLSH, 300 m coil",Polycab,12470.00,coil,frls-wire
+frls-wire,"1.5 sq mm, FR, 90 m coil",Polycab,4325.00,coil,frls-wire
+frls-wire,"1.5 sq mm, FR, 300 m coil",Polycab,17945.00,coil,frls-wire
+frls-wire,"1.5 sq mm, FRLSH, 300 m coil",Polycab,18300.00,coil,frls-wire
+frls-wire,"2.5 sq mm, FR, 90 m coil",Polycab,6825.00,coil,frls-wire
+frls-wire,"2.5 sq mm, FR, 300 m coil",Polycab,29785.00,coil,frls-wire
+frls-wire,"2.5 sq mm, FRLSH, 300 m coil",Polycab,30285.00,coil,frls-wire
+frls-wire,"4 sq mm, FR, 90 m coil",Polycab,9995.00,coil,frls-wire
+frls-wire,"4 sq mm, FR, 200 m coil",Polycab,30970.00,coil,frls-wire
+frls-wire,"4 sq mm, FRLSH, 200 m coil",Polycab,31375.00,coil,frls-wire
+frls-wire,"6 sq mm, FR, 90 m coil",Polycab,14945.00,coil,frls-wire
+frls-wire,"6 sq mm, FR, 200 m coil",Polycab,46355.00,coil,frls-wire
+frls-wire,"6 sq mm, FRLSH, 200 m coil",Polycab,46930.00,coil,frls-wire
+frls-wire,"10 sq mm, FR, 200 m coil",Polycab,79770.00,coil,frls-wire
+frls-wire,"10 sq mm, FRLSH, 200 m coil",Polycab,80690.00,coil,frls-wire
+frls-wire,"16 sq mm, FR, 200 m coil",Polycab,125495.00,coil,frls-wire
+frls-wire,"16 sq mm, FRLSH, 200 m coil",Polycab,126745.00,coil,frls-wire
+jelly-telephone-cable,"5 pair, unarmoured",Polycab,170.00,m,Jelly-filled telephone cable
+jelly-telephone-cable,"5 pair, armoured",Polycab,222.00,m,Jelly-filled telephone cable
+jelly-telephone-cable,"10 pair, unarmoured",Polycab,264.00,m,Jelly-filled telephone cable
+jelly-telephone-cable,"10 pair, armoured",Polycab,341.00,m,Jelly-filled telephone cable
+jelly-telephone-cable,"20 pair, armoured",Polycab,602.00,m,Jelly-filled telephone cable
+jelly-telephone-cable,"50 pair, armoured",Polycab,1332.00,m,Jelly-filled telephone cable
+jelly-telephone-cable,"100 pair, armoured",Polycab,2541.00,m,Jelly-filled telephone cable
+jelly-telephone-cable,"200 pair, armoured",Polycab,4664.00,m,Jelly-filled telephone cable
+service-cable,2C x 2.5 sq mm,Polycab,106.40,m,"Service cable, 2 core"
+service-cable,2C x 4 sq mm,Polycab,143.00,m,"Service cable, 2 core"
+service-cable,2C x 6 sq mm,Polycab,188.00,m,"Service cable, 2 core"
+service-cable,2C x 10 sq mm,Polycab,274.00,m,"Service cable, 2 core"
+service-cable,2C x 16 sq mm,Polycab,399.00,m,"Service cable, 2 core"
+lan-cable,"CAT-6 UTP, 305 m",Polycab,19145.00,box,"LAN cable, 305 m box"
+lan-cable,"CAT-6 FTP, 305 m",Polycab,23395.00,box,"LAN cable, 305 m box"
+lan-cable-armoured,CAT-6 UTP,Polycab,126.00,m,"LAN cable, armoured"
+lan-cable-armoured,CAT-6 FTP,Polycab,144.55,m,"LAN cable, armoured"
+submersible-cable,3C x 1.5 sq mm,Polycab,138.15,m,3-core flat submersible cable
+submersible-cable,3C x 2.5 sq mm,Polycab,223.65,m,3-core flat submersible cable
+submersible-cable,3C x 4 sq mm,Polycab,346.20,m,3-core flat submersible cable
+submersible-cable,3C x 6 sq mm,Polycab,506.65,m,3-core flat submersible cable
+submersible-cable,3C x 10 sq mm,Polycab,885.80,m,3-core flat submersible cable
+submersible-cable,3C x 16 sq mm,Polycab,1314.25,m,3-core flat submersible cable
+submersible-cable,3C x 25 sq mm,Polycab,2148.35,m,3-core flat submersible cable
+submersible-cable,3C x 35 sq mm,Polycab,3008.40,m,3-core flat submersible cable
+welding-cable,16 sq mm,Polycab,729.00,m,Welding cable
+welding-cable,25 sq mm,Polycab,1116.00,m,Welding cable
+welding-cable,35 sq mm,Polycab,1566.00,m,Welding cable
+welding-cable,50 sq mm,Polycab,2215.00,m,Welding cable
+welding-cable,70 sq mm,Polycab,3128.00,m,Welding cable
+welding-cable,95 sq mm,Polycab,4125.00,m,Welding cable
+welding-cable,120 sq mm,Polycab,5285.00,m,Welding cable
+instr-cable,"1 pair x 0.5 sq mm, overall shielded",Polycab,161.00,m,instr-cable
+instr-cable,"1 pair x 0.75 sq mm, overall shielded",Polycab,186.00,m,instr-cable
+instr-cable,"1 pair x 1 sq mm, overall shielded",Polycab,209.00,m,instr-cable
+instr-cable,"1 pair x 1.5 sq mm, overall shielded",Polycab,251.00,m,instr-cable
+instr-cable,"1 pair x 2.5 sq mm, overall shielded",Polycab,386.00,m,instr-cable
+instr-cable,"2 pair x 0.5 sq mm, overall shielded",Polycab,244.00,m,instr-cable
+instr-cable,"2 pair x 0.75 sq mm, overall shielded",Polycab,312.00,m,instr-cable
+instr-cable,"2 pair x 1 sq mm, overall shielded",Polycab,353.00,m,instr-cable
+instr-cable,"2 pair x 1.5 sq mm, overall shielded",Polycab,438.00,m,instr-cable
+instr-cable,"2 pair x 2.5 sq mm, overall shielded",Polycab,694.00,m,instr-cable
+instr-cable,"3 pair x 0.5 sq mm, overall shielded",Polycab,302.00,m,instr-cable
+instr-cable,"3 pair x 0.75 sq mm, overall shielded",Polycab,398.00,m,instr-cable
+instr-cable,"3 pair x 1 sq mm, overall shielded",Polycab,476.00,m,instr-cable
+instr-cable,"3 pair x 1.5 sq mm, overall shielded",Polycab,610.00,m,instr-cable
+instr-cable,"3 pair x 2.5 sq mm, overall shielded",Polycab,954.00,m,instr-cable
+instr-cable,"4 pair x 0.5 sq mm, overall shielded",Polycab,366.00,m,instr-cable
+instr-cable,"4 pair x 0.75 sq mm, overall shielded",Polycab,497.00,m,instr-cable
+instr-cable,"4 pair x 1 sq mm, overall shielded",Polycab,598.00,m,instr-cable
+instr-cable,"4 pair x 1.5 sq mm, overall shielded",Polycab,774.00,m,instr-cable
+instr-cable,"4 pair x 2.5 sq mm, overall shielded",Polycab,1220.00,m,instr-cable
+instr-cable,"5 pair x 0.5 sq mm, overall shielded",Polycab,447.00,m,instr-cable
+instr-cable,"5 pair x 0.75 sq mm, overall shielded",Polycab,617.00,m,instr-cable
+instr-cable,"5 pair x 1 sq mm, overall shielded",Polycab,729.00,m,instr-cable
+instr-cable,"5 pair x 1.5 sq mm, overall shielded",Polycab,931.00,m,instr-cable
+instr-cable,"5 pair x 2.5 sq mm, overall shielded",Polycab,1489.00,m,instr-cable
+instr-cable,"6 pair x 0.5 sq mm, overall shielded",Polycab,514.00,m,instr-cable
+instr-cable,"6 pair x 0.75 sq mm, overall shielded",Polycab,710.00,m,instr-cable
+instr-cable,"6 pair x 1 sq mm, overall shielded",Polycab,858.00,m,instr-cable
+instr-cable,"6 pair x 1.5 sq mm, overall shielded",Polycab,1125.00,m,instr-cable
+instr-cable,"6 pair x 2.5 sq mm, overall shielded",Polycab,1901.00,m,instr-cable
+instr-cable,"7 pair x 0.5 sq mm, overall shielded",Polycab,621.00,m,instr-cable
+instr-cable,"7 pair x 0.75 sq mm, overall shielded",Polycab,810.00,m,instr-cable
+instr-cable,"7 pair x 1 sq mm, overall shielded",Polycab,1010.00,m,instr-cable
+instr-cable,"7 pair x 1.5 sq mm, overall shielded",Polycab,1385.00,m,instr-cable
+instr-cable,"7 pair x 2.5 sq mm, overall shielded",Polycab,2081.00,m,instr-cable
+instr-cable,"8 pair x 0.5 sq mm, overall shielded",Polycab,658.00,m,instr-cable
+instr-cable,"8 pair x 0.75 sq mm, overall shielded",Polycab,909.00,m,instr-cable
+instr-cable,"8 pair x 1 sq mm, overall shielded",Polycab,1093.00,m,instr-cable
+instr-cable,"8 pair x 1.5 sq mm, overall shielded",Polycab,1430.00,m,instr-cable
+instr-cable,"8 pair x 2.5 sq mm, overall shielded",Polycab,2265.00,m,instr-cable
+instr-cable,"10 pair x 0.5 sq mm, overall shielded",Polycab,833.00,m,instr-cable
+instr-cable,"10 pair x 0.75 sq mm, overall shielded",Polycab,1097.00,m,instr-cable
+instr-cable,"10 pair x 1 sq mm, overall shielded",Polycab,1377.00,m,instr-cable
+instr-cable,"10 pair x 1.5 sq mm, overall shielded",Polycab,1875.00,m,instr-cable
+instr-cable,"10 pair x 2.5 sq mm, overall shielded",Polycab,2874.00,m,instr-cable
+instr-cable,"12 pair x 0.5 sq mm, overall shielded",Polycab,895.00,m,instr-cable
+instr-cable,"12 pair x 0.75 sq mm, overall shielded",Polycab,1272.00,m,instr-cable
+instr-cable,"12 pair x 1 sq mm, overall shielded",Polycab,1500.00,m,instr-cable
+instr-cable,"12 pair x 1.5 sq mm, overall shielded",Polycab,2062.00,m,instr-cable
+instr-cable,"12 pair x 2.5 sq mm, overall shielded",Polycab,3460.00,m,instr-cable
+instr-cable,"14 pair x 0.5 sq mm, overall shielded",Polycab,1038.00,m,instr-cable
+instr-cable,"14 pair x 0.75 sq mm, overall shielded",Polycab,1439.00,m,instr-cable
+instr-cable,"14 pair x 1 sq mm, overall shielded",Polycab,1817.00,m,instr-cable
+instr-cable,"14 pair x 1.5 sq mm, overall shielded",Polycab,2533.00,m,instr-cable
+instr-cable,"14 pair x 2.5 sq mm, overall shielded",Polycab,3902.00,m,instr-cable
+instr-cable,"16 pair x 0.5 sq mm, overall shielded",Polycab,1183.00,m,instr-cable
+instr-cable,"16 pair x 0.75 sq mm, overall shielded",Polycab,1584.00,m,instr-cable
+instr-cable,"16 pair x 1 sq mm, overall shielded",Polycab,2054.00,m,instr-cable
+instr-cable,"16 pair x 1.5 sq mm, overall shielded",Polycab,2831.00,m,instr-cable
+instr-cable,"16 pair x 2.5 sq mm, overall shielded",Polycab,4431.00,m,instr-cable
+instr-cable,"19 pair x 0.5 sq mm, overall shielded",Polycab,1346.00,m,instr-cable
+instr-cable,"19 pair x 0.75 sq mm, overall shielded",Polycab,1876.00,m,instr-cable
+instr-cable,"19 pair x 1 sq mm, overall shielded",Polycab,2391.00,m,instr-cable
+instr-cable,"19 pair x 1.5 sq mm, overall shielded",Polycab,3308.00,m,instr-cable
+instr-cable,"19 pair x 2.5 sq mm, overall shielded",Polycab,5192.00,m,instr-cable
+instr-cable,"24 pair x 0.5 sq mm, overall shielded",Polycab,1680.00,m,instr-cable
+instr-cable,"24 pair x 0.75 sq mm, overall shielded",Polycab,2415.00,m,instr-cable
+instr-cable,"24 pair x 1 sq mm, overall shielded",Polycab,3148.00,m,instr-cable
+instr-cable,"24 pair x 1.5 sq mm, overall shielded",Polycab,4025.00,m,instr-cable
+instr-cable,"24 pair x 2.5 sq mm, overall shielded",Polycab,6216.00,m,instr-cable
+instr-cable,"1 triad x 0.5 sq mm, overall shielded",Polycab,199.00,m,instr-cable
+instr-cable,"1 triad x 0.75 sq mm, overall shielded",Polycab,244.00,m,instr-cable
+instr-cable,"1 triad x 1 sq mm, overall shielded",Polycab,277.00,m,instr-cable
+instr-cable,"1 triad x 1.5 sq mm, overall shielded",Polycab,358.00,m,instr-cable
+instr-cable,"1 triad x 2.5 sq mm, overall shielded",Polycab,514.00,m,instr-cable
+instr-cable,"2 triad x 0.5 sq mm, overall shielded",Polycab,347.00,m,instr-cable
+instr-cable,"2 triad x 0.75 sq mm, overall shielded",Polycab,453.00,m,instr-cable
+instr-cable,"2 triad x 1 sq mm, overall shielded",Polycab,504.00,m,instr-cable
+instr-cable,"2 triad x 1.5 sq mm, overall shielded",Polycab,653.00,m,instr-cable
+instr-cable,"2 triad x 2.5 sq mm, overall shielded",Polycab,995.00,m,instr-cable
+instr-cable,"3 triad x 0.5 sq mm, overall shielded",Polycab,501.00,m,instr-cable
+instr-cable,"3 triad x 0.75 sq mm, overall shielded",Polycab,630.00,m,instr-cable
+instr-cable,"3 triad x 1 sq mm, overall shielded",Polycab,721.00,m,instr-cable
+instr-cable,"3 triad x 1.5 sq mm, overall shielded",Polycab,947.00,m,instr-cable
+instr-cable,"3 triad x 2.5 sq mm, overall shielded",Polycab,1399.00,m,instr-cable
+instr-cable,"4 triad x 0.5 sq mm, overall shielded",Polycab,546.00,m,instr-cable
+instr-cable,"4 triad x 0.75 sq mm, overall shielded",Polycab,745.00,m,instr-cable
+instr-cable,"4 triad x 1 sq mm, overall shielded",Polycab,860.00,m,instr-cable
+instr-cable,"4 triad x 1.5 sq mm, overall shielded",Polycab,1115.00,m,instr-cable
+instr-cable,"4 triad x 2.5 sq mm, overall shielded",Polycab,1840.00,m,instr-cable
+instr-cable,"5 triad x 0.5 sq mm, overall shielded",Polycab,698.00,m,instr-cable
+instr-cable,"5 triad x 0.75 sq mm, overall shielded",Polycab,927.00,m,instr-cable
+instr-cable,"5 triad x 1 sq mm, overall shielded",Polycab,1077.00,m,instr-cable
+instr-cable,"5 triad x 1.5 sq mm, overall shielded",Polycab,1456.00,m,instr-cable
+instr-cable,"5 triad x 2.5 sq mm, overall shielded",Polycab,2166.00,m,instr-cable
+instr-cable,"6 triad x 0.5 sq mm, overall shielded",Polycab,804.00,m,instr-cable
+instr-cable,"6 triad x 0.75 sq mm, overall shielded",Polycab,1071.00,m,instr-cable
+instr-cable,"6 triad x 1 sq mm, overall shielded",Polycab,1267.00,m,instr-cable
+instr-cable,"6 triad x 1.5 sq mm, overall shielded",Polycab,1681.00,m,instr-cable
+instr-cable,"6 triad x 2.5 sq mm, overall shielded",Polycab,2547.00,m,instr-cable
+instr-cable,"7 triad x 0.5 sq mm, overall shielded",Polycab,891.00,m,instr-cable
+instr-cable,"7 triad x 0.75 sq mm, overall shielded",Polycab,1188.00,m,instr-cable
+instr-cable,"7 triad x 1 sq mm, overall shielded",Polycab,1412.00,m,instr-cable
+instr-cable,"7 triad x 1.5 sq mm, overall shielded",Polycab,1893.00,m,instr-cable
+instr-cable,"7 triad x 2.5 sq mm, overall shielded",Polycab,2900.00,m,instr-cable
+instr-cable,"8 triad x 0.5 sq mm, overall shielded",Polycab,951.00,m,instr-cable
+instr-cable,"8 triad x 0.75 sq mm, overall shielded",Polycab,1296.00,m,instr-cable
+instr-cable,"8 triad x 1 sq mm, overall shielded",Polycab,1465.00,m,instr-cable
+instr-cable,"8 triad x 1.5 sq mm, overall shielded",Polycab,2019.00,m,instr-cable
+instr-cable,"8 triad x 2.5 sq mm, overall shielded",Polycab,3342.00,m,instr-cable
+instr-cable,"10 triad x 0.5 sq mm, overall shielded",Polycab,1187.00,m,instr-cable
+instr-cable,"10 triad x 0.75 sq mm, overall shielded",Polycab,1620.00,m,instr-cable
+instr-cable,"10 triad x 1 sq mm, overall shielded",Polycab,1922.00,m,instr-cable
+instr-cable,"10 triad x 1.5 sq mm, overall shielded",Polycab,2645.00,m,instr-cable
+instr-cable,"10 triad x 2.5 sq mm, overall shielded",Polycab,4081.00,m,instr-cable
+instr-cable,"12 triad x 0.5 sq mm, overall shielded",Polycab,1349.00,m,instr-cable
+instr-cable,"12 triad x 0.75 sq mm, overall shielded",Polycab,1860.00,m,instr-cable
+instr-cable,"12 triad x 1 sq mm, overall shielded",Polycab,2251.00,m,instr-cable
+instr-cable,"12 triad x 1.5 sq mm, overall shielded",Polycab,3089.00,m,instr-cable
+instr-cable,"12 triad x 2.5 sq mm, overall shielded",Polycab,4828.00,m,instr-cable
+instr-cable,"14 triad x 0.5 sq mm, overall shielded",Polycab,1536.00,m,instr-cable
+instr-cable,"14 triad x 0.75 sq mm, overall shielded",Polycab,2127.00,m,instr-cable
+instr-cable,"14 triad x 1 sq mm, overall shielded",Polycab,2575.00,m,instr-cable
+instr-cable,"14 triad x 1.5 sq mm, overall shielded",Polycab,3548.00,m,instr-cable
+instr-cable,"14 triad x 2.5 sq mm, overall shielded",Polycab,5558.00,m,instr-cable
+instr-cable,"16 triad x 0.5 sq mm, overall shielded",Polycab,1703.00,m,instr-cable
+instr-cable,"16 triad x 0.75 sq mm, overall shielded",Polycab,2370.00,m,instr-cable
+instr-cable,"16 triad x 1 sq mm, overall shielded",Polycab,2895.00,m,instr-cable
+instr-cable,"16 triad x 1.5 sq mm, overall shielded",Polycab,4020.00,m,instr-cable
+instr-cable,"16 triad x 2.5 sq mm, overall shielded",Polycab,6303.00,m,instr-cable
+instr-cable,"19 triad x 0.5 sq mm, overall shielded",Polycab,1963.00,m,instr-cable
+instr-cable,"19 triad x 0.75 sq mm, overall shielded",Polycab,2754.00,m,instr-cable
+instr-cable,"19 triad x 1 sq mm, overall shielded",Polycab,3370.00,m,instr-cable
+instr-cable,"19 triad x 1.5 sq mm, overall shielded",Polycab,4696.00,m,instr-cable
+instr-cable,"19 triad x 2.5 sq mm, overall shielded",Polycab,7391.00,m,instr-cable
+instr-cable,"24 triad x 0.5 sq mm, overall shielded",Polycab,2430.00,m,instr-cable
+instr-cable,"24 triad x 0.75 sq mm, overall shielded",Polycab,3446.00,m,instr-cable
+instr-cable,"24 triad x 1 sq mm, overall shielded",Polycab,4212.00,m,instr-cable
+instr-cable,"24 triad x 1.5 sq mm, overall shielded",Polycab,5912.00,m,instr-cable
+instr-cable,"24 triad x 2.5 sq mm, overall shielded",Polycab,9300.00,m,instr-cable
+instr-cable,"1 quad x 0.5 sq mm, overall shielded",Polycab,233.00,m,instr-cable
+instr-cable,"1 quad x 0.75 sq mm, overall shielded",Polycab,302.00,m,instr-cable
+instr-cable,"1 quad x 1 sq mm, overall shielded",Polycab,341.00,m,instr-cable
+instr-cable,"1 quad x 1.5 sq mm, overall shielded",Polycab,448.00,m,instr-cable
+instr-cable,"1 quad x 2.5 sq mm, overall shielded",Polycab,674.00,m,instr-cable
+bms-cable,2C x 0.5 sq mm,Polycab,96.35,m,Building management system (BMS) cable
+bms-cable,2C x 0.75 sq mm,Polycab,124.05,m,Building management system (BMS) cable
+bms-cable,2C x 1 sq mm,Polycab,149.10,m,Building management system (BMS) cable
+bms-cable,2C x 1.5 sq mm,Polycab,195.85,m,Building management system (BMS) cable
+bms-cable,2C x 2.5 sq mm,Polycab,307.60,m,Building management system (BMS) cable
+bms-cable,3C x 0.5 sq mm,Polycab,120.90,m,Building management system (BMS) cable
+bms-cable,3C x 0.75 sq mm,Polycab,161.35,m,Building management system (BMS) cable
+bms-cable,3C x 1 sq mm,Polycab,201.85,m,Building management system (BMS) cable
+bms-cable,3C x 1.5 sq mm,Polycab,270.10,m,Building management system (BMS) cable
+bms-cable,3C x 2.5 sq mm,Polycab,431.00,m,Building management system (BMS) cable
+bms-cable,4C x 0.5 sq mm,Polycab,149.25,m,Building management system (BMS) cable
+bms-cable,4C x 0.75 sq mm,Polycab,198.65,m,Building management system (BMS) cable
+bms-cable,4C x 1 sq mm,Polycab,254.50,m,Building management system (BMS) cable
+bms-cable,4C x 1.5 sq mm,Polycab,351.00,m,Building management system (BMS) cable
+bms-cable,4C x 2.5 sq mm,Polycab,557.75,m,Building management system (BMS) cable
+bms-cable,5C x 0.5 sq mm,Polycab,180.50,m,Building management system (BMS) cable
+bms-cable,5C x 0.75 sq mm,Polycab,247.75,m,Building management system (BMS) cable
+bms-cable,5C x 1 sq mm,Polycab,316.00,m,Building management system (BMS) cable
+bms-cable,5C x 1.5 sq mm,Polycab,425.00,m,Building management system (BMS) cable
+bms-cable,5C x 2.5 sq mm,Polycab,694.00,m,Building management system (BMS) cable
+bms-cable,6C x 0.5 sq mm,Polycab,207.75,m,Building management system (BMS) cable
+bms-cable,6C x 0.75 sq mm,Polycab,285.00,m,Building management system (BMS) cable
+bms-cable,6C x 1 sq mm,Polycab,366.00,m,Building management system (BMS) cable
+bms-cable,6C x 1.5 sq mm,Polycab,503.00,m,Building management system (BMS) cable
+bms-cable,6C x 2.5 sq mm,Polycab,816.00,m,Building management system (BMS) cable
+bms-cable,7C x 0.5 sq mm,Polycab,229.00,m,Building management system (BMS) cable
+bms-cable,7C x 0.75 sq mm,Polycab,326.00,m,Building management system (BMS) cable
+bms-cable,7C x 1 sq mm,Polycab,415.00,m,Building management system (BMS) cable
+bms-cable,7C x 1.5 sq mm,Polycab,572.00,m,Building management system (BMS) cable
+bms-cable,7C x 2.5 sq mm,Polycab,974.00,m,Building management system (BMS) cable
+bms-cable,8C x 0.5 sq mm,Polycab,268.00,m,Building management system (BMS) cable
+bms-cable,8C x 0.75 sq mm,Polycab,370.00,m,Building management system (BMS) cable
+bms-cable,8C x 1 sq mm,Polycab,472.00,m,Building management system (BMS) cable
+bms-cable,8C x 1.5 sq mm,Polycab,666.00,m,Building management system (BMS) cable
+bms-cable,8C x 2.5 sq mm,Polycab,1091.00,m,Building management system (BMS) cable
+bms-cable,10C x 0.5 sq mm,Polycab,322.00,m,Building management system (BMS) cable
+bms-cable,10C x 0.75 sq mm,Polycab,447.00,m,Building management system (BMS) cable
+bms-cable,10C x 1 sq mm,Polycab,577.00,m,Building management system (BMS) cable
+bms-cable,10C x 1.5 sq mm,Polycab,809.00,m,Building management system (BMS) cable
+bms-cable,10C x 2.5 sq mm,Polycab,1313.00,m,Building management system (BMS) cable
+bms-cable,12C x 0.5 sq mm,Polycab,372.50,m,Building management system (BMS) cable
+bms-cable,12C x 0.75 sq mm,Polycab,527.00,m,Building management system (BMS) cable
+bms-cable,12C x 1 sq mm,Polycab,684.00,m,Building management system (BMS) cable
+bms-cable,12C x 1.5 sq mm,Polycab,959.00,m,Building management system (BMS) cable
+bms-cable,12C x 2.5 sq mm,Polycab,1582.00,m,Building management system (BMS) cable
+bms-cable,14C x 0.5 sq mm,Polycab,434.00,m,Building management system (BMS) cable
+bms-cable,14C x 0.75 sq mm,Polycab,611.00,m,Building management system (BMS) cable
+bms-cable,14C x 1 sq mm,Polycab,805.00,m,Building management system (BMS) cable
+bms-cable,14C x 1.5 sq mm,Polycab,1082.00,m,Building management system (BMS) cable
+bms-cable,16C x 0.5 sq mm,Polycab,484.00,m,Building management system (BMS) cable
+bms-cable,16C x 0.75 sq mm,Polycab,695.00,m,Building management system (BMS) cable
+bms-cable,16C x 1 sq mm,Polycab,901.00,m,Building management system (BMS) cable
+bms-cable,16C x 1.5 sq mm,Polycab,1271.00,m,Building management system (BMS) cable
+bms-cable,19C x 0.5 sq mm,Polycab,560.00,m,Building management system (BMS) cable
+bms-cable,19C x 0.75 sq mm,Polycab,812.00,m,Building management system (BMS) cable
+bms-cable,19C x 1 sq mm,Polycab,1057.00,m,Building management system (BMS) cable
+bms-cable,19C x 1.5 sq mm,Polycab,1389.00,m,Building management system (BMS) cable
+bms-cable,24C x 0.5 sq mm,Polycab,698.00,m,Building management system (BMS) cable
+bms-cable,24C x 0.75 sq mm,Polycab,1016.00,m,Building management system (BMS) cable
+bms-cable,24C x 1 sq mm,Polycab,1330.00,m,Building management system (BMS) cable
+bms-cable,24C x 1.5 sq mm,Polycab,1878.00,m,Building management system (BMS) cable
+control-cable,2C x 1.5 sq mm,Polycab,291.00,m,control-cable
+control-cable,2C x 2.5 sq mm,Polycab,410.00,m,control-cable
+control-cable,3C x 1.5 sq mm,Polycab,371.00,m,control-cable
+control-cable,3C x 2.5 sq mm,Polycab,545.00,m,control-cable
+control-cable,4C x 1.5 sq mm,Polycab,466.00,m,control-cable
+control-cable,4C x 2.5 sq mm,Polycab,702.00,m,control-cable
+control-cable,5C x 1.5 sq mm,Polycab,592.00,m,control-cable
+control-cable,5C x 2.5 sq mm,Polycab,872.00,m,control-cable
+control-cable,6C x 1.5 sq mm,Polycab,715.00,m,control-cable
+control-cable,6C x 2.5 sq mm,Polycab,1023.00,m,control-cable
+control-cable,7C x 1.5 sq mm,Polycab,745.00,m,control-cable
+control-cable,7C x 2.5 sq mm,Polycab,1190.00,m,control-cable
+control-cable,8C x 1.5 sq mm,Polycab,847.00,m,control-cable
+control-cable,8C x 2.5 sq mm,Polycab,1372.00,m,control-cable
+control-cable,10C x 1.5 sq mm,Polycab,1061.00,m,control-cable
+control-cable,10C x 2.5 sq mm,Polycab,1629.00,m,control-cable
+control-cable,12C x 1.5 sq mm,Polycab,1193.00,m,control-cable
+control-cable,12C x 2.5 sq mm,Polycab,1929.00,m,control-cable
+control-cable,14C x 1.5 sq mm,Polycab,1369.00,m,control-cable
+control-cable,14C x 2.5 sq mm,Polycab,2262.00,m,control-cable
+control-cable,16C x 1.5 sq mm,Polycab,1566.00,m,control-cable
+control-cable,16C x 2.5 sq mm,Polycab,2556.00,m,control-cable
+control-cable,19C x 1.5 sq mm,Polycab,1856.00,m,control-cable
+control-cable,19C x 2.5 sq mm,Polycab,3003.00,m,control-cable
+control-cable,24C x 1.5 sq mm,Polycab,2322.00,m,control-cable
+control-cable,24C x 2.5 sq mm,Polycab,3783.00,m,control-cable
+control-cable,27C x 1.5 sq mm,Polycab,2632.00,m,control-cable
+control-cable,27C x 2.5 sq mm,Polycab,4312.00,m,control-cable
+control-cable,30C x 1.5 sq mm,Polycab,2933.00,m,control-cable
+control-cable,30C x 2.5 sq mm,Polycab,5185.00,m,control-cable
+control-cable,37C x 1.5 sq mm,Polycab,3806.00,m,control-cable
+control-cable,37C x 2.5 sq mm,Polycab,6054.00,m,control-cable
+control-cable,44C x 1.5 sq mm,Polycab,4444.00,m,control-cable
+control-cable,44C x 2.5 sq mm,Polycab,7072.00,m,control-cable
+control-cable,61C x 1.5 sq mm,Polycab,6545.00,m,control-cable
+control-cable,61C x 2.5 sq mm,Polycab,10254.00,m,control-cable
+lt-xlpe-cu,2C x 4 sq mm,Polycab,565.00,m,lt-xlpe-cu
+lt-xlpe-cu,3C x 4 sq mm,Polycab,784.00,m,lt-xlpe-cu
+lt-xlpe-cu,4C x 4 sq mm,Polycab,1020.00,m,lt-xlpe-cu
+lt-xlpe-cu,5C x 4 sq mm,Polycab,1423.00,m,lt-xlpe-cu
+lt-xlpe-cu,6C x 4 sq mm,Polycab,1689.00,m,lt-xlpe-cu
+lt-xlpe-cu,2C x 6 sq mm,Polycab,804.00,m,lt-xlpe-cu
+lt-xlpe-cu,3C x 6 sq mm,Polycab,1135.00,m,lt-xlpe-cu
+lt-xlpe-cu,4C x 6 sq mm,Polycab,1476.00,m,lt-xlpe-cu
+lt-xlpe-cu,5C x 6 sq mm,Polycab,2115.00,m,lt-xlpe-cu
+lt-xlpe-cu,6C x 6 sq mm,Polycab,2542.00,m,lt-xlpe-cu
+lt-xlpe-cu,2C x 10 sq mm,Polycab,1304.00,m,lt-xlpe-cu
+lt-xlpe-cu,3C x 10 sq mm,Polycab,1857.00,m,lt-xlpe-cu
+lt-xlpe-cu,4C x 10 sq mm,Polycab,2458.00,m,lt-xlpe-cu
+lt-xlpe-cu,5C x 10 sq mm,Polycab,3253.00,m,lt-xlpe-cu
+lt-xlpe-cu,2C x 16 sq mm,Polycab,1845.00,m,lt-xlpe-cu
+lt-xlpe-cu,3C x 16 sq mm,Polycab,2759.00,m,lt-xlpe-cu
+lt-xlpe-cu,4C x 16 sq mm,Polycab,3625.00,m,lt-xlpe-cu
+lt-xlpe-cu,5C x 16 sq mm,Polycab,4846.00,m,lt-xlpe-cu
+lt-xlpe-cu,1C x 25 sq mm,Polycab,1796.00,m,lt-xlpe-cu
+lt-xlpe-cu,3C x 25 sq mm,Polycab,4437.00,m,lt-xlpe-cu
+lt-xlpe-cu,3.5C x 25 sq mm,Polycab,5384.00,m,lt-xlpe-cu
+lt-xlpe-cu,4C x 25 sq mm,Polycab,5902.00,m,lt-xlpe-cu
+lt-xlpe-cu,5C x 25 sq mm,Polycab,9105.00,m,lt-xlpe-cu
+lt-xlpe-cu,1C x 35 sq mm,Polycab,2452.00,m,lt-xlpe-cu
+lt-xlpe-cu,3C x 35 sq mm,Polycab,6401.00,m,lt-xlpe-cu
+lt-xlpe-cu,3.5C x 35 sq mm,Polycab,7330.00,m,lt-xlpe-cu
+lt-xlpe-cu,4C x 35 sq mm,Polycab,8469.00,m,lt-xlpe-cu
+lt-xlpe-cu,5C x 35 sq mm,Polycab,12549.00,m,lt-xlpe-cu
+lt-xlpe-cu,1C x 50 sq mm,Polycab,3434.00,m,lt-xlpe-cu
+lt-xlpe-cu,3C x 50 sq mm,Polycab,8637.00,m,lt-xlpe-cu
+lt-xlpe-cu,3.5C x 50 sq mm,Polycab,10169.00,m,lt-xlpe-cu
+lt-xlpe-cu,4C x 50 sq mm,Polycab,11542.00,m,lt-xlpe-cu
+lt-xlpe-cu,5C x 50 sq mm,Polycab,17256.00,m,lt-xlpe-cu
+lt-xlpe-cu,1C x 70 sq mm,Polycab,4732.00,m,lt-xlpe-cu
+lt-xlpe-cu,3C x 70 sq mm,Polycab,12525.00,m,lt-xlpe-cu
+lt-xlpe-cu,3.5C x 70 sq mm,Polycab,14623.00,m,lt-xlpe-cu
+lt-xlpe-cu,4C x 70 sq mm,Polycab,16773.00,m,lt-xlpe-cu
+lt-xlpe-cu,1C x 95 sq mm,Polycab,6460.00,m,lt-xlpe-cu
+lt-xlpe-cu,3C x 95 sq mm,Polycab,17936.00,m,lt-xlpe-cu
+lt-xlpe-cu,3.5C x 95 sq mm,Polycab,20780.00,m,lt-xlpe-cu
+lt-xlpe-cu,4C x 95 sq mm,Polycab,23697.00,m,lt-xlpe-cu
+lt-xlpe-cu,1C x 120 sq mm,Polycab,8097.00,m,lt-xlpe-cu
+lt-xlpe-cu,3C x 120 sq mm,Polycab,22120.00,m,lt-xlpe-cu
+lt-xlpe-cu,3.5C x 120 sq mm,Polycab,26358.00,m,lt-xlpe-cu
+lt-xlpe-cu,4C x 120 sq mm,Polycab,29496.00,m,lt-xlpe-cu
+lt-xlpe-cu,1C x 150 sq mm,Polycab,10062.00,m,lt-xlpe-cu
+lt-xlpe-cu,3C x 150 sq mm,Polycab,27224.00,m,lt-xlpe-cu
+lt-xlpe-cu,3.5C x 150 sq mm,Polycab,31536.00,m,lt-xlpe-cu
+lt-xlpe-cu,4C x 150 sq mm,Polycab,36501.00,m,lt-xlpe-cu
+lt-xlpe-cu,1C x 185 sq mm,Polycab,12374.00,m,lt-xlpe-cu
+lt-xlpe-cu,3C x 185 sq mm,Polycab,34480.00,m,lt-xlpe-cu
+lt-xlpe-cu,3.5C x 185 sq mm,Polycab,40307.00,m,lt-xlpe-cu
+lt-xlpe-cu,4C x 185 sq mm,Polycab,45666.00,m,lt-xlpe-cu
+lt-xlpe-cu,1C x 240 sq mm,Polycab,15960.00,m,lt-xlpe-cu
+lt-xlpe-cu,3C x 240 sq mm,Polycab,44972.00,m,lt-xlpe-cu
+lt-xlpe-cu,3.5C x 240 sq mm,Polycab,51947.00,m,lt-xlpe-cu
+lt-xlpe-cu,4C x 240 sq mm,Polycab,59707.00,m,lt-xlpe-cu
+lt-xlpe-cu,1C x 300 sq mm,Polycab,19878.00,m,lt-xlpe-cu
+lt-xlpe-cu,3C x 300 sq mm,Polycab,57441.00,m,lt-xlpe-cu
+lt-xlpe-cu,3.5C x 300 sq mm,Polycab,65689.00,m,lt-xlpe-cu
+lt-xlpe-cu,4C x 300 sq mm,Polycab,75772.00,m,lt-xlpe-cu
+lt-xlpe-cu,1C x 400 sq mm,Polycab,26416.00,m,lt-xlpe-cu
+lt-xlpe-cu,3C x 400 sq mm,Polycab,74287.00,m,lt-xlpe-cu
+lt-xlpe-cu,3.5C x 400 sq mm,Polycab,83161.00,m,lt-xlpe-cu
+lt-xlpe-cu,4C x 400 sq mm,Polycab,103484.00,m,lt-xlpe-cu
+lt-xlpe-al,2C x 2.5 sq mm,Polycab,220.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 2.5 sq mm,Polycab,236.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 2.5 sq mm,Polycab,261.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 4 sq mm,Polycab,236.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 4 sq mm,Polycab,278.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 4 sq mm,Polycab,309.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 6 sq mm,Polycab,297.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 6 sq mm,Polycab,346.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 6 sq mm,Polycab,387.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 10 sq mm,Polycab,342.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 10 sq mm,Polycab,409.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 10 sq mm,Polycab,535.00,m,lt-xlpe-al
+lt-xlpe-al,1C x 16 sq mm,Polycab,237.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 16 sq mm,Polycab,398.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 16 sq mm,Polycab,455.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 16 sq mm,Polycab,580.00,m,lt-xlpe-al
+lt-xlpe-al,1C x 25 sq mm,Polycab,296.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 25 sq mm,Polycab,410.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 25 sq mm,Polycab,545.00,m,lt-xlpe-al
+lt-xlpe-al,3.5C x 25 sq mm,Polycab,640.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 25 sq mm,Polycab,688.00,m,lt-xlpe-al
+lt-xlpe-al,1C x 35 sq mm,Polycab,368.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 35 sq mm,Polycab,525.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 35 sq mm,Polycab,746.00,m,lt-xlpe-al
+lt-xlpe-al,3.5C x 35 sq mm,Polycab,826.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 35 sq mm,Polycab,941.00,m,lt-xlpe-al
+lt-xlpe-al,1C x 50 sq mm,Polycab,469.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 50 sq mm,Polycab,709.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 50 sq mm,Polycab,966.00,m,lt-xlpe-al
+lt-xlpe-al,3.5C x 50 sq mm,Polycab,1102.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 50 sq mm,Polycab,1241.00,m,lt-xlpe-al
+lt-xlpe-al,1C x 70 sq mm,Polycab,596.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 70 sq mm,Polycab,903.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 70 sq mm,Polycab,1297.00,m,lt-xlpe-al
+lt-xlpe-al,3.5C x 70 sq mm,Polycab,1501.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 70 sq mm,Polycab,1683.00,m,lt-xlpe-al
+lt-xlpe-al,1C x 95 sq mm,Polycab,729.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 95 sq mm,Polycab,1168.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 95 sq mm,Polycab,1668.00,m,lt-xlpe-al
+lt-xlpe-al,3.5C x 95 sq mm,Polycab,1902.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 95 sq mm,Polycab,2219.00,m,lt-xlpe-al
+lt-xlpe-al,1C x 120 sq mm,Polycab,873.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 120 sq mm,Polycab,1439.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 120 sq mm,Polycab,2041.00,m,lt-xlpe-al
+lt-xlpe-al,3.5C x 120 sq mm,Polycab,2384.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 120 sq mm,Polycab,2716.00,m,lt-xlpe-al
+lt-xlpe-al,1C x 150 sq mm,Polycab,1040.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 150 sq mm,Polycab,1761.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 150 sq mm,Polycab,2528.00,m,lt-xlpe-al
+lt-xlpe-al,3.5C x 150 sq mm,Polycab,2780.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 150 sq mm,Polycab,3281.00,m,lt-xlpe-al
+lt-xlpe-al,1C x 185 sq mm,Polycab,1262.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 185 sq mm,Polycab,2150.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 185 sq mm,Polycab,3128.00,m,lt-xlpe-al
+lt-xlpe-al,3.5C x 185 sq mm,Polycab,3535.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 185 sq mm,Polycab,4133.00,m,lt-xlpe-al
+lt-xlpe-al,1C x 240 sq mm,Polycab,1568.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 240 sq mm,Polycab,2720.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 240 sq mm,Polycab,4047.00,m,lt-xlpe-al
+lt-xlpe-al,3.5C x 240 sq mm,Polycab,4506.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 240 sq mm,Polycab,5345.00,m,lt-xlpe-al
+lt-xlpe-al,1C x 300 sq mm,Polycab,1906.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 300 sq mm,Polycab,3346.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 300 sq mm,Polycab,5005.00,m,lt-xlpe-al
+lt-xlpe-al,3.5C x 300 sq mm,Polycab,5589.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 300 sq mm,Polycab,6606.00,m,lt-xlpe-al
+lt-xlpe-al,1C x 400 sq mm,Polycab,2461.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 400 sq mm,Polycab,4386.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 400 sq mm,Polycab,6351.00,m,lt-xlpe-al
+lt-xlpe-al,3.5C x 400 sq mm,Polycab,7092.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 400 sq mm,Polycab,8494.00,m,lt-xlpe-al
+lt-xlpe-al,1C x 500 sq mm,Polycab,2984.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 500 sq mm,Polycab,6090.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 500 sq mm,Polycab,8534.00,m,lt-xlpe-al
+lt-xlpe-al,3.5C x 500 sq mm,Polycab,10050.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 500 sq mm,Polycab,11270.00,m,lt-xlpe-al
+lt-xlpe-al,1C x 630 sq mm,Polycab,3684.00,m,lt-xlpe-al
+lt-xlpe-al,2C x 630 sq mm,Polycab,7490.00,m,lt-xlpe-al
+lt-xlpe-al,3C x 630 sq mm,Polycab,10849.00,m,lt-xlpe-al
+lt-xlpe-al,3.5C x 630 sq mm,Polycab,12314.00,m,lt-xlpe-al
+lt-xlpe-al,4C x 630 sq mm,Polycab,14794.00,m,lt-xlpe-al
+ht-xlpe,"3C x 35 sq mm Al, 6.6 kV (UE) / 11 kV (E), strip armoured",Polycab,1773.00,m,ht-xlpe
+ht-xlpe,"3C x 35 sq mm Al, 6.6 kV (UE) / 11 kV (E), round wire armoured",Polycab,2216.00,m,ht-xlpe
+ht-xlpe,"3C x 50 sq mm Al, 6.6 kV (UE) / 11 kV (E), strip armoured",Polycab,2135.00,m,ht-xlpe
+ht-xlpe,"3C x 50 sq mm Al, 6.6 kV (UE) / 11 kV (E), round wire armoured",Polycab,2669.00,m,ht-xlpe
+ht-xlpe,"3C x 70 sq mm Al, 6.6 kV (UE) / 11 kV (E), strip armoured",Polycab,2593.00,m,ht-xlpe
+ht-xlpe,"3C x 70 sq mm Al, 6.6 kV (UE) / 11 kV (E), round wire armoured",Polycab,3241.00,m,ht-xlpe
+ht-xlpe,"3C x 95 sq mm Al, 6.6 kV (UE) / 11 kV (E), strip armoured",Polycab,3095.00,m,ht-xlpe
+ht-xlpe,"3C x 95 sq mm Al, 6.6 kV (UE) / 11 kV (E), round wire armoured",Polycab,3869.00,m,ht-xlpe
+ht-xlpe,"3C x 95 sq mm Al, 22 kV (E), strip armoured",Polycab,3990.00,m,ht-xlpe
+ht-xlpe,"3C x 95 sq mm Al, 22 kV (E), round wire armoured",Polycab,4988.00,m,ht-xlpe
+ht-xlpe,"3C x 95 sq mm Al, 33 kV (E), strip armoured",Polycab,5098.00,m,ht-xlpe
+ht-xlpe,"3C x 95 sq mm Al, 33 kV (E), round wire armoured",Polycab,6373.00,m,ht-xlpe
+ht-xlpe,"3C x 120 sq mm Al, 6.6 kV (UE) / 11 kV (E), strip armoured",Polycab,3633.00,m,ht-xlpe
+ht-xlpe,"3C x 120 sq mm Al, 6.6 kV (UE) / 11 kV (E), round wire armoured",Polycab,4541.00,m,ht-xlpe
+ht-xlpe,"3C x 120 sq mm Al, 22 kV (E), strip armoured",Polycab,4448.00,m,ht-xlpe
+ht-xlpe,"3C x 120 sq mm Al, 22 kV (E), round wire armoured",Polycab,5560.00,m,ht-xlpe
+ht-xlpe,"3C x 120 sq mm Al, 33 kV (E), strip armoured",Polycab,5717.00,m,ht-xlpe
+ht-xlpe,"3C x 120 sq mm Al, 33 kV (E), round wire armoured",Polycab,7146.00,m,ht-xlpe
+ht-xlpe,"3C x 150 sq mm Al, 6.6 kV (UE) / 11 kV (E), strip armoured",Polycab,4250.00,m,ht-xlpe
+ht-xlpe,"3C x 150 sq mm Al, 6.6 kV (UE) / 11 kV (E), round wire armoured",Polycab,5313.00,m,ht-xlpe
+ht-xlpe,"3C x 150 sq mm Al, 22 kV (E), strip armoured",Polycab,5336.00,m,ht-xlpe
+ht-xlpe,"3C x 150 sq mm Al, 22 kV (E), round wire armoured",Polycab,6670.00,m,ht-xlpe
+ht-xlpe,"3C x 150 sq mm Al, 33 kV (E), strip armoured",Polycab,6656.00,m,ht-xlpe
+ht-xlpe,"3C x 150 sq mm Al, 33 kV (E), round wire armoured",Polycab,8320.00,m,ht-xlpe
+ht-xlpe,"3C x 185 sq mm Al, 6.6 kV (UE) / 11 kV (E), strip armoured",Polycab,4984.00,m,ht-xlpe
+ht-xlpe,"3C x 185 sq mm Al, 6.6 kV (UE) / 11 kV (E), round wire armoured",Polycab,6230.00,m,ht-xlpe
+ht-xlpe,"3C x 185 sq mm Al, 22 kV (E), strip armoured",Polycab,5877.00,m,ht-xlpe
+ht-xlpe,"3C x 185 sq mm Al, 22 kV (E), round wire armoured",Polycab,7346.00,m,ht-xlpe
+ht-xlpe,"3C x 185 sq mm Al, 33 kV (E), strip armoured",Polycab,7332.00,m,ht-xlpe
+ht-xlpe,"3C x 185 sq mm Al, 33 kV (E), round wire armoured",Polycab,9165.00,m,ht-xlpe
+ht-xlpe,"3C x 240 sq mm Al, 6.6 kV (UE) / 11 kV (E), strip armoured",Polycab,6339.00,m,ht-xlpe
+ht-xlpe,"3C x 240 sq mm Al, 6.6 kV (UE) / 11 kV (E), round wire armoured",Polycab,7924.00,m,ht-xlpe
+ht-xlpe,"3C x 240 sq mm Al, 22 kV (E), strip armoured",Polycab,7028.00,m,ht-xlpe
+ht-xlpe,"3C x 240 sq mm Al, 22 kV (E), round wire armoured",Polycab,8785.00,m,ht-xlpe
+ht-xlpe,"3C x 240 sq mm Al, 33 kV (E), strip armoured",Polycab,8440.00,m,ht-xlpe
+ht-xlpe,"3C x 240 sq mm Al, 33 kV (E), round wire armoured",Polycab,10550.00,m,ht-xlpe
+ht-xlpe,"3C x 300 sq mm Al, 6.6 kV (UE) / 11 kV (E), strip armoured",Polycab,7201.00,m,ht-xlpe
+ht-xlpe,"3C x 300 sq mm Al, 6.6 kV (UE) / 11 kV (E), round wire armoured",Polycab,9001.00,m,ht-xlpe
+ht-xlpe,"3C x 300 sq mm Al, 22 kV (E), strip armoured",Polycab,8367.00,m,ht-xlpe
+ht-xlpe,"3C x 300 sq mm Al, 22 kV (E), round wire armoured",Polycab,10459.00,m,ht-xlpe
+ht-xlpe,"3C x 300 sq mm Al, 33 kV (E), strip armoured",Polycab,9652.00,m,ht-xlpe
+ht-xlpe,"3C x 300 sq mm Al, 33 kV (E), round wire armoured",Polycab,12065.00,m,ht-xlpe
+ht-xlpe,"3C x 400 sq mm Al, 6.6 kV (UE) / 11 kV (E), strip armoured",Polycab,9174.00,m,ht-xlpe
+ht-xlpe,"3C x 400 sq mm Al, 6.6 kV (UE) / 11 kV (E), round wire armoured",Polycab,11468.00,m,ht-xlpe
+ht-xlpe,"3C x 400 sq mm Al, 22 kV (E), strip armoured",Polycab,10274.00,m,ht-xlpe
+ht-xlpe,"3C x 400 sq mm Al, 22 kV (E), round wire armoured",Polycab,12843.00,m,ht-xlpe
+ht-xlpe,"3C x 400 sq mm Al, 33 kV (E), strip armoured",Polycab,11561.00,m,ht-xlpe
+ht-xlpe,"3C x 400 sq mm Al, 33 kV (E), round wire armoured",Polycab,14451.00,m,ht-xlpe
