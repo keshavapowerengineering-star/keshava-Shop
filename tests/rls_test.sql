@@ -16,12 +16,16 @@ update products set active=false where id='timer';
 
 do $$ begin assert (select full_name from profiles where id='00000000-0000-0000-0000-00000000000a')='Buyer A', 'profile trigger'; end $$;
 
+-- expected product counts (any number of products: base seed or with price-list products added)
+create temp table expect as select count(*) filter (where active) as active_n, count(*) as all_n from products;
+grant select on expect to anon, authenticated;
+
 create function pg_temp.as_user(u text) returns void language plpgsql as $$
 begin perform set_config('request.jwt.claim.sub', coalesce(u,''), false); end $$;
 
 set role anon; select pg_temp.as_user(null);
 do $$ begin
-  assert (select count(*) from products) = 86, 'anon sees active products only';
+  assert (select count(*) from products) = (select active_n from expect), 'anon sees active products only';
   assert (select count(*) from customer_prices) = 0, 'anon sees no prices';
   assert (select count(*) from companies) = 0, 'anon sees no companies';
 end $$;
@@ -47,7 +51,7 @@ reset role;
 set role authenticated; select pg_temp.as_user('00000000-0000-0000-0000-00000000000f');
 do $$ begin
   assert (select count(*) from customer_prices) = 2, 'staff sees all prices';
-  assert (select count(*) from products) = 87, 'staff sees inactive products';
+  assert (select count(*) from products) = (select all_n from expect), 'staff sees inactive products';
 end $$;
 reset role;
 
@@ -94,10 +98,12 @@ end $$;
 reset role;
 -- list prices are public; brand-specific account prices
 insert into list_prices (product_id,option,brand,price,mrp) values ('mccb','','',6000,7500),('mccb','100 A 3P','BrandX',5800,null);
+create temp table expect_lp as select id from list_prices; grant select on expect_lp to anon;
 insert into customer_prices (company_id,product_id,option,brand,price) values ('10000000-0000-0000-0000-00000000000a','mccb','','BrandX',4900);
 set role anon; select pg_temp.as_user(null);
 do $$ begin
-  assert (select count(*) from list_prices) = 2, 'anon reads list prices';
+  assert (select count(*) from list_prices where product_id='mccb') = 2, 'anon reads list prices';
+  assert (select count(*) from list_prices) = (select count(*) from expect_lp), 'anon reads every list price';
   begin insert into list_prices (product_id,price) values ('acb',1); raise exception 'insert should fail';
   exception when insufficient_privilege then null; end;
 end $$;
