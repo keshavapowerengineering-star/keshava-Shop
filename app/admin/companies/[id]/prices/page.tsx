@@ -5,20 +5,22 @@ import { ActionForm, Submit } from "@/components/form";
 import { PriceMatrix } from "@/components/price-matrix";
 import { ImportPrices } from "@/components/import-prices";
 import { savePrices, copyPrices } from "@/app/actions/admin";
+import { gridData } from "@/lib/admin-prices";
+import { LinePicker } from "@/components/line-picker";
 
-export default async function Prices({ params }: { params: Promise<{ id: string }> }) {
+export default async function Prices({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ show?: string }> }) {
   const { id } = await params;
+  const show = (await searchParams).show?.slice(0, 61);
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const db = adminClient();
-  const [{ data: c }, { data: prods }, { data: cats }, { data: prices }, { data: others }] = await Promise.all([
+  const [{ data: c }, { prods, cats, rows: prices, lines }, { data: others }, { data: v }] = await Promise.all([
     db.from("companies").select("id,name,status").eq("id", id).maybeSingle(),
-    db.from("products").select("id,name,category_id,unit,options,brands,gst_rate,active").order("category_id").order("sort"),
-    db.from("categories").select("id,name").order("sort"),
-    db.from("customer_prices").select("product_id,option,brand,price,valid_until").eq("company_id", id),
+    gridData(id, show),
     db.from("companies").select("id,name").neq("id", id).order("name"),
+    db.from("customer_prices").select("valid_until").eq("company_id", id).not("valid_until", "is", null).limit(1),
   ]);
   if (!c) notFound();
-  const valid = prices?.find((p) => p.valid_until)?.valid_until || "";
+  const valid = v?.[0]?.valid_until || "";
   return (
     <section className="sec">
       <nav className="crumbs flat"><Link href="/admin/companies">Companies</Link><span>/</span><Link href={`/admin/companies/${c.id}`}>{c.name}</Link><span>/</span><b>Prices</b></nav>
@@ -28,9 +30,10 @@ export default async function Prices({ params }: { params: Promise<{ id: string 
         <div className="field"><label htmlFor="ad">Adjust by %</label><input id="ad" name="adjust_pct" type="number" step="0.1" defaultValue="0" /></div>
         <Submit className="btn" confirm="Copy prices? Existing prices for the same items are overwritten.">Copy</Submit></ActionForm>
       <ImportPrices companyId={c.id} />
+      <LinePicker base={`/admin/companies/${c.id}/prices`} lines={lines} show={show} />
       <ActionForm action={savePrices} className="prices-form"><input type="hidden" name="company_id" value={c.id} />
         <div className="field" style={{ maxWidth: 260 }}><label htmlFor="vu">Prices valid until (optional)</label><input id="vu" name="valid_until" type="date" defaultValue={valid} /></div>
-        <PriceMatrix cats={cats || []} prods={(prods || []).map((p) => ({ ...p, options: p.options as string[], brands: p.brands as string[], gst_rate: Number(p.gst_rate) }))} rows={(prices || []).map((r) => ({ ...r, price: Number(r.price) }))} />
+        <PriceMatrix cats={cats} prods={prods} rows={prices} />
         <div className="sticky-save"><Submit>Save price list</Submit></div>
       </ActionForm>
     </section>

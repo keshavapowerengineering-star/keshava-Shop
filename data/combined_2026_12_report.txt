@@ -1,0 +1,813 @@
+Combined price list import (combined_price_list_all_brands.csv)
+
+Rows in the file:                    24026
+Items loaded (catalogue nos / sizes): 20758
+  with a price:                       17122
+  price on request:                   3636
+Repeated rows merged:                 3071
+New products:                         96
+Existing cable products given Finolex prices: flex-cable, frls-wire, submersible-cable, speaker-wire, telephone-cable, cctv-cable-coil, coaxial-cable, lan-cable
+Discount off list:                    {'ABB': 0, 'Siemens': 0, 'Legrand': 0, 'Bonfiglioli': 0, 'Finolex': 0}
+
+Left out: page header / not a product: 31
+   ABB         M2BAN                    p.2    ()                                                 3.0
+   ABB         M2BAX                    p.2    ()                                                 4.0
+   ABB         M2BAX                    p.2    ()                                                 8.0
+   ABB         M2BAX                    p.2    ()                                                 12.0
+   ABB         M2JAP                    p.2    ()                                                 30.0
+   ABB         M2JAP                    p.2    ()                                                 34.0
+   ABB         M2JAP                    p.2    ()                                                 40.0
+   ABB         M2JAP                    p.2    ()                                                 42.0
+   Legrand     134676                   p.16   A Landmark Infrastructure Built with Purpose, Root 
+   Legrand     507660                   p.140  IPXX IP*** index of protection of enclosures of el 507944.0
+   Legrand     507661                   p.140  IPXX IP*** index of protection of enclosures of el 507945.0
+   Legrand     507662                   p.140  IPXX IP*** index of protection of enclosures of el 507946.0
+   Legrand     507663                   p.140  IPXX IP*** index of protection of enclosures of el 507947.0
+   Legrand     507664                   p.140  IPXX IP*** index of protection of enclosures of el 507948.0
+   Legrand     507670                   p.140  IPXX IP*** index of protection of enclosures of el 507944.0
+   Legrand     507671                   p.140  IPXX IP*** index of protection of enclosures of el 507945.0
+   Legrand     507672                   p.140  IPXX IP*** index of protection of enclosures of el 507946.0
+   Legrand     507673                   p.140  IPXX IP*** index of protection of enclosures of el 507947.0
+   Legrand     507674                   p.140  IPXX IP*** index of protection of enclosures of el 507948.0
+   Legrand     507680                   p.140  IPXX IP*** index of protection of enclosures of el 400.0
+   Legrand     507681                   p.140  IPXX IP*** index of protection of enclosures of el 507945.0
+   Legrand     507682                   p.140  IPXX IP*** index of protection of enclosures of el 507946.0
+   Legrand     507683                   p.140  IPXX IP*** index of protection of enclosures of el 
+   Legrand     507684                   p.140  IPXX IP*** index of protection of enclosures of el 507948.0
+   Legrand     507690                   p.140  IPXX IP*** index of protection of enclosures of el 507944.0
+   Legrand     507691                   p.140  IPXX IP*** index of protection of enclosures of el 507945.0
+   Legrand     507692                   p.140  IPXX IP*** index of protection of enclosures of el 507946.0
+   Legrand     507693                   p.140  IPXX IP*** index of protection of enclosures of el 
+   Legrand     507694                   p.140  IPXX IP*** index of protection of enclosures of el 507948.0
+   Legrand     302019                   p.360  Branch offices Area offices                        248.0
+   Legrand     784602                   p.360  Branch offices Area offices                        
+
+Left out: discontinued section: 108
+   Siemens     3VS1600-0ML00            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VS1600-1ML00            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VS1600-0MM00            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VS1600-1MM00            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VS1600-0MN00            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VS1600-1MN00            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VS1600-0MP00            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VS1600-1MP00            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VS1600-0MQ00            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VS1600-1MQ00            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VS1600-0MR00            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VS1600-1MR00            p.102  Discontinued Accessories for 3VS                   
+   Siemens     7UG0583-1CU20            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3TS9157-01-8K            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3TY7573-0C..             p.102  Discontinued Accessories for 3VS                   
+   Siemens     5TE8161                  p.102  Discontinued Accessories for 3VS                   
+   Siemens     5TT58000                 p.102  Discontinued Accessories for 3VS                   
+   Siemens     5TT58306                 p.102  Discontinued Accessories for 3VS                   
+   Siemens     5TE8162                  p.102  Discontinued Accessories for 3VS                   
+   Siemens     5TT58006                 p.102  Discontinued Accessories for 3VS                   
+   Siemens     5TE8142                  p.102  Discontinued Accessories for 3VS                   
+   Siemens     5TT58016                 p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VU9132-0AB15            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VU9132-0AB55            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VU9132-0AB50            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VU9132-0AB73            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VU9135-1BB01            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VU9168-0KA00            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VU9135-1AB02            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VU9135-1AB03            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VU9135-1AB04            p.102  Discontinued Accessories for 3VS                   
+   Siemens     3VU9135-1AB05            p.102  Discontinued Accessories for 3VS                   
+   Siemens     5SY41807CC               p.53   Discontinued Products Terms and Conditions         
+   Siemens     5SY43807CC               p.53   Discontinued Products Terms and Conditions         
+   Siemens     5SY42807CC               p.53   Discontinued Products Terms and Conditions         
+   Siemens     5SY44807CC               p.53   Discontinued Products Terms and Conditions         
+   Siemens     5TE8161                  p.53   Discontinued Products Terms and Conditions         
+   Siemens     5TT58000                 p.53   Discontinued Products Terms and Conditions         
+   Siemens     5TT58306                 p.53   Discontinued Products Terms and Conditions         
+   Siemens     5TE8162                  p.53   Discontinued Products Terms and Conditions         
+   Siemens     5TT58006                 p.53   Discontinued Products Terms and Conditions         
+   Siemens     5TE8142                  p.53   Discontinued Products Terms and Conditions         
+   Siemens     5TT58016                 p.53   Discontinued Products Terms and Conditions         
+   Siemens     3KC9000-8TL30            p.103  Discontinued products                              
+   Siemens     3LA0221-1YA              p.103  Discontinued products                              
+   Siemens     3LA0621-1YB              p.103  Discontinued products                              
+   Siemens     3LA0222-1YA              p.103  Discontinued products                              
+   Siemens     3LA0223-1YA              p.103  Discontinued products                              
+   Siemens     3TF4602-0D..ZA01         p.108  Discontinued                                       
+   Siemens     3TY7463-0D..             p.108  Discontinued                                       
+   Siemens     3TF4702-0D..ZA01         p.108  Discontinued                                       
+   Siemens     3TY7483-0D..             p.108  Discontinued                                       
+   Siemens     3TF4702-0D..ZT00         p.108  Discontinued                                       
+   Siemens     3TY7503-0D..             p.108  Discontinued                                       
+   Siemens     3TF4772-0D..             p.108  Discontinued                                       
+   Siemens     3TY7523-0D..             p.108  Discontinued                                       
+   Siemens     3TF4822-0D..ZA01         p.108  Discontinued                                       
+   Siemens     3TY7543-0D..             p.108  Discontinued                                       
+   Siemens     3TF4922-0D..ZA01         p.108  Discontinued                                       
+   Siemens     3TY7563-0D..             p.108  Discontinued                                       
+   Siemens     3TF5002-0D..             p.108  Discontinued                                       
+   Siemens     3TF5102-0D..             p.108  Discontinued                                       
+   Siemens     3TF5202-0D..             p.108  Discontinued                                       
+   Siemens     3TF5302-0D..             p.108  Discontinued                                       
+   Siemens     3TF5402-0D..             p.108  Discontinued                                       
+   Siemens     3RU29/3RU19              p.108  Discontinued                                       
+   Siemens     3TF5502-0D..             p.108  Discontinued                                       
+   Siemens     3UX8025                  p.108  Discontinued                                       
+   Siemens     3TF5602-0D..             p.108  Discontinued                                       
+   Siemens     3UX8050                  p.108  Discontinued                                       
+   Siemens     3UX8100                  p.108  Discontinued                                       
+   Siemens     3RW40/44                 p.108  Discontinued                                       
+   Siemens     7UG0583-1CU20            p.108  Discontinued                                       
+   Siemens     3TF5702-0C..             p.108  Discontinued                                       
+   Siemens     3TY7570-0YA              p.108  Discontinued                                       
+   Siemens     3TS9157-01-8K            p.108  Discontinued                                       
+   Siemens     3TY7572-0YA              p.108  Discontinued                                       
+   Siemens     3TY7573-0C..             p.108  Discontinued                                       
+   Siemens     3VU9132-0AB15            p.108  Discontinued                                       
+   Siemens     3VS1600-0ML00            p.108  Discontinued                                       
+   Siemens     3VS1600-1ML00            p.108  Discontinued                                       
+   Siemens     3VU9132-0AB55            p.108  Discontinued                                       
+   Siemens     3VS1600-0MM00            p.108  Discontinued                                       
+   Siemens     3VS1600-1MM00            p.108  Discontinued                                       
+   Siemens     3VU9132-0AB50            p.108  Discontinued                                       
+   Siemens     3VU9132-0AB73            p.108  Discontinued                                       
+   Siemens     3VS1600-0MN00            p.108  Discontinued                                       
+   Siemens     3VS1600-1MN00            p.108  Discontinued                                       
+   Siemens     3VU9135-1BB01            p.108  Discontinued                                       
+   Siemens     3VS1600-0MP00            p.108  Discontinued                                       
+   Siemens     3VS1600-1MP00            p.108  Discontinued                                       
+   Siemens     3VS1600-0MQ00            p.108  Discontinued                                       
+   Siemens     3VS1600-1MQ00            p.108  Discontinued                                       
+   Siemens     3VU9168-0KA00            p.108  Discontinued                                       
+   Siemens     3VS1600-0MR00            p.108  Discontinued                                       
+   Siemens     3VS1600-1MR00            p.108  Discontinued                                       
+   Siemens     3VU9135-1AB02            p.108  Discontinued                                       
+   Siemens     3VU9135-1AB03            p.108  Discontinued                                       
+   Siemens     3VU9135-1AB04            p.108  Discontinued                                       
+   Siemens     3VU9135-1AB05            p.108  Discontinued                                       
+   Siemens     3RT2036-1NB30-0CC0       p.109  Discontinued                                       
+   Siemens     3RT2037-1NB30-0CC0       p.109  Discontinued                                       
+   Siemens     3RT2038-1NB30-0CC0       p.109  Discontinued                                       
+   Siemens     3RT2046-1NB30-0CC0       p.109  Discontinued                                       
+   Siemens     3RT2047-1NB30-0CC0       p.109  Discontinued                                       
+   Siemens     3RA2712-1AA00            p.109  Discontinued                                       
+   Siemens     3RA2712-1BA00            p.109  Discontinued                                       
+   Siemens     3RA2712-1CA00            p.109  Discontinued                                       
+
+Left out: incomplete catalogue number: 58
+   Siemens     3VA10/                   p.21   SENTRON 3VA - Accessories                          4650.0
+   Siemens     3VA12/                   p.21   SENTRON 3VA - Accessories                          4650.0
+   Siemens     3VA10/                   p.21   SENTRON 3VA - Accessories                          6160.0
+   Siemens     3VA20/                   p.21   SENTRON 3VA - Accessories                          6475.0
+   Siemens     3VA23/                   p.21   SENTRON 3VA - Accessories                          10145.0
+   Siemens     3VA13/                   p.21   SENTRON 3VA - Accessories                          10145.0
+   Siemens     3VA10/                   p.21   SENTRON 3VA - Accessories                          17220.0
+   Siemens     3VA20/                   p.21   SENTRON 3VA - Accessories                          18935.0
+   Siemens     3VA23/                   p.21   SENTRON 3VA - Accessories                          24060.0
+   Siemens     3VA13/                   p.21   SENTRON 3VA - Accessories                          24060.0
+   Siemens     3VA10/                   p.21   SENTRON 3VA - Accessories                          12920.0
+   Siemens     3VA20/                   p.21   SENTRON 3VA - Accessories                          12920.0
+   Siemens     3VA23/                   p.21   SENTRON 3VA - Accessories                          12920.0
+   Siemens     3VA23/                   p.21   SENTRON 3VA - Accessories                          20190.0
+   Siemens     3VA13/                   p.21   SENTRON 3VA - Accessories                          20190.0
+   Siemens     3VA13/                   p.21   SENTRON 3VA - Accessories                          6925.0
+   Siemens     3VA20/                   p.21   SENTRON 3VA - Accessories                          14950.0
+   Siemens     3VA20/                   p.21   SENTRON 3VA - Accessories                          75630.0
+   Siemens     3VA23/                   p.21   SENTRON 3VA - Accessories                          89290.0
+   Siemens     3VA13/                   p.21   SENTRON 3VA - Accessories                          89290.0
+   Siemens     3VA10/                   p.21   SENTRON 3VA - Accessories                          2590.0
+   Siemens     3VA10/                   p.21   SENTRON 3VA - Accessories                          3310.0
+   Siemens     3VA20/                   p.21   SENTRON 3VA - Accessories                          3490.0
+   Siemens     3VA20/                   p.21   SENTRON 3VA - Accessories                          4550.0
+   Siemens     3VA23/                   p.21   SENTRON 3VA - Accessories                          4325.0
+   Siemens     3VA13/                   p.21   SENTRON 3VA - Accessories                          4325.0
+   Siemens     3VA23/                   p.21   SENTRON 3VA - Accessories                          5610.0
+   Siemens     3VA13/                   p.21   SENTRON 3VA - Accessories                          5610.0
+   Siemens     3VA10/                   p.21   SENTRON 3VA - Accessories                          5905.0
+   Siemens     3VA10/                   p.21   SENTRON 3VA - Accessories                          7980.0
+   Siemens     3VA20/                   p.21   SENTRON 3VA - Accessories                          7550.0
+   Siemens     3VA20/                   p.21   SENTRON 3VA - Accessories                          10090.0
+   Siemens     3VA23/                   p.21   SENTRON 3VA - Accessories                          12250.0
+   Siemens     3VA13/                   p.21   SENTRON 3VA - Accessories                          12250.0
+   Siemens     3VA23/                   p.21   SENTRON 3VA - Accessories                          16340.0
+   Siemens     3VA13/                   p.21   SENTRON 3VA - Accessories                          16340.0
+   Siemens     3VA10/                   p.21   SENTRON 3VA - Accessories                          1120.0
+   Siemens     3VA20/                   p.21   SENTRON 3VA - Accessories                          1120.0
+   Siemens     3VA23/                   p.21   SENTRON 3VA - Accessories                          2650.0
+   Siemens     3VA13/                   p.21   SENTRON 3VA - Accessories                          2650.0
+   Siemens     3VM10/                   p.30   External Accessories                               4975.0
+   Siemens     3VM13/                   p.30   External Accessories                               7085.0
+   Siemens     3VM10/                   p.30   External Accessories                               6305.0
+   Siemens     3VM13/                   p.30   External Accessories                               9140.0
+   Siemens     3VM10/                   p.30   External Accessories                               2605.0
+   Siemens     3VM10/                   p.30   External Accessories                               3335.0
+   Siemens     3VM13/                   p.30   External Accessories                               4360.0
+   Siemens     3VM13/                   p.30   External Accessories                               5665.0
+   Siemens     3VM13/                   p.30   External Accessories                               2950.0
+   Siemens     3VM13/                   p.30   External Accessories                               3845.0
+   Siemens     3VM10/                   p.30   External Accessories                               1860.0
+   Siemens     3VM13/                   p.30   External Accessories                               2585.0
+   Siemens     3VM10/                   p.30   External Accessories                               4900.0
+   Siemens     3VM13/                   p.30   External Accessories                               6470.0
+   Siemens     3VM10/                   p.30   External Accessories                               12920.0
+   Siemens     3NP1121/                 p.54   3NP1 mounting on 8US busbar Accessories for 3NP1   
+   Siemens     3RT12/                   p.3    1 Switching Devices 2 Protection Devices (PLC inte 
+   Siemens     3UA58/                   p.51   Thermal overload relays - 3UA / 3UC Relays for hea 
+
+Held back (price on request): same catalogue number listed with different prices: 97
+   ABB         1SYK100001A1079          p.348  IVIE mechanisms - White                            1131, 1630
+   ABB         1SYK100001A1846          p.363  Tvisha (Raw white)                                 1296, 1574
+   ABB         1SYK100001A1855          p.363  Tvisha (Raw white)                                 1878, 2044
+   ABB         1SYK100001A1835          p.364  Tvisha (Raw white)                                 2244, 2288
+   ABB         1SYK100001A2514          p.376  Switches - Moon white                              1097, 1191
+   ABB         1SYK100001A2449          p.376  Switches - Moon white                              1069, 1078
+   ABB         1SYK100001A2419          p.376  Switches - Moon white                              1069, 1443
+   ABB         1SYK100001A2519          p.376  Switches - Moon white                              1069, 1443
+   ABB         1SYK100001A2452          p.376  Switches - Moon white                              1078, 1114, 1143
+   ABB         1SYK100001A2423          p.376  Switches - Moon white                              1114, 1371, 1408
+   ABB         1SYK100001A2427          p.376  Switches - Moon white                              1114, 1246, 1503
+   ABB         1SYK100001A2527          p.376  Switches - Moon white                              1497, 1870
+   ABB         1SYK100001A2429          p.376  Switches - Moon white                              1408, 4544, 5612
+   ABB         1SYK100001A2529          p.376  Switches - Moon white                              1722, 4544, 5612
+   ABB         1SYK100001A2538          p.377  Modular MCB - Moon white Plates - Moon white       1971, 2707
+   ABB         1SYK100001A2509          p.377  Modular MCB - Moon white Plates - Moon white       1178, 2004, 2826
+   ABB         1SYK100001A2450          p.377  Modular MCB - Moon white Plates - Moon white       1078, 1510
+   ABB         1SYK100001A2557          p.377  Modular MCB - Moon white Plates - Moon white       1023, 1078, 1443
+   ABB         1SYK100001A2517          p.377  Modular MCB - Moon white Plates - Moon white       1078, 1443
+   ABB         1SYK100001A2558          p.377  Modular MCB - Moon white Plates - Moon white       1023, 1078
+   ABB         1SYK100001A2560          p.378  Switches - Stone grey Socket - Stone grey          1135, 1443
+   Legrand     5078 06                  p.75   Accessories DRX TM MCCB                            3176, 3370
+   Legrand     AC653MW                  p.156  AC655 Protectors & Accessories                     1648, 25012
+   Legrand     AC23111MT                p.161  Classic - Matt Titanium Mechanisms                 778, 1048
+   Legrand     AC23106MT                p.161  Classic - Matt Titanium Mechanisms                 566, 754
+   Legrand     AA1200FB                 p.169  Hybrid(Classic+Elite)- Cover Plate with Elite- Cov 984, 1054
+   Legrand     AA1202NB                 p.169  Hybrid(Classic+Elite)- Cover Plate with Elite- Cov 6870, 8150
+   Legrand     AA1203FB                 p.169  Hybrid(Classic+Elite)- Cover Plate with Elite- Cov 1130, 1248
+   Legrand     AA1200BS                 p.169  Hybrid(Classic+Elite)- Cover Plate with Elite- Cov 4492, 5704
+   Legrand     AA1201BS                 p.169  Hybrid(Classic+Elite)- Cover Plate with Elite- Cov 4806, 10382
+   Legrand     AA1202BS                 p.169  Hybrid(Classic+Elite)- Cover Plate with Elite- Cov 4806, 10382
+   Legrand     AA1203BS                 p.169  Hybrid(Classic+Elite)- Cover Plate with Elite- Cov 5170, 10382
+   Legrand     5757 10                  p.211  Square Cover Plates with Metal Frame               218, 344
+   Legrand     5757 12                  p.212  Square Cover Plates with Metal Frame Square Cover  440, 572
+   Legrand     5758 81                  p.214  Square Cover Plates Metal Finish Cover Plates with 440, 2792
+   Legrand     0896 04                  p.310  Floor Solution Reduced Height Vertical Floor Box   7917, 689678
+   Legrand     0880 73                  p.310  Floor Solution Reduced Height Vertical Floor Box   11683, 689678
+   Legrand     6896 34                  p.310  Floor Solution Reduced Height Vertical Floor Box   9612, 689678
+   Legrand     6896 45                  p.310  Floor Solution Reduced Height Vertical Floor Box   10541, 689678
+   Legrand     0807 11                  p.311  Floor Solution New Floor Boxes                     7760, 7970
+   Legrand     0807 46                  p.311  Floor Solution New Floor Boxes                     2499, 35420
+   Legrand     0807 48                  p.311  Floor Solution New Floor Boxes                     10000, 31000
+   Legrand     0107 35                  p.323  DLP PVC Universal Trunking                         105, 780
+   Siemens     3VJ13/14                 p.29   3VJ1 MCCB, Thermal Magnetic Trip Unit, Adjustable  3860, 7140
+   Siemens     3KX8435-4AG              p.39   Superswitch 3KL8                                   3805, 39820
+   Siemens     3KA842                   p.40   Superswitch 3KA8 Accessories for Superswitch 3KL8  71695, 90215, 118750
+   Siemens     3KA843                   p.40   Superswitch 3KA8 Accessories for Superswitch 3KL8  74815, 93100, 136285
+   Siemens     3KA844                   p.40   Superswitch 3KA8 Accessories for Superswitch 3KL8  100110, 133735, 167940
+   Siemens     3KA845                   p.40   Superswitch 3KA8 Accessories for Superswitch 3KL8  131630, 173485, 201880
+   Siemens     3KA846                   p.40   Superswitch 3KA8 Accessories for Superswitch 3KL8  151800, 192000, 271900
+   Siemens     3AA00-0RC0               p.46   3LD4 Control Switches ON OFF Switches              480, 1655
+   Siemens     3MT7095                  p.57   Accessories: 3MT7 and 3MH7 Contactors              1525, 1745, 2105, 5360
+   Siemens     3MT7400                  p.57   Accessories: 3MT7 and 3MH7 Contactors              2105, 2240, 18510
+   Siemens     3TS30-36                 p.63   Power Contactors Spares and Accessories            1715, 2495
+   Siemens     3US5200-2C8K             p.64   Interlocking kit for two 3TS contactors (inclusive 6205, 18720
+   Siemens     3US5600-2D8K             p.64   Interlocking kit for two 3TS contactors (inclusive 9750, 23030, 71850
+   Siemens     3US5600-2Q8K             p.64   Interlocking kit for two 3TS contactors (inclusive 9750, 27040
+   Siemens     3US5600-2R8K             p.64   Interlocking kit for two 3TS contactors (inclusive 10200, 100330
+   Siemens     3US5800-2T8K             p.64   Interlocking kit for two 3TS contactors (inclusive 13110, 42520, 174140
+   Siemens     3US5800-2V8K             p.64   Interlocking kit for two 3TS contactors (inclusive 16400, 55150
+   Siemens     3US5800-8Y8K             p.64   Interlocking kit for two 3TS contactors (inclusive 16400, 61730, 247820, 255140
+   Siemens     3US5800-5C8K             p.64   Interlocking kit for two 3TS contactors (inclusive 17405, 77330
+   Siemens     3TS3700                  p.67   3TS Single Pole LED Contactors                     12100, 17520
+   Siemens     3TS9235-0A..4-8K         p.67   3TS Single Pole LED Contactors                     2660, 3860
+   Siemens     3TS9001-8K               p.71   Accessories for 3VS 3TS-3VS Connector              735, 880
+   Siemens     3TS9002-8K               p.71   Accessories for 3VS 3TS-3VS Connector              885, 1060
+   Siemens     3SE5000-0BA00-8K         p.80   Spare and Accessories Spares for Open & enclosed s 1040, 1375
+   Siemens     5ST38051                 p.86   Betagard Accessories                               2595, 26465
+   Siemens     7LF53005                 p.94   Time Switches (Digital) Time Switches (Mechanical) 14835, 17600, 31230
+   Siemens     5TA11011AB               p.112  WHITE GREY                                         167, 228
+   Siemens     5TA11163AB               p.112  WHITE GREY                                         426, 1195
+   Siemens     5TA12012AH               p.118  WHITE GREY BLACK NEW                               466, 550
+   Siemens     5TA12013AH               p.118  WHITE GREY BLACK NEW                               430, 782
+   Siemens     5TD62111AH               p.118  WHITE GREY BLACK NEW                               744, 1041
+   Siemens     5TD62113AH               p.118  WHITE GREY BLACK NEW                               699, 866
+   Siemens     5UB62130AH               p.118  WHITE GREY BLACK NEW                               796, 931
+   Siemens     3VA25/26                 p.21   SENTRON 3VA - Accessories                          2665, 28840, 31675
+   Siemens     3NP1921-1BD00            p.53   SENTRON 3NP1 Fuse Switch Disconnectors up to 630A  4945, 129050
+   Siemens     3TF6844-0C..             p.10   Vacuum Contactors - 3RT12 Vacuum Contactors - 3TF6 241015, 988790
+   Siemens     3RV2917-6A               p.31   3RV29 Infeed system                                150, 5760
+   Siemens     3RV2917-5BA00            p.31   3RV29 Infeed system                                1175, 3470
+   Siemens     3TF34/35                 p.35   Contactor Relays - SICONT Plus 3TH3 Power Contacto 895, 4385
+   Siemens     3TF48/49                 p.36   2 Pole DC Contactors - 3TC Accessories for SICOP / 8420, 10945
+   Siemens     3TF50/51                 p.36   2 Pole DC Contactors - 3TC Accessories for SICOP / 8575, 12295
+   Siemens     3TF52/53                 p.36   2 Pole DC Contactors - 3TC Accessories for SICOP / 10860, 14070
+   Siemens     3TF54/55                 p.36   2 Pole DC Contactors - 3TC Accessories for SICOP / 13140, 16945
+   Siemens     3TF30-33/42/43           p.37   Spares for SICOP and SICONT Plus Contactors        2160, 2935
+   Siemens     3RR21/22/24              p.47   Thermal Overload Relays - 3RU                      2035, 2100, 3425
+   Siemens     3RV2142-4HA10            p.54   Motor Protection Circuit Breakers - 3RV            54895, 84210
+   Siemens     3RV2142-4JA10            p.54   Motor Protection Circuit Breakers - 3RV            55405, 84210
+   Siemens     3RV2142-4RA10            p.54   Motor Protection Circuit Breakers - 3RV            58220, 78835
+   Siemens     3RV2142-4MA10            p.54   Motor Protection Circuit Breakers - 3RV            58740, 79555
+   Siemens     3US5600-2C8K             p.71   Agriculture Starters Industrial Starters           9110, 66670
+   Siemens     3US5800-2F8K             p.71   Agriculture Starters Industrial Starters           12475, 33360, 142310
+   Siemens     3US5800-5D8K             p.71   Agriculture Starters Industrial Starters           16580, 258770
+   Siemens     3US6220-5B8K             p.71   Agriculture Starters Industrial Starters           29575, 276980
+   Siemens     3TY7403-0AZ6             p.72   Spares for starters Water level controller         4505, 5185
+
+Not matched to a product line (put in the brand's 'other items'): 405
+   ABB         1SAM461000R1011          p.129  With thermal and electromagnetic protection        29470.0
+   ABB         1SAM461000R1012          p.129  With thermal and electromagnetic protection        30950.0
+   ABB         1SAM461000R1014          p.129  With thermal and electromagnetic protection        31460.0
+   ABB         1SAM461000R1015          p.129  With thermal and electromagnetic protection        31820.0
+   ABB         1SAM461000R1016          p.129  With thermal and electromagnetic protection        37970.0
+   ABB         1SAM461000R1017          p.129  With thermal and electromagnetic protection        39430.0
+   ABB         1SAM461000R1018          p.129  With thermal and electromagnetic protection        45550.0
+   ABB         1SAM461000R1019          p.129  With thermal and electromagnetic protection        47880.0
+   ABB         1SFA898203R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898204R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898205R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898206R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898207R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898208R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898209R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898210R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898211R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898212R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898213R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898214R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898215R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898216R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898217R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898218R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898219R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898220R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA898221R7000          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA899300R1001          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA899300R1002          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA899300R1003          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA899300R1005          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA899300R1006          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA899300R1007          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA899300R1008          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SFA899300R1010          p.145  Rated operational voltage Ue, 208...690 V , rated  
+   ABB         1SVR750740R0110          p.175  One... touch                                       61510.0
+   ABB         1SVR760740R0110          p.175  One... touch                                       62360.0
+   ABB         1SVR750740R0120          p.175  One... touch                                       67590.0
+   ABB         1SVR760740R0120          p.175  One... touch                                       68560.0
+   ABB         1SVR730740R0110          p.175  One... touch                                       52180.0
+   ABB         1SVR740740R0110          p.175  One... touch                                       53040.0
+   ABB         9AKK107991A8329          p.192  Quality of life, living comfort and safety solutio 
+   ABB         1SYS272012R0984          p.201  Electrification products price list 201            2390.0
+   ABB         1SYS272012R0014          p.201  Electrification products price list 201            2390.0
+   ABB         1SYS272012R0974          p.201  Electrification products price list 201            2390.0
+   ABB         1SYS272012R0024          p.201  Electrification products price list 201            2190.0
+   ABB         1SYS272012R0034          p.201  Electrification products price list 201            2190.0
+   ABB         1SYS272012R0044          p.201  Electrification products price list 201            2190.0
+   ABB         1SYS272012R0064          p.201  Electrification products price list 201            1540.0
+   ABB         1SYS272012R0104          p.201  Electrification products price list 201            1540.0
+   ABB         1SYS272012R0164          p.201  Electrification products price list 201            1540.0
+   ABB         1SYS272012R0204          p.201  Electrification products price list 201            1540.0
+   ABB         1SYS272012R0254          p.201  Electrification products price list 201            1540.0
+   ABB         1SYS272012R0324          p.201  Electrification products price list 201            1540.0
+   ABB         1SYS272012R0404          p.201  Electrification products price list 201            2470.0
+   ABB         1SYS272012R0504          p.201  Electrification products price list 201            2470.0
+   ABB         1SYS272012R0634          p.201  Electrification products price list 201            2470.0
+   ABB         1SYS273012R0984          p.201  Electrification products price list 201            3680.0
+   ABB         1SYS273012R0014          p.201  Electrification products price list 201            3680.0
+   ABB         1SYS273012R0974          p.201  Electrification products price list 201            3680.0
+   ABB         1SYS273012R0024          p.201  Electrification products price list 201            3370.0
+   ABB         1SYS273012R0034          p.201  Electrification products price list 201            3370.0
+   ABB         1SYS273012R0044          p.201  Electrification products price list 201            3370.0
+   ABB         1SYS273012R0064          p.201  Electrification products price list 201            2530.0
+   ABB         1SYS273012R0104          p.201  Electrification products price list 201            2530.0
+   ABB         1SYS273012R0164          p.201  Electrification products price list 201            2530.0
+   ABB         1SYS273012R0204          p.201  Electrification products price list 201            2530.0
+   ABB         1SYS273012R0254          p.201  Electrification products price list 201            2530.0
+   ABB         1SYS273012R0324          p.201  Electrification products price list 201            2530.0
+   ABB         1SYS273012R0404          p.201  Electrification products price list 201            3880.0
+   ABB         1SYS273012R0504          p.201  Electrification products price list 201            3880.0
+   ABB         1SYS273012R0634          p.201  Electrification products price list 201            3880.0
+   ABB         1SYS273112R0984          p.202  202 Electrification products price list            5440.0
+   ABB         1SYS273112R0014          p.202  202 Electrification products price list            5440.0
+   ABB         1SYS273112R0974          p.202  202 Electrification products price list            5440.0
+   ABB         1SYS273112R0024          p.202  202 Electrification products price list            4800.0
+   ABB         1SYS273112R0034          p.202  202 Electrification products price list            4800.0
+   ABB         1SYS273112R0044          p.202  202 Electrification products price list            4800.0
+   ABB         1SYS273112R0064          p.202  202 Electrification products price list            3450.0
+   ABB         1SYS273112R0104          p.202  202 Electrification products price list            3450.0
+   ABB         1SYS273112R0164          p.202  202 Electrification products price list            3450.0
+   ABB         1SYS273112R0204          p.202  202 Electrification products price list            3450.0
+   ABB         1SYS273112R0254          p.202  202 Electrification products price list            3450.0
+   ABB         1SYS273112R0324          p.202  202 Electrification products price list            3450.0
+   ABB         1SYS273112R0404          p.202  202 Electrification products price list            4860.0
+   ABB         1SYS273112R0504          p.202  202 Electrification products price list            4860.0
+   ABB         1SYS273112R0634          p.202  202 Electrification products price list            4860.0
+   ABB         1SYS274012R0984          p.202  202 Electrification products price list            5160.0
+   ABB         1SYS274012R0014          p.202  202 Electrification products price list            5160.0
+   ABB         1SYS274012R0974          p.202  202 Electrification products price list            5160.0
+   ABB         1SYS274012R0024          p.202  202 Electrification products price list            4540.0
+   ABB         1SYS274012R0034          p.202  202 Electrification products price list            4540.0
+   ABB         1SYS274012R0044          p.202  202 Electrification products price list            4540.0
+   ABB         1SYS274012R0064          p.202  202 Electrification products price list            3250.0
+   ABB         1SYS274012R0104          p.202  202 Electrification products price list            3250.0
+   ABB         1SYS274012R0164          p.202  202 Electrification products price list            3250.0
+   ABB         1SYS274012R0204          p.202  202 Electrification products price list            3250.0
+   ABB         1SYS274012R0254          p.202  202 Electrification products price list            3250.0
+   ABB         1SYS274012R0324          p.202  202 Electrification products price list            3250.0
+   ABB         1SYS274012R0404          p.202  202 Electrification products price list            4980.0
+   ABB         1SYS274012R0504          p.202  202 Electrification products price list            4980.0
+   ABB         1SYS274012R0634          p.202  202 Electrification products price list            4980.0
+   ABB         1SYS273012R0981          p.204  204 Electrification products price list            4370.0
+   ABB         1SYS273012R0011          p.204  204 Electrification products price list            4370.0
+   ABB         1SYS273012R0971          p.204  204 Electrification products price list            4370.0
+   ABB         1SYS273012R0021          p.204  204 Electrification products price list            3830.0
+   ABB         1SYS273012R0031          p.204  204 Electrification products price list            3830.0
+   ABB         1SYS273012R0041          p.204  204 Electrification products price list            3830.0
+   ABB         1SYS273012R0061          p.204  204 Electrification products price list            2890.0
+   ABB         1SYS273012R0101          p.204  204 Electrification products price list            2890.0
+   ABB         1SYS273012R0161          p.204  204 Electrification products price list            2890.0
+   ABB         1SYS273012R0201          p.204  204 Electrification products price list            2890.0
+   ABB         1SYS273012R0251          p.204  204 Electrification products price list            2890.0
+   ABB         1SYS273012R0321          p.204  204 Electrification products price list            2890.0
+   ABB         1SYS273012R0401          p.204  204 Electrification products price list            4570.0
+   ABB         1SYS273012R0501          p.204  204 Electrification products price list            4570.0
+   ABB         1SYS273012R0631          p.204  204 Electrification products price list            4570.0
+   ABB         1SYS274012R0981          p.204  204 Electrification products price list            4810.0
+   ABB         1SYS274012R0011          p.204  204 Electrification products price list            4810.0
+   ABB         1SYS274012R0971          p.204  204 Electrification products price list            4810.0
+   ABB         1SYS274012R0021          p.204  204 Electrification products price list            5050.0
+   ABB         1SYS274012R0031          p.204  204 Electrification products price list            5050.0
+   ABB         1SYS274012R0041          p.204  204 Electrification products price list            5050.0
+   ABB         1SYS274012R0061          p.204  204 Electrification products price list            4020.0
+   ABB         1SYS274012R0101          p.204  204 Electrification products price list            4020.0
+   ABB         1SYS274012R0161          p.204  204 Electrification products price list            4020.0
+   ABB         1SYS274012R0201          p.204  204 Electrification products price list            4020.0
+   ABB         1SYS274012R0251          p.204  204 Electrification products price list            4020.0
+   ABB         1SYS274012R0321          p.204  204 Electrification products price list            4020.0
+   ABB         1SYS274012R0401          p.204  204 Electrification products price list            5280.0
+   ABB         1SYS274012R0501          p.204  204 Electrification products price list            5280.0
+   ABB         1SYS274012R0631          p.204  204 Electrification products price list            5280.0
+   ABB         1SYS423001D0101          p.252  Overall dimensions                                 
+   ABB         2CCG000242R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCG000245R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCG001158R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCG000246R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCG001157R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCG000243R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCG000244R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCA880225R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCA880226R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCA880227R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCA880220R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCA880221R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCA880222R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCA880100R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCA880101R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCA880102R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCA880107R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCA880108R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCA880109R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCA880117R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCA880118R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCA880119R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCG001491R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCG001493R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCG001494R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCG001160R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCG001213R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CMA268075R1000          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         2CCG000247R0001          p.297  Ordering - data System Ordering data pro M compact 
+   ABB         1SYP121502C0016          p.310  Thickness 1.6mm all variants                       
+   ABB         1SYP121504C0016          p.310  Thickness 1.6mm all variants                       
+   ABB         1SYP121506C0016          p.310  Thickness 1.6mm all variants                       
+   ABB         1SYP121508C0016          p.310  Thickness 1.6mm all variants                       
+   ABB         1SYP111520C0016          p.310  Thickness 1.6mm all variants                       
+   ABB         1SYP111522C0016          p.310  Thickness 1.6mm all variants                       
+   ABB         1SYP111530C0016          p.310  Thickness 1.6mm all variants                       
+   ABB         1SYN869004R0103          p.316  Complete range                                     2210.0
+   ABB         1SYN869004R0104          p.316  Complete range                                     2690.0
+   ABB         1SYN880456R0014          p.338  Easy and intuitive installation system, providing  
+   ABB         2CLA227190N1001          p.338  Easy and intuitive installation system, providing  
+   ABB         1SYK100001A1557          p.361  Electrification products price list 361            2677.0
+   ABB         1SYK100001A1554          p.361  Electrification products price list 361            3053.0
+   ABB         1SYK100001A1548          p.361  Electrification products price list 361            1485.0
+   ABB         1SYK100001A1549          p.361  Electrification products price list 361            1880.0
+   ABB         1SYK100001A1572          p.361  Electrification products price list 361            
+   ABB         1SYK100001A1575          p.361  Electrification products price list 361            1012.0
+   Legrand     4200 80                  p.53                                                      14360.0
+   Legrand     4200 90                  p.53                                                      17930.0
+   Legrand     4200 81                  p.53                                                      14360.0
+   Legrand     4200 91                  p.53                                                      17930.0
+   Legrand     4200 82                  p.53                                                      14360.0
+   Legrand     4200 92                  p.53                                                      17930.0
+   Legrand     4200 83                  p.53                                                      14360.0
+   Legrand     4200 93                  p.53                                                      17930.0
+   Legrand     4200 84                  p.53                                                      14360.0
+   Legrand     4200 94                  p.53                                                      17930.0
+   Legrand     4200 85                  p.53                                                      14360.0
+   Legrand     4200 95                  p.53                                                      17930.0
+   Legrand     4200 86                  p.53                                                      16850.0
+   Legrand     4200 96                  p.53                                                      21980.0
+   Legrand     4200 87                  p.53                                                      21700.0
+   Legrand     4200 97                  p.53                                                      25550.0
+   Legrand     4202 38                  p.53                                                      37120.0
+   Legrand     4202 48                  p.53                                                      46930.0
+   Legrand     4202 39                  p.53                                                      41180.0
+   Legrand     4202 49                  p.53                                                      50260.0
+   Legrand     4220 01                  p.53                                                      49730.0
+   Legrand     4220 06                  p.53                                                      56480.0
+   Legrand     4220 02                  p.53                                                      49730.0
+   Legrand     4220 07                  p.53                                                      57720.0
+   Legrand     4220 03                  p.53                                                      59830.0
+   Legrand     4220 08                  p.53                                                      71170.0
+   Legrand     4220 04                  p.53                                                      59830.0
+   Legrand     4220 09                  p.53                                                      73000.0
+   Legrand     4222 52                  p.53                                                      91310.0
+   Legrand     4222 57                  p.53                                                      106190.0
+   Legrand     4222 58                  p.53                                                      150650.0
+   Legrand     4222 54                  p.53                                                      166160.0
+   Legrand     4222 59                  p.53                                                      181240.0
+   Legrand     4201 20                  p.54                                                      19130.0
+   Legrand     4201 30                  p.54                                                      24110.0
+   Legrand     4201 21                  p.54                                                      19130.0
+   Legrand     4201 31                  p.54                                                      24110.0
+   Legrand     4201 22                  p.54                                                      19130.0
+   Legrand     4201 32                  p.54                                                      24110.0
+   Legrand     4201 23                  p.54                                                      19130.0
+   Legrand     4201 33                  p.54                                                      24110.0
+   Legrand     4201 24                  p.54                                                      19130.0
+   Legrand     4201 34                  p.54                                                      24110.0
+   Legrand     4201 25                  p.54                                                      19130.0
+   Legrand     4201 35                  p.54                                                      24110.0
+   Legrand     4201 26                  p.54                                                      25080.0
+   Legrand     4201 36                  p.54                                                      28900.0
+   Legrand     4201 27                  p.54                                                      28220.0
+   Legrand     4201 37                  p.54                                                      32830.0
+   Legrand     4202 68                  p.54                                                      44980.0
+   Legrand     4202 78                  p.54                                                      56820.0
+   Legrand     4202 69                  p.54                                                      47470.0
+   Legrand     4202 79                  p.54                                                      59100.0
+   Legrand     4220 15                  p.54                                                      49940.0
+   Legrand     4220 20                  p.54                                                      65810.0
+   Legrand     4220 16                  p.54                                                      55150.0
+   Legrand     4220 21                  p.54                                                      65810.0
+   Legrand     4220 17                  p.54                                                      63150.0
+   Legrand     4220 22                  p.54                                                      86220.0
+   Legrand     4220 18                  p.54                                                      68270.0
+   Legrand     4220 23                  p.54                                                      88400.0
+   Legrand     4222 64                  p.54                                                      100520.0
+   Legrand     4222 69                  p.54                                                      125410.0
+   Legrand     4222 70                  p.54                                                      177010.0
+   Legrand     4222 66                  p.54                                                      224780.0
+   Legrand     4222 71                  p.54                                                      236020.0
+   Legrand     4206 05                  p.54                                                      39400.0
+   Legrand     4206 15                  p.54                                                      43490.0
+   Legrand     4206 07                  p.54                                                      49220.0
+   Legrand     4206 17                  p.54                                                      61200.0
+   Legrand     4206 08                  p.54                                                      60610.0
+   Legrand     4206 18                  p.54                                                      74580.0
+   Legrand     4206 09                  p.54                                                      64420.0
+   Legrand     4206 19                  p.54                                                      77640.0
+   Legrand     4220 29                  p.54                                                      65260.0
+   Legrand     4220 34                  p.54                                                      80820.0
+   Legrand     4220 30                  p.54                                                      65270.0
+   Legrand     4220 35                  p.54                                                      80820.0
+   Legrand     4220 31                  p.54                                                      76200.0
+   Legrand     4220 36                  p.54                                                      98180.0
+   Legrand     4220 32                  p.54                                                      80090.0
+   Legrand     4220 37                  p.54                                                      106140.0
+   Legrand     4222 76                  p.54                                                      148620.0
+   Legrand     4222 81                  p.54                                                      186260.0
+   Legrand     4222 82                  p.54                                                      315530.0
+   Legrand     4222 78                  p.54                                                      228300.0
+   Legrand     4222 83                  p.54                                                      393340.0
+   Legrand     6687 71                  p.74   Pack Pack                                          2330.0
+   Legrand     6687 73                  p.74   Pack Pack                                          2420.0
+   Legrand     6687 81                  p.74   Pack Pack                                          4530.0
+   Legrand     0271 54                  p.74   Pack Pack                                          2880.0
+   Legrand     0271 55                  p.74   Pack Pack                                          2880.0
+   Legrand     0271 64                  p.74   Pack Pack                                          3990.0
+   Legrand     0271 65                  p.74   Pack Pack                                          3990.0
+   Legrand     6250 11                  p.74   Pack Pack                                          480.0
+   Legrand     4226 31                  p.74   Pack Pack                                          2060.0
+   Legrand     6693 00                  p.74   Pack Pack                                          210.0
+   Legrand     6693 01                  p.74   Pack Pack                                          260.0
+   Legrand     0648 71                  p.189  Accessories- Metal Flush Boxes                     806.0
+   Legrand     6540 32                  p.303  Everything you need. Right where you work Descript 3530.0
+   Legrand     6540 29                  p.303  Everything you need. Right where you work Descript 3530.0
+   Legrand     6540 30                  p.303  Everything you need. Right where you work Descript 6270.0
+   Legrand     6540 31                  p.303  Everything you need. Right where you work Descript 6270.0
+   Legrand     6540 33                  p.303  Everything you need. Right where you work Descript 6240.0
+   Legrand     6540 36                  p.303  Everything you need. Right where you work Descript 6240.0
+   Legrand     6540 39                  p.303  Everything you need. Right where you work Descript 6730.0
+   Legrand     0 880 80                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 807 09                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 880 90                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 881 90                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 880 15                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 880 81                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 807 10                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 880 91                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 881 91                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 880 16                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 880 82                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 807 11                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 880 92                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 881 92                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 880 17                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 880 83                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 880 88                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 880 86                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 807 27                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 880 45                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 807 28                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 880 46                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 807 29                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 880 47                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 807 12                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 807 13                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 807 14                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 807 30                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 807 31                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 807 32                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0 807 55                 p.312  Effortless Access. Seamless Installation.          
+   Legrand     0337 57                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0337 91                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0337 58                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0337 93                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0327 78                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0337 92                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0337 94                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0337 73                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0327 77                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0337 75                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0337 56                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0518 82                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0518 83                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0517 82                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0518 84                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0337 59                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0518 85                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0518 78                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0337 55                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0518 80                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0518 81                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0518 74                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0337 95                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0518 75                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Legrand     0518 77                  p.333  Empty flat panel to be equipped with cassettes Bla 
+   Siemens     3VS1300-0MB00            p.70   Continuing the Legacy...                           9935.0
+   Siemens     3VS1300-1MB00            p.70   Continuing the Legacy...                           11910.0
+   Siemens     3VS1300-0MC00            p.70   Continuing the Legacy...                           9935.0
+   Siemens     3VS1300-1MC00            p.70   Continuing the Legacy...                           11910.0
+   Siemens     3VS1300-0MD00            p.70   Continuing the Legacy...                           12030.0
+   Siemens     3VS1300-1MD00            p.70   Continuing the Legacy...                           12030.0
+   Siemens     3VS1300-0ME00            p.70   Continuing the Legacy...                           13550.0
+   Siemens     3VS1300-1ME00            p.70   Continuing the Legacy...                           13550.0
+   Siemens     3VS1300-0MF00            p.70   Continuing the Legacy...                           14070.0
+   Siemens     3VS1300-1MF00            p.70   Continuing the Legacy...                           14070.0
+   Siemens     3VS1300-0MG00            p.70   Continuing the Legacy...                           11660.0
+   Siemens     3VS1300-1MG00            p.70   Continuing the Legacy...                           14210.0
+   Siemens     3VS1300-0MH00            p.70   Continuing the Legacy...                           11660.0
+   Siemens     3VS1300-1MH00            p.70   Continuing the Legacy...                           14210.0
+   Siemens     3VS1300-0NH00            p.70   Continuing the Legacy...                           12200.0
+   Siemens     3VS1300-1NH00            p.70   Continuing the Legacy...                           14330.0
+   Siemens     3VS1300-0MJ00            p.70   Continuing the Legacy...                           12200.0
+   Siemens     3VS1300-1MJ00            p.70   Continuing the Legacy...                           14330.0
+   Siemens     3VS1300-0NJ00            p.70   Continuing the Legacy...                           12200.0
+   Siemens     3VS1300-1NJ00            p.70   Continuing the Legacy...                           14330.0
+   Siemens     3VS1300-0MK00            p.70   Continuing the Legacy...                           12200.0
+   Siemens     3VS1300-1MK00            p.70   Continuing the Legacy...                           14330.0
+   Siemens     3VS1300-0NK00            p.70   Continuing the Legacy...                           12200.0
+   Siemens     3VS1300-1NK00            p.70   Continuing the Legacy...                           14480.0
+   Siemens     3VS1300-0ML00            p.70   Continuing the Legacy...                           12320.0
+   Siemens     3VS1300-1ML00            p.70   Continuing the Legacy...                           14480.0
+   Siemens     3VS1300-0NL00            p.70   Continuing the Legacy...                           14150.0
+   Siemens     3VS1300-1NL00            p.70   Continuing the Legacy...                           15890.0
+   Siemens     3VS1300-0MM00            p.70   Continuing the Legacy...                           14815.0
+   Siemens     3VS1300-1MM00            p.70   Continuing the Legacy...                           16620.0
+   Siemens     3VS1300-0MN00            p.70   Continuing the Legacy...                           15090.0
+   Siemens     3VS1300-1MN00            p.70   Continuing the Legacy...                           16940.0
+   Siemens     3VS1300-0MP00            p.70   Continuing the Legacy...                           16835.0
+   Siemens     3VS1300-1MP00            p.70   Continuing the Legacy...                           18080.0
+   Siemens     7KN11110MC00             p.29   S Applications: S                                  
+   Siemens     3SU1000-0AB_0-0AA0       p.79   A small selection of high demand models            2210.0
+   Siemens     3SU1050-0AB_0-0AA0       p.79   A small selection of high demand models            2855.0
+   Siemens     3SU1001-0AB_0-0AA0       p.79   A small selection of high demand models            3080.0
+   Siemens     3SU1051-0AB_0-0AA0       p.79   A small selection of high demand models            3480.0
+   Siemens     3SU1002-2BF_0-0AA0       p.79   A small selection of high demand models            4790.0
+   Siemens     3SU1052-2BF_0-0AA0       p.79   A small selection of high demand models            5335.0
+   Siemens     3SU1002-2BL_0-0AA0       p.79   A small selection of high demand models            4790.0
+   Siemens     3SU1052-2BL_0-0AA0       p.79   A small selection of high demand models            5335.0
+   Siemens     3SU1000-4BF01-0AA0       p.79   A small selection of high demand models            11660.0
+   Siemens     3SU1050-4BF01-0AA0       p.79   A small selection of high demand models            12665.0
+   Siemens     3SU1000-4BL01-0AA0       p.79   A small selection of high demand models            12305.0
+   Siemens     3SU1050-4BL01-0AA0       p.79   A small selection of high demand models            13350.0
+   Siemens     3SU1000-1HB20-0AA0       p.79   A small selection of high demand models            9270.0
+   Siemens     3SU1050-1HB20-0AA0       p.79   A small selection of high demand models            10190.0
+   Siemens     3SU1001-1HB20-0AA0       p.79   A small selection of high demand models            9720.0
+   Siemens     3SU1051-1HB20-0AA0       p.79   A small selection of high demand models            11310.0
+   Siemens     3SU1000-3BB42-0AK0       p.79   A small selection of high demand models            4955.0
+   Siemens     3SU1050-3BB42-0AK0       p.79   A small selection of high demand models            6030.0
+   Siemens     3SU1001-6AA_0-0AA0       p.79   A small selection of high demand models            1805.0
+   Siemens     3SU1051-6AA_0-0AA0       p.79   A small selection of high demand models            2090.0
+   Siemens     3SU1401-1BB_0-1AA0       p.79   A small selection of high demand models            3480.0
+   Siemens     3SU1401-1BC_0-1AA0       p.79   A small selection of high demand models            6145.0
+   Siemens     3SU1400-1AA10-1FA0       p.79   A small selection of high demand models            3740.0
+   Siemens     3SU1401-1BF_0-1AA0       p.79   A small selection of high demand models            6145.0
+   ... and 5 more
+
+Products:
+   cable-mgmt       legrand-trunking                     390 items  357 priced   Legrand DLP trunking, floor boxes and desk power
+   control-cables   fr-flex-cable                        112 items  112 priced   Industrial flexible cable, FR PVC
+   data-cables      legrand-structured-cabling           429 items  66 priced   Legrand LCS³ structured cabling and PDUs
+   special-cables   solar-cable                            4 items  4 priced   Solar DC cable
+   gearboxes        bonfiglioli-a-series                 141 items  141 priced   Bonfiglioli A series bevel-helical gearboxes
+   gearboxes        bonfiglioli-as-series                 45 items  45 priced   Bonfiglioli AS series inline helical gearboxes
+   gearboxes        bonfiglioli-f-series                 127 items  127 priced   Bonfiglioli F series shaft-mounted gearboxes
+   gearboxes        bonfiglioli-ta-series                115 items  115 priced   Bonfiglioli TA series shaft-mounted speed reducers
+   gearboxes        bonfiglioli-worm-accessories         100 items  100 priced   Bonfiglioli VF and W gearbox accessories
+   gearboxes        bonfiglioli-worm-gearboxes            98 items  98 priced   Bonfiglioli VF, W and VFR worm gearboxes
+   motors           abb-crane-duty-motors                 50 items  50 priced   ABB crane-duty motors (DOL and VFD)
+   motors           abb-flameproof-motors                270 items  270 priced   ABB flameproof motors (IE2, IE3, IE4)
+   motors           abb-m3bp-motors                      242 items  242 priced   ABB M3BP cast-iron motors
+   motors           abb-smoke-venting-motors             208 items  208 priced   ABB smoke-venting motors
+   motors           abb-tefc-motors                      387 items  387 priced   ABB TEFC induction motors (IE2, IE3, IE4)
+   motors           bonfiglioli-motors                   157 items  157 priced   Bonfiglioli AC motors (BN, BE, BX)
+   control          abb-arc-guard                         38 items  0 priced   ABB Arc Guard system TVOC-2
+   control          abb-interfaces                         7 items  0 priced   ABB communication interfaces
+   control          abb-machine-safety                   143 items  133 priced   ABB machine safety (Jokab: relays, light curtains, locks)
+   control          abb-meters                            57 items  36 priced   ABB energy meters, network analysers and time switches
+   control          abb-other                            179 items  111 priced   ABB electrification: other items
+   control          abb-power-supplies                    37 items  37 priced   ABB DIN-rail power supplies
+   control          abb-push-buttons                     310 items  218 priced   ABB push buttons, selector switches and pilot lights
+   control          legrand-meters                        59 items  54 priced   Legrand EMDX³ meters and energy management
+   control          legrand-other                        162 items  106 priced   Legrand: other items
+   control          siemens-control-switches              89 items  81 priced   Siemens 3LD control, cam and main switches
+   control          siemens-meters                        44 items  32 priced   Siemens energy meters, power monitoring and time switches
+   control          siemens-other                         64 items  63 priced   Siemens low-voltage: other items
+   control          siemens-position-switches            104 items  59 priced   Siemens position and safety switches (3SE)
+   control          siemens-push-buttons                 311 items  311 priced   Siemens push buttons, stations and indicating lamps
+   fuses-isolators  abb-fuses                             84 items  66 priced   ABB HRC fuse links and bases
+   fuses-isolators  abb-spd                               42 items  37 priced   ABB surge protection devices (OVR)
+   fuses-isolators  abb-switch-disconnectors             339 items  242 priced   ABB switch disconnectors and fuse switches
+   fuses-isolators  legrand-spd                           92 items  67 priced   Legrand surge protection devices
+   fuses-isolators  siemens-fuses                        375 items  281 priced   Siemens HRC and semiconductor fuses
+   fuses-isolators  siemens-spd                           33 items  7 priced   Siemens surge protection devices
+   fuses-isolators  siemens-switch-disconnectors         411 items  370 priced   Siemens switch disconnectors and fuse switches
+   mcb-db           abb-distribution-boards              307 items  257 priced   ABB distribution boards and enclosures
+   mcb-db           abb-mcb                              318 items  290 priced   ABB miniature circuit breakers (MCBs)
+   mcb-db           abb-mcb-accessories                   15 items  2 priced   ABB MCB and RCCB accessories
+   mcb-db           abb-rccb                             168 items  151 priced   ABB RCCBs and RCBOs
+   mcb-db           legrand-distribution-boards          175 items  174 priced   Legrand Ekinox³ distribution boards and enclosures
+   mcb-db           legrand-dx3-accessories                7 items  7 priced   Legrand DX³ auxiliaries and time switches
+   mcb-db           legrand-dx3-mcb                      348 items  301 priced   Legrand DX³ MCBs
+   mcb-db           legrand-rccb                         144 items  143 priced   Legrand DX³ RCCBs, RCBOs and RCD add-ons
+   mcb-db           siemens-distribution-boards          195 items  134 priced   Siemens Betagard distribution boards
+   mcb-db           siemens-insta-contactors              12 items  12 priced   Siemens Insta modular contactors
+   mcb-db           siemens-mcb                          550 items  550 priced   Siemens Betagard MCBs and isolators
+   mcb-db           siemens-mcb-accessories              137 items  133 priced   Siemens MCB and RCCB accessories
+   mcb-db           siemens-rccb                         175 items  175 priced   Siemens RCCBs and RCBOs
+   mccb-acb         abb-acb                               18 items  16 priced   ABB SACE air circuit breakers
+   mccb-acb         abb-changeover                       168 items  111 priced   ABB changeover and automatic transfer switches
+   mccb-acb         abb-mccb                             999 items  753 priced   ABB Tmax XT and SACE Formula MCCBs
+   mccb-acb         abb-mccb-accessories                 351 items  292 priced   ABB MCCB accessories (Tmax XT, Formula)
+   mccb-acb         legrand-changeover                   105 items  99 priced   Legrand changeover switches (TSE, DX³)
+   mccb-acb         legrand-dmx-acb                      237 items  40 priced   Legrand DMX³ air circuit breakers
+   mccb-acb         legrand-dpx-mccb                     920 items  506 priced   Legrand DPX³ MCCBs
+   mccb-acb         legrand-drx-mccb                     218 items  190 priced   Legrand DRX MCCBs
+   mccb-acb         legrand-mccb-accessories             213 items  153 priced   Legrand DPX³ and DRX MCCB accessories
+   mccb-acb         siemens-3va-accessories              132 items  85 priced   Siemens SENTRON 3VA and 3VM accessories
+   mccb-acb         siemens-3va-mccb                     414 items  378 priced   Siemens SENTRON 3VA MCCBs
+   mccb-acb         siemens-3vj-accessories              194 items  99 priced   Siemens 3VJ MCCB accessories
+   mccb-acb         siemens-3vj-mccb                     388 items  335 priced   Siemens 3VJ MCCBs
+   mccb-acb         siemens-3vm-mccb                     273 items  270 priced   Siemens SENTRON 3VM MCCBs
+   mccb-acb         siemens-acb                          246 items  208 priced   Siemens air circuit breakers (3WA, 3WT, 3WJ)
+   mccb-acb         siemens-changeover                   155 items  108 priced   Siemens changeover switches
+   power-quality    legrand-power-quality                 35 items  32 priced   Legrand capacitors, reactors and power quality
+   power-quality    siemens-capacitors                   172 items  170 priced   Siemens SIECAP capacitors and harmonic filters
+   starters         abb-contactor-accessories            142 items  91 priced   ABB contactor and starter accessories
+   starters         abb-contactors                       328 items  209 priced   ABB contactors (AF, AX, ESB, mini)
+   starters         abb-mpcb                              76 items  76 priced   ABB manual motor starters (MS / MO)
+   starters         abb-overload-relays                  133 items  57 priced   ABB thermal and electronic overload relays
+   starters         abb-relays                           183 items  147 priced   ABB relays, timers and earth-leakage relays
+   starters         abb-softstarters                      86 items  67 priced   ABB soft starters
+   starters         abb-starters                          48 items  22 priced   ABB DOL and star-delta starters, motor management
+   starters         legrand-contactors                   244 items  235 priced   Legrand CTX³ contactors
+   starters         legrand-mpcb                         104 items  104 priced   Legrand MPX³ motor protection circuit breakers
+   starters         legrand-overload-relays              186 items  178 priced   Legrand RTX³ thermal overload relays
+   starters         siemens-capacitor-contactors         221 items  175 priced   Siemens capacitor-duty contactors (3MT7, 3TS)
+   starters         siemens-contactor-accessories        464 items  425 priced   Siemens contactor and starter spares and accessories
+   starters         siemens-contactors                   433 items  398 priced   Siemens contactors (SIRIUS 3RT, 3TS, 3TF)
+   starters         siemens-mpcb                         252 items  246 priced   Siemens SIRIUS 3RV motor protection circuit breakers
+   starters         siemens-overload-relays              295 items  276 priced   Siemens overload relays (3RU, 3RB, 3MU7, 3UA)
+   starters         siemens-relays                       133 items  129 priced   Siemens relays, timers and monitoring relays
+   starters         siemens-softstarters                  16 items  13 priced   Siemens SIRIUS 3RW soft starters
+   starters         siemens-starters                     189 items  98 priced   Siemens starters, load feeders and motor management
+   wiring-devices   abb-wiring-devices                   424 items  242 priced   ABB switches and sockets (IVIE, Tvisha, Liora)
+   wiring-devices   legrand-arteor                       106 items  106 priced   Legrand Arteor switches and sockets
+   wiring-devices   legrand-britzy                        44 items  44 priced   Legrand Britzy switches and sockets
+   wiring-devices   legrand-classic-elite                811 items  790 priced   Legrand Classic and Elite modular switches and plates
+   wiring-devices   legrand-door-entry                    51 items  17 priced   Legrand video door entry and movement detectors
+   wiring-devices   legrand-industrial-plugs             142 items  142 priced   Legrand industrial plugs and sockets (Hypra, P17)
+   wiring-devices   legrand-myrius                        52 items  51 priced   Legrand Myrius switches and sockets
+   wiring-devices   legrand-round-square                 680 items  677 priced   Legrand round and square switches and cover plates
+   wiring-devices   legrand-wiring-devices               840 items  829 priced   Legrand switches, sockets and cover plates
+   wiring-devices   siemens-wiring-devices               317 items  200 priced   Siemens switches and sockets

@@ -55,3 +55,19 @@ export function searchProducts(products: Product[], q: string): Product[] {
   });
   return scored.filter((x) => x.score > 0).sort((a, b) => b.score - a.score).map((x) => x.p);
 }
+
+/** Description, standard pack and note of each catalogue number of a product ({} for ordinary products).
+ *  Kept out of getCatalog so the cached catalogue stays small; cached per product. */
+export const getOptionInfo = unstable_cache(async (pid: string): Promise<Record<string, { d?: string; k?: string; n?: string }>> => {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return {};
+  const { data, error } = await publicClient().from("products").select("option_info").eq("id", pid).maybeSingle();
+  if (error) { console.error("option_info:", error.message); return {}; }   // e.g. migration 0003 not run yet
+  return (data?.option_info as Record<string, { d?: string; k?: string; n?: string }>) || {};
+}, ["option-info"], { revalidate: 300, tags: ["catalog"] });
+
+/** The options of a product that a search matched (for catalogue numbers: "3VA2116" -> the 3VA lines' entries). */
+export function optionHits(p: Product, q: string): string[] {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  return p.options.filter((o) => { const l = o.toLowerCase(); return words.every((w) => l.includes(w)); });
+}

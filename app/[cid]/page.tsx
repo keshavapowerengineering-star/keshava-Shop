@@ -69,7 +69,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               </form>
               <div className="views"><Link className={list ? "" : "on"} href={q({ view: undefined })} aria-label="Grid view">{I.grid}</Link><Link className={list ? "on" : ""} href={q({ view: "list" })} aria-label="List view">{I.rows}</Link></div>
             </div>
-            <PriceProvider ids={items.map((p) => p.id)}>
+            <PriceProvider cards={items.map((p) => p.id)}>
               <div className={list ? "pgrid list" : "pgrid"}>{items.map((p) => <ProductCard key={p.id} p={p} sub={subs.find((s) => s.id === p.subcategory_id)?.name || ""} cat={c.name} />)}</div>
             </PriceProvider>
             {!items.length && <p>No products match. <Link href={`/${c.id}`}>Clear filters</Link>.</p>}

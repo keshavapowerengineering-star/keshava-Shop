@@ -277,3 +277,31 @@ main{min-height:60vh}
 .brandname{display:block;color:var(--blue);font-size:1.15rem;font-weight:600;margin:-12px 0 14px}
 .tot.mine{margin:6px 0 0}
 .optsel{width:100%;max-width:520px;padding:12px 14px;border:1.5px solid var(--blue);border-radius:6px;font:inherit;font-size:1rem;color:var(--text);background:#fff;margin-bottom:24px}
+
+/* Catalogue numbers on product pages (brand price-list lines) */
+.optsel+.optnote{margin:-14px 0 22px;font-size:.88rem;color:var(--muted);max-width:620px}
+.catnos{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:22px 0}
+.catnos-bar{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.catnos-bar h2{margin:0;font-size:1.2rem}.catnos-bar h2 small{color:var(--dim);font-weight:400}
+.catnos-bar input{flex:1 1 280px;max-width:420px;padding:10px 12px;border:1.5px solid var(--line2);border-radius:6px;font:inherit}
+.catnos-bar input:focus{outline:none;border-color:var(--blue)}
+.catnos .note{margin:8px 0 12px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cattable{width:100%;border-collapse:collapse;font-size:.9rem}
+.cattable th{text-align:left;font-weight:600;color:var(--muted);border-bottom:2px solid var(--line2);padding:8px 10px;white-space:nowrap;position:sticky;top:0;background:var(--panel)}
+.cattable td{border-bottom:1px solid var(--line);padding:7px 10px;vertical-align:middle}
+.cattable td.cn{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cattable .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cattable tr.on td{background:var(--blue-l)}
+.cattable .dim{color:var(--dim)}
+.cattable em.mine{font-style:normal;font-size:.75rem;color:var(--green);font-weight:600}
+.btn.sm{padding:5px 12px;font-size:.82rem;min-height:0;white-space:nowrap}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit}
+@media (max-width:700px){
+  .catnos{padding:14px}
+  .cattable thead,.cattable td:nth-child(3){display:none}
+  .cattable tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .cattable td{border:0;padding:1px 2px}
+  .cattable td:nth-child(4){order:2}.cattable td:nth-child(2){order:3;grid-column:1/-1;font-size:.85rem;color:var(--muted)}
+  .cattable td:nth-child(5){order:4;grid-column:1/-1}.cattable td:nth-child(5) .btn{width:100%}
+}

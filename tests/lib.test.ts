@@ -89,7 +89,7 @@ test("Quotation PDF for a visitor without an account (no address, no GSTIN)", as
   writeFileSync("/tmp/quote-test.pdf", pdf);
 });
 
-import { pick, effective, lowest, withGst } from "../lib/price-pick";
+import { pick, effective, lowest, withGst, type PRow } from "../lib/price-pick";
 test("Price choice: specific beats general, account beats list", () => {
   const list = [{ o: "", b: "", p: 100, m: 120 }, { o: "4 sq mm", b: "", p: 150 }, { o: "4 sq mm", b: "B", p: 160 }];
   const mine = [{ o: "", b: "", p: 90 }];
@@ -109,4 +109,16 @@ test("Price import rows: CSV with quotes, and Excel paste", () => {
   assert.deepEqual(splitRow('mccb,100 A 3P,"Brand, Ltd",5400,6200'), ["mccb", "100 A 3P", "Brand, Ltd", "5400", "6200"]);
   assert.deepEqual(splitRow("frls-wire\t1.5 sq mm\t\t1850"), ["frls-wire", "1.5 sq mm", "", "1850"]);
   assert.deepEqual(splitRow('a,"say ""hi""",3'), ["a", 'say "hi"', "3"]);
+});
+
+test("price pick: catalogue lines with 1,000+ catalogue numbers stay fast and exact", () => {
+  const opts = Array.from({ length: 1200 }, (_, i) => `3VA${1000 + i}`);
+  const rows: PRow[] = opts.filter((_, i) => i % 3).map((o, i) => ({ o, b: "Siemens", p: 5000 + i }));
+  const t = Date.now();
+  const lo = lowest(undefined, rows, opts, ["Siemens"]);
+  assert.ok(Date.now() - t < 200, "lowest() should not scan every row for every option");
+  assert.equal(lo?.e.p, 5000);
+  assert.equal(lo?.varies, true);   // a third of the catalogue numbers have no price
+  assert.equal(pick(rows, "3VA1001", "Siemens")?.p, 5000);
+  assert.equal(pick(rows, "3VA1000", "Siemens"), null);
 });

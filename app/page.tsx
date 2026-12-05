@@ -37,7 +37,7 @@ export default async function Home() {
         </div>
 
         <h2 className="h-sec">Popular Products</h2>
-        <PriceProvider ids={popular.map((p) => p.id)}><div className="pgrid">{popular.map((p) => <ProductCard key={p.id} p={p} sub={subName(p.subcategory_id)} cat={catName(p.category_id)} />)}</div></PriceProvider>
+        <PriceProvider cards={popular.map((p) => p.id)}><div className="pgrid">{popular.map((p) => <ProductCard key={p.id} p={p} sub={subName(p.subcategory_id)} cat={catName(p.category_id)} />)}</div></PriceProvider>
 
         <div className="rfq-band"><div><h2>Have a BOQ or indent?</h2><p>Upload it as PDF, Excel or a photo. We reply with a GST quote, usually within one working day.</p></div>
           <div className="hero-cta"><Link className="btn solid" href="/quote">{I.upload} Upload your list</Link><a className="btn wa" href={wa}>WhatsApp the list</a></div></div>

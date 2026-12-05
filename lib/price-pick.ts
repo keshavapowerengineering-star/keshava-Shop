@@ -3,14 +3,19 @@
 export type PRow = { o: string; b: string; p: number; m?: number | null };
 export type Effective = { p: number; m: number | null; mine: boolean };
 
+// Rows indexed by "size\u0000brand", built once per rows array (products with catalogue numbers have 1,000+ rows).
+const idx = new WeakMap<PRow[], Map<string, PRow>>();
+function index(rows: PRow[]) {
+  let m = idx.get(rows);
+  if (!m) { m = new Map(); for (const r of rows) if (!m.has(r.o + "\u0000" + r.b)) m.set(r.o + "\u0000" + r.b, r); idx.set(rows, m); }
+  return m;
+}
+
 /** Most specific match first: size+brand, size, brand, then the catch-all row. */
 export function pick(rows: PRow[] | undefined, opt: string, brand: string): PRow | null {
   if (!rows?.length) return null;
-  for (const [o, b] of [[opt, brand], [opt, ""], ["", brand], ["", ""]] as const) {
-    const r = rows.find((x) => x.o === o && x.b === b);
-    if (r) return r;
-  }
-  return null;
+  const m = index(rows);
+  return m.get(opt + "\u0000" + brand) ?? m.get(opt + "\u0000") ?? m.get("\u0000" + brand) ?? m.get("\u0000") ?? null;
 }
 
 /** Account price (if any) beats the public list price. When the account price is lower, the list price is shown struck through. */

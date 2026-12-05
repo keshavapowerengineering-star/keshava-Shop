@@ -9,14 +9,14 @@ export function Icon({ svg, className = "pic" }: { svg: string; className?: stri
 /** Product code shown like a SKU, e.g. KIS-MCCB */
 export const sku = (id: string) => "KIS-" + id.toUpperCase();
 
-export function ProductCard({ p, sub, cat }: { p: Product; sub: string; cat: string }) {
+export function ProductCard({ p, sub, cat, href = `/p/${p.id}` }: { p: Product; sub: string; cat: string; href?: string }) {
   const key = p.specs[0];
   return (
     <article className="pc">
-      <Link className="pc-pic" href={`/p/${p.id}`} tabIndex={-1} aria-hidden="true"><Icon svg={p.icon_svg} /></Link>
+      <Link className="pc-pic" href={href} tabIndex={-1} aria-hidden="true"><Icon svg={p.icon_svg} /></Link>
       <div className="pc-b">
         <span className="lab">{p.brands?.length ? p.brands.join(" · ") : sub}</span>
-        <h3><Link href={`/p/${p.id}`}>{p.name}</Link></h3>
+        <h3><Link href={href}>{p.name}</Link></h3>
         <p className="sku">Code: {sku(p.id)}</p>
         {key && <p className="pc-k"><b>{key[0]}:</b> {key[1]}</p>}
         <PriceTag id={p.id} unit={p.unit} gst={Number(p.gst_rate)} options={p.options} brands={p.brands || []} />

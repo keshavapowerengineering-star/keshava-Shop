@@ -3,17 +3,19 @@ import { ActionForm, Submit } from "@/components/form";
 import { PriceMatrix } from "@/components/price-matrix";
 import { ImportPrices } from "@/components/import-prices";
 import { saveListPrices, applyDiscount } from "@/app/actions/admin";
+import { gridData } from "@/lib/admin-prices";
+import { LinePicker } from "@/components/line-picker";
 
-export default async function ListPrices() {
+export default async function ListPrices({ searchParams }: { searchParams: Promise<{ show?: string }> }) {
+  const show = (await searchParams).show?.slice(0, 61);
   const db = adminClient();
-  const [{ data: prods }, { data: cats }, { data: rows }] = await Promise.all([
-    db.from("products").select("id,name,category_id,unit,options,brands,gst_rate,active").order("category_id").order("sort"),
-    db.from("categories").select("id,name").order("sort"),
-    db.from("list_prices").select("product_id,option,brand,price,mrp"),
+  const [{ prods: shown, lines, cats, rows }, { data: prods }, { data: subs }, { data: sum }] = await Promise.all([
+    gridData(null, show),
+    db.from("products").select("id,name").order("category_id").order("sort"),
+    db.from("subcategories").select("id,name,category_id").order("sort"),
+    db.rpc("list_price_summary"),
   ]);
-  const { data: subs } = await db.from("subcategories").select("id,name,category_id").order("sort");
-  const brands = Array.from(new Set((rows || []).map((r) => r.brand))).sort();
-  const priced = new Set((rows || []).map((r) => r.product_id)).size;
+  const { brands = [], priced = 0 } = (sum || {}) as { brands?: string[]; priced?: number };
   return (
     <section className="sec">
       <div className="sec-head"><span className="lab">Prices</span><h1>List prices (shown to everyone)</h1>
@@ -32,8 +34,9 @@ export default async function ListPrices() {
           <Submit confirm="Apply this discount? It changes the shop prices for the selection.">Apply discount</Submit>
         </ActionForm></details>
       <ImportPrices />
+      <LinePicker base="/admin/prices" lines={lines} show={show} />
       <ActionForm action={saveListPrices} className="prices-form">
-        <PriceMatrix cats={cats || []} prods={(prods || []).map((p) => ({ ...p, options: p.options as string[], brands: p.brands as string[], gst_rate: Number(p.gst_rate) }))} rows={(rows || []).map((r) => ({ ...r, price: Number(r.price), mrp: r.mrp === null ? null : Number(r.mrp) }))} withMrp />
+        <PriceMatrix cats={cats} prods={shown} rows={rows} withMrp />
         <div className="sticky-save"><Submit>Save list prices</Submit></div>
       </ActionForm>
     </section>

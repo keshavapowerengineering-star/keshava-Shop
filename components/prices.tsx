@@ -6,20 +6,23 @@ import { effective, lowest, withGst, type Effective, type PRow } from "@/lib/pri
 
 type PriceState = "loading" | "anon" | "nocompany" | "pending" | "approved" | "suspended";
 type Map = Record<string, PRow[]>;
-type Ctx = { state: PriceState; list: Map; mine: Map };
-const Ctx = createContext<Ctx>({ state: "loading", list: {}, mine: {} });
+type Lo = Record<string, Effective & { varies: boolean }>;
+type Ctx = { state: PriceState; list: Map; mine: Map; lo: Lo };
+const Ctx = createContext<Ctx>({ state: "loading", list: {}, mine: {}, lo: {} });
 
 export const fmtINR = (n: number) => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-/** Loads prices for the products on the page: public list prices, plus account prices for approved companies. */
-export function PriceProvider({ ids, children }: { ids: string[]; children: React.ReactNode }) {
-  const [v, setV] = useState<Ctx>({ state: "loading", list: {}, mine: {} });
-  const key = ids.join(",");
+/** Loads prices for the products on the page: public list prices, plus account prices for approved companies.
+ *  `ids`: products whose every price is needed (the product page's own product); `cards`: products shown as cards,
+ *  for which only the lowest price is fetched. */
+export function PriceProvider({ ids = [], cards = [], children }: { ids?: string[]; cards?: string[]; children: React.ReactNode }) {
+  const [v, setV] = useState<Ctx>({ state: "loading", list: {}, mine: {}, lo: {} });
+  const key = `ids=${encodeURIComponent(ids.join(","))}&lo=${encodeURIComponent(cards.join(","))}`;
   useEffect(() => {
     let live = true;
-    fetch(`/api/prices?ids=${encodeURIComponent(key)}`, { cache: "no-store" })
-      .then((r) => r.json()).then((j) => live && setV({ state: j.state, list: j.list || {}, mine: j.mine || {} }))
-      .catch(() => live && setV({ state: "anon", list: {}, mine: {} }));
+    fetch(`/api/prices?${key}`, { cache: "no-store" })
+      .then((r) => r.json()).then((j) => live && setV({ state: j.state, list: j.list || {}, mine: j.mine || {}, lo: j.lo || {} }))
+      .catch(() => live && setV({ state: "anon", list: {}, mine: {}, lo: {} }));
     return () => { live = false; };
   }, [key]);
   return <Ctx.Provider value={v}>{children}</Ctx.Provider>;
@@ -37,10 +40,17 @@ function PriceLine({ e, gst, unit, from }: { e: Effective; gst: number; unit: st
   );
 }
 
+/** Lowest price of a product for its card: from the card summary, else worked out from full price rows. */
+function useLowest(id: string, options: string[], brands: string[]) {
+  const c = useContext(Ctx);
+  if (c.lo[id]) return { e: c.lo[id], varies: c.lo[id].varies };
+  return lowest(c.mine[id], c.list[id], options, brands);
+}
+
 export function PriceTag({ id, unit, gst, options, brands }: { id: string; unit: string; gst: number; options: string[]; brands: string[] }) {
-  const { state, list, mine } = useContext(Ctx);
+  const { state } = useContext(Ctx);
+  const lo = useLowest(id, options, brands);
   if (state === "loading") return <span className="ptag dim">&nbsp;</span>;
-  const lo = lowest(mine[id], list[id], options, brands);
   if (!lo) return <span className="ptag dim">Price on request</span>;
   return <PriceLine e={lo.e} gst={gst} unit={unit} from={lo.varies} />;
 }
@@ -68,9 +78,10 @@ export function AddToQuote({ name, cat, unit, id, className = "btn" }: { name: s
 
 /** Button at the foot of a product card. */
 export function CardAction({ id, name, cat, unit, options, brands }: { id: string; name: string; cat: string; unit: string; options: string[]; brands: string[] }) {
-  const { state, list, mine } = useContext(Ctx);
+  const { state } = useContext(Ctx);
   const [msg, setMsg] = useState("");
-  const priced = state !== "loading" && !!lowest(mine[id], list[id], options, brands);
+  const lo = useLowest(id, options, brands);
+  const priced = state !== "loading" && !!lo;
   if (!priced) return <AddToQuote name={name} cat={cat} unit={unit} id={id} />;
   if (options.length || brands.length > 1) return <Link className="btn" href={`/p/${id}`}>Select options</Link>;
   if (state === "anon") return <Link className="btn" href={`/login?next=/p/${id}`}>Add To Cart</Link>;
@@ -82,14 +93,32 @@ export function CardAction({ id, name, cat, unit, options, brands }: { id: strin
   }}>{msg || "Add To Cart"}</button>;
 }
 
-/** Product page: size chips + details (left/middle) and the buy box (right). */
-export function ProductBuy({ id, name, cat, sub, unit, options, brands, gst, pic, attrs, wa }: {
+export type OptionInfo = Record<string, { d?: string; k?: string; n?: string }>;
+
+/** Product page: size chips + details (left/middle) and the buy box (right). Products whose options are brand
+ *  catalogue numbers (`info`) also get a searchable table of every catalogue number under the buy box. */
+export function ProductBuy({ id, name, cat, sub, unit, options, brands, gst, pic, attrs, wa, info }: {
   id: string; name: string; cat: string; sub: string; unit: string; options: string[]; brands: string[]; gst: number;
-  pic: React.ReactNode; attrs: React.ReactNode; wa: string;
+  pic: React.ReactNode; attrs: React.ReactNode; wa: string; info?: OptionInfo;
 }) {
   const { state, list, mine } = useContext(Ctx);
   const [opt, setOpt] = useState(options[0] || "");
+  const catNos = !!info && Object.keys(info).length > 0;
+  const optLabel = catNos ? "Catalogue no." : "Rating / size";
   const [brand, setBrand] = useState(brands[0] || "");
+  // catalogue lines open on the first catalogue number that has a price (the list's first rows are often headings)
+  const [moved, setMoved] = useState(false);
+  useEffect(() => {
+    if (!catNos || moved || state === "loading") return;
+    setMoved(true);
+    const find = (new URLSearchParams(window.location.search).get("find") || "").toLowerCase();
+    if (find && options.some((o) => o.toLowerCase() === find)) return;          // came from search with an exact number
+    if (!find && effective(mine[id], list[id], opt, brand)) return;
+    const words = find.split(/\s+/).filter(Boolean);
+    const fits = (o: string) => words.every((w) => `${o} ${info?.[o]?.d || ""}`.toLowerCase().includes(w));
+    const first = options.find((o) => fits(o) && effective(mine[id], list[id], o, brand)) || options.find((o) => effective(mine[id], list[id], o, brand));
+    if (first) setOpt(first);
+  }, [catNos, moved, state, mine, list, id, opt, brand, options, info]);
   const [qty, setQty] = useState(1);
   const [msg, setMsg] = useState<React.ReactNode>("");
   const [busy, setBusy] = useState(false);
@@ -111,14 +140,20 @@ export function ProductBuy({ id, name, cat, sub, unit, options, brands, gst, pic
     setMsg(<>Added to your cart. <Link href="/cart">Go to cart →</Link></>);
   }
   function addQuote() {
-    const item = { n: brand ? `${name} (${brand})` : name, c: cat, u: unit, q: ok ? String(qty) : "", id, o: opt || undefined };
+    const d = info?.[opt]?.d;
+    const item = { n: brand ? `${name} (${brand})` : name, c: cat, u: unit, q: ok ? String(qty) : "", id, o: opt ? (d ? `${opt} (${d.slice(0, 60)})` : opt) : undefined };
     const l = loadQuote().slice(); const i = l.findIndex((x) => quoteKey(x) === quoteKey(item));
     if (i > -1) l[i] = item; else l.push(item);
     saveQuote(l);
     setMsg(<>Added to your quote list. <Link href="/quote">Open quote list →</Link></>);
   }
 
-  return (
+  function choose(o: string) {
+    setOpt(o); setMsg("");
+    document.getElementById("buy")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  return (<>
     <div className="pd">
       <div className="pd-main">
         {pic}
@@ -128,12 +163,13 @@ export function ProductBuy({ id, name, cat, sub, unit, options, brands, gst, pic
           <p className="sku">Code: &nbsp;KIS-{id.toUpperCase()}</p>
           {brands.length > 0 && <><h4>Brand</h4>
             <div className="chips" role="group" aria-label="Brand">{brands.map((b) => <button key={b} type="button" className="chip" aria-pressed={b === brand} onClick={() => { setBrand(b); setMsg(""); }}>{b}</button>)}</div></>}
-          {options.length > 0 && options.length <= 16 && <><h4>Rating / size</h4>
-            <div className="chips" role="group" aria-label="Rating / size">{options.map((o) => <button key={o} type="button" className="chip" aria-pressed={o === opt} onClick={() => { setOpt(o); setMsg(""); }}>{o}</button>)}</div></>}
-          {options.length > 16 && <><h4><label htmlFor="optsel">Rating / size ({options.length} available)</label></h4>
+          {options.length > 0 && options.length <= 16 && <><h4>{optLabel}</h4>
+            <div className="chips" role="group" aria-label={optLabel}>{options.map((o) => <button key={o} type="button" className="chip" aria-pressed={o === opt} onClick={() => { setOpt(o); setMsg(""); }}>{o}</button>)}</div></>}
+          {options.length > 16 && <><h4><label htmlFor="optsel">{optLabel} ({options.length} available)</label></h4>
             <select id="optsel" className="optsel" value={opt} onChange={(e) => { setOpt(e.target.value); setMsg(""); }}>
-              {options.map((o) => { const x = effective(mine[id], list[id], o, brand); return <option key={o} value={o}>{o}{x ? ` — ${fmtINR(withGst(x.p, gst))} incl GST` : ""}</option>; })}
-            </select></>}
+              {options.map((o) => { const x = effective(mine[id], list[id], o, brand); const d = info?.[o]?.d; return <option key={o} value={o}>{o}{d ? ` · ${d.slice(0, 50)}` : ""}{x ? ` — ${fmtINR(withGst(x.p, gst))}` : ""}</option>; })}
+            </select>
+            {catNos && <p className="optnote">{info?.[opt]?.d || "No description in the price list."}{info?.[opt]?.k ? ` · Std pack ${info[opt].k}` : ""}{info?.[opt]?.n ? ` · ${info[opt].n}` : ""}{" "}<a href="#catnos">See all {options.length} →</a></p>}</>}
           <a className="btn" href={wa}>Ask on WhatsApp</a>
           <div className="feats">
             <div><Glyph k="gst" />GST invoice, claim input credit</div>
@@ -144,7 +180,7 @@ export function ProductBuy({ id, name, cat, sub, unit, options, brands, gst, pic
           {attrs}
         </div>
       </div>
-      <aside className="buybox" aria-label="Buy">
+      <aside className="buybox" id="buy" aria-label="Buy">
         <div className="row"><span>Delivery: <b>Odisha &amp; all India</b></span><Link href="/quote">Bulk quote</Link></div>
         <p className="b">Unit: per {unit}{[opt, brand].filter(Boolean).length ? ` · ${[opt, brand].filter(Boolean).join(" · ")}` : ""}</p>
         <label className="vh" htmlFor="qty">Quantity</label>
@@ -169,6 +205,53 @@ export function ProductBuy({ id, name, cat, sub, unit, options, brands, gst, pic
         <p className="pp-msg" role="status">{msg}</p>
       </aside>
     </div>
+    {catNos && <CatalogueTable id={id} options={options} info={info!} brand={brand} gst={gst} unit={unit} picked={opt} onPick={choose} />}
+  </>);
+}
+
+/** Every catalogue number of a product line, searchable, with its price; "Choose" puts it in the buy box. */
+function CatalogueTable({ id, options, info, brand, gst, unit, picked, onPick }: {
+  id: string; options: string[]; info: OptionInfo; brand: string; gst: number; unit: string; picked: string; onPick: (o: string) => void;
+}) {
+  const { state, list, mine } = useContext(Ctx);
+  const [q, setQ] = useState("");
+  const [all, setAll] = useState(false);
+  useEffect(() => {   // arriving from search: /p/<id>?find=3VA2116
+    const f = new URLSearchParams(window.location.search).get("find");
+    if (!f) return;
+    setQ(f);
+    const exact = options.find((o) => o.toLowerCase() === f.toLowerCase());
+    if (exact) onPick(exact);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const priced = (o: string) => !!(state !== "loading" && effective(mine[id], list[id], o, brand));
+  // price-list order, with the numbers that have a price first
+  const rows = options.filter((o) => { const h = `${o} ${info[o]?.d || ""}`.toLowerCase(); return words.every((w) => h.includes(w)); })
+    .map((o, i) => ({ o, i, p: priced(o) })).sort((a, b) => Number(b.p) - Number(a.p) || a.i - b.i).map((x) => x.o);
+  const shown = all ? rows : rows.slice(0, 100);
+  return (
+    <section className="catnos" id="catnos" aria-labelledby="catnos-h">
+      <div className="catnos-bar">
+        <h2 id="catnos-h">All catalogue numbers <small>({options.length})</small></h2>
+        <label className="vh" htmlFor="catq">Search catalogue numbers</label>
+        <input id="catq" type="search" placeholder="Search by catalogue no., rating or words…" value={q} onChange={(e) => { setQ(e.target.value); setAll(false); }} />
+      </div>
+      <p className="note">Descriptions are as printed in the {brand || "brand"} price list. Please check the catalogue number against the {brand || "brand"} catalogue; we confirm it in the order or quote.</p>
+      <div className="tablewrap"><table className="cattable">
+        <thead><tr><th scope="col">Catalogue no.</th><th scope="col">Description</th><th scope="col">Std pack</th><th scope="col" className="num">Price per {unit} (incl GST)</th><th scope="col"><span className="vh">Choose</span></th></tr></thead>
+        <tbody>{shown.map((o) => {
+          const e = state === "loading" ? null : effective(mine[id], list[id], o, brand);
+          return <tr key={o} className={o === picked ? "on" : ""}>
+            <td className="cn">{o}</td><td>{info[o]?.d || ""}{info[o]?.n ? <small className="dim"> ({info[o].n})</small> : null}</td><td>{info[o]?.k || ""}</td>
+            <td className="num">{state === "loading" ? "" : e ? <>{fmtINR(withGst(e.p, gst))}{e.mine && <em className="mine"> Your price</em>}</> : <span className="dim">On request</span>}</td>
+            <td><button type="button" className="btn sm" aria-label={`Choose ${o}`} onClick={() => onPick(o)}>{o === picked ? "Chosen ✓" : "Choose"}</button></td>
+          </tr>;
+        })}</tbody>
+      </table></div>
+      {!rows.length && <p>No catalogue number matches “{q}”. <button type="button" className="linkbtn" onClick={() => setQ("")}>Show all</button></p>}
+      {!all && rows.length > shown.length && <p><button type="button" className="btn" onClick={() => setAll(true)}>Show all {rows.length}</button></p>}
+    </section>
   );
 }
 

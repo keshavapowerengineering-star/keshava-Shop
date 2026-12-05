@@ -32,7 +32,7 @@ working from the bundled copy, but logins and orders need the project resumed fr
 
 ### 1. Supabase
 1. Create a project at supabase.com (region: Mumbai).
-2. SQL editor → paste and run `supabase/migrations/0001_init.sql`, then `supabase/migrations/0002_brands_list_prices.sql`, then `supabase/seed.sql` (the 87 products).
+2. SQL editor → paste and run `supabase/migrations/0001_init.sql`, then `supabase/migrations/0002_brands_list_prices.sql`, then `supabase/migrations/0003_catalogue_numbers.sql`, then `supabase/seed.sql` (the 87 products).
 3. Authentication → URL configuration: Site URL `https://shop.keshavapower.in`; add redirect URL `https://shop.keshavapower.in/auth/callback`
    (and your Netlify preview address while testing, e.g. `https://keshava-shop.netlify.app/auth/callback`).
 4. Authentication → Email: keep “Confirm email” on. For more than a few sign-ups a day, set up custom SMTP (the built-in sender is rate-limited).
@@ -67,7 +67,20 @@ After that, staff can give other users admin access from Admin → Customers →
   any time in Admin → List prices → “Discount off list”. The same
   prices are in `data/polycab_2026_12.csv` for checking. For a new Polycab list, update the figures in
   `scripts/pricelists/polycab_2026_12.py`, run it, and run the new SQL.
-- **List prices** (everyone sees them, shown with GST added): Admin → List prices. Fill the grid, or open
+- **ABB, Siemens, Legrand, Bonfiglioli and Finolex (ready):** about 20,750 items from the combined price list
+  (`data/pricelists/combined_price_list_all_brands.csv`). Run migration `0003_catalogue_numbers.sql` first, then either
+  `npm run load:prices` on your computer (uses `.env.local`; the easy way) or run the five files
+  `supabase/data/combined_2026_12_part01.sql` … `part05.sql` in the SQL editor, in order.
+  ABB, Siemens, Legrand and Bonfiglioli items become 94 product lines (for example “Siemens SENTRON 3VA MCCBs”), each with
+  its catalogue numbers, descriptions and standard packs in a searchable table on the product page; searching a catalogue
+  number opens the right line. Finolex goes into the existing cable products next to Polycab, plus two new products
+  (FR industrial flexible, solar cable). Prices are before GST; Legrand's MRP (which includes GST) is divided by 1.18.
+  Rows without a price, and catalogue numbers listed twice with different prices, show “Price on request”.
+  Shop price = list price until you set a discount: Admin → List prices → “Discount off list”, per brand (or set `DISCOUNT`
+  in `scripts/pricelists/combined_2026_12.py` and load again). What was left out, and why, is in
+  `data/combined_2026_12_report.txt`; every item with its price is in `data/combined_2026_12.csv`.
+- **List prices** (everyone sees them, shown with GST added): Admin → List prices. Brand catalogue lines are edited one at a
+  time (“Show prices of”). Fill the grid, or open
   `data/price-list-template.csv` in Excel (every product code and size), fill `brand`, `price_before_gst` and optional `mrp`,
   then paste the rows into “Import from Excel / CSV”. A row can be repeated for each brand. New sizes and brands are added automatically.
   Products without a price keep showing “Price on request”.

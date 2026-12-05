@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getCatalog } from "@/lib/catalog";
+import { getCatalog, getOptionInfo } from "@/lib/catalog";
 import { SELLER } from "@/lib/config";
 import { Icon, ProductCard } from "@/components/product-card";
 import { PriceProvider, ProductBuy, Tabs } from "@/components/prices";
@@ -24,6 +24,8 @@ export default async function ProductPage({ params }: Props) {
   if (!p) notFound();
   const c = categories.find((x) => x.id === p.category_id)!;
   const s = subcategories.find((x) => x.id === p.subcategory_id)!;
+  const info = await getOptionInfo(p.id);
+  const catNos = Object.keys(info).length > 0;
   let rel = products.filter((x) => x.subcategory_id === p.subcategory_id && x.id !== p.id).slice(0, 4);
   if (rel.length < 4) rel = rel.concat(products.filter((x) => x.category_id === p.category_id && x.id !== p.id && !rel.includes(x)).slice(0, 4 - rel.length));
   const wa = `${SELLER.whatsapp}?text=${encodeURIComponent(`Hi Keshava, I need a price for: ${p.name}. Rating/size: ___ . Quantity: ___ .`)}`;
@@ -36,11 +38,13 @@ export default async function ProductPage({ params }: Props) {
     <main id="main">
       <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><Link href={`/${c.id}`}>{c.name}</Link><span>›</span><Link href={`/${c.id}?sub=${s.id}`}>{s.name}</Link><span>›</span><b>{p.name}</b></nav>
       <div className="wrap" style={{ paddingTop: 14, paddingBottom: 40 }}>
-        <PriceProvider ids={[p.id, ...rel.map((x) => x.id)]}>
-          <ProductBuy id={p.id} name={p.name} cat={c.name} sub={s.name} unit={p.unit} options={p.options} brands={p.brands || []} gst={Number(p.gst_rate)} pic={pic} attrs={attrs} wa={wa} />
+        <PriceProvider ids={[p.id]} cards={rel.map((x) => x.id)}>
+          <ProductBuy id={p.id} name={p.name} cat={c.name} sub={s.name} unit={p.unit} options={p.options} brands={p.brands || []} gst={Number(p.gst_rate)} pic={pic} attrs={attrs} wa={wa} info={catNos ? info : undefined} />
           <Tabs tabs={[
             { label: "Product Specifications", body: <table className="spec"><tbody>{p.specs.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}<tr><th scope="row">Unit</th><td>Per {p.unit}</td></tr>{p.brands?.length > 0 && <tr><th scope="row">Brands</th><td>{p.brands.join(", ")}</td></tr>}{p.hsn && <tr><th scope="row">HSN / SAC</th><td>{p.hsn}</td></tr>}<tr><th scope="row">GST</th><td>{Number(p.gst_rate)}%</td></tr></tbody></table> },
-            { label: "Product Details", body: <><p>{p.short}</p>{p.options.length > 0 && <p>Available ratings / sizes: {p.options.join(", ")}. Other ratings on request.</p>}<p>Specifications are typical values; the exact make, rating and standard are confirmed in the quote or order. Supplied with GST invoice, e-way bill and test certificate where applicable. {p.unit === "job" ? "Done in our workshop or on site by our own team." : "Supply only, or supply with installation by our crew."}</p><p>Need help choosing? Send the duty, the existing make or a photo of the nameplate to <a href={`tel:${SELLER.tel}`}>{SELLER.phone}</a> or <a href={wa}>WhatsApp</a>.</p></> },
+            { label: "Product Details", body: <><p>{p.short}</p>{p.options.length > 0 && (catNos
+              ? <p>{p.options.length} catalogue numbers are listed above, with their prices. Other {p.brands?.[0] || ""} items on request.</p>
+              : <p>Available ratings / sizes: {p.options.join(", ")}. Other ratings on request.</p>)}<p>Specifications are typical values; the exact make, rating and standard are confirmed in the quote or order. Supplied with GST invoice, e-way bill and test certificate where applicable. {p.unit === "job" ? "Done in our workshop or on site by our own team." : "Supply only, or supply with installation by our crew."}</p><p>Need help choosing? Send the duty, the existing make or a photo of the nameplate to <a href={`tel:${SELLER.tel}`}>{SELLER.phone}</a> or <a href={wa}>WhatsApp</a>.</p></> },
           ]} />
           <section className="related"><h2 className="h-sec">Related Products</h2><div className="pgrid">{rel.map((x) => <ProductCard key={x.id} p={x} sub={subOf(x.subcategory_id)} cat={c.name} />)}</div></section>
         </PriceProvider>
