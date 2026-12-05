@@ -1,3 +1,4 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase/server";
@@ -8,6 +9,7 @@ import { saveProduct } from "@/app/actions/admin";
 const GST = [0, 0.25, 3, 5, 12, 18, 28, 40];
 
 export default async function EditProduct({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> }) {
+  await requireStaff();   // the layout also checks, but a page can be fetched on its own
   const { id } = await params; const { saved } = await searchParams;
   const db = adminClient();
   const isNew = id === "new";

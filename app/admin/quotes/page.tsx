@@ -1,8 +1,10 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { adminClient } from "@/lib/supabase/server";
 import { StatusPill } from "@/components/account-nav";
 
 export default async function Quotes() {
+  await requireStaff();   // the layout also checks, but a page can be fetched on its own
   const { data } = await adminClient().from("quotes").select("id,number,status,valid_until,created_at,companies(name),rfqs(number,name,company_name)").order("created_at", { ascending: false }).limit(300);
   return (
     <section className="sec"><div className="sec-head"><span className="lab">Quotes</span><h1>Quotes</h1><p>To make a new quote, open an RFQ, or <Link href="/admin/quotes/new">start a blank quote</Link>.</p></div>

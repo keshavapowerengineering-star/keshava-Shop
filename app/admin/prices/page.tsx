@@ -1,3 +1,4 @@
+import { requireStaff } from "@/lib/auth";
 import { adminClient } from "@/lib/supabase/server";
 import { ActionForm, Submit } from "@/components/form";
 import { PriceMatrix } from "@/components/price-matrix";
@@ -7,6 +8,7 @@ import { gridData } from "@/lib/admin-prices";
 import { LinePicker } from "@/components/line-picker";
 
 export default async function ListPrices({ searchParams }: { searchParams: Promise<{ show?: string }> }) {
+  await requireStaff();   // the layout also checks, but a page can be fetched on its own
   const show = (await searchParams).show?.slice(0, 61);
   const db = adminClient();
   const [{ prods: shown, lines, cats, rows }, { data: prods }, { data: subs }, { data: sum }] = await Promise.all([

@@ -2,22 +2,23 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { publicClient } from "./supabase/server";
 import type { Category, Product, Subcategory } from "./types";
-import bundled from "@/data/catalog.json";
+import bundled from "@/data/catalog-backup.json";
 
 export type Catalog = { categories: Category[]; subcategories: Subcategory[]; products: Product[] };
 
 type Bundled = { categories: { id: string; name: string; blurb: string; sort: number; art: string }[]; subcategories: Subcategory[];
-  products: { id: string; category_id: string; subcategory_id: string; name: string; short: string; specs: [string, string][]; options: string[]; unit: string; icon: string; hsn: string; gst_rate: number; sort: number; popular: boolean }[];
+  products: { id: string; category_id: string; subcategory_id: string; name: string; short: string; specs: [string, string][]; options: string[]; unit: string;
+    icon?: string; icon_svg?: string; hsn: string; gst_rate: number; sort: number; popular: boolean; brands?: string[]; image_path?: string; image_credit?: string }[];
   icons: Record<string, string> };
 
-/** The catalogue as exported from shopgen.py, bundled with the app. Used only if the database cannot be reached
+/** A copy of the catalogue bundled with the app (data/catalog-backup.json, from `npm run backup:catalog`). Used only if the database cannot be reached
  *  (e.g. a paused free-tier project or a build without database access), so product pages never go blank. */
 export function bundledCatalog(): Catalog {
   const b = bundled as unknown as Bundled;
   return {
     categories: b.categories.map(({ art, ...c }) => ({ ...c, art_svg: art })),
     subcategories: b.subcategories,
-    products: b.products.map(({ icon, ...p }) => ({ ...p, icon_svg: b.icons[icon] || b.icons.tag, active: true, brands: (p as { brands?: string[] }).brands || [] })),
+    products: b.products.map(({ icon, icon_svg, ...p }) => ({ ...p, icon_svg: icon_svg || b.icons[icon || "tag"] || b.icons.tag, active: true, brands: p.brands || [] })),
   };
 }
 

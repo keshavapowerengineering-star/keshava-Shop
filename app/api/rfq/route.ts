@@ -3,6 +3,7 @@ import { getMe, sameOrigin } from "@/lib/auth";
 import { adminClient } from "@/lib/supabase/server";
 import { alertStaff } from "@/lib/notify";
 import { siteUrl } from "@/lib/config";
+import { allowed, clientIp, humanCheck, NOT_HUMAN, TOO_MANY } from "@/lib/guard";
 
 export const dynamic = "force-dynamic";
 const PATH_RE = /^\d{4}-\d{2}\/[0-9a-f-]{36}\/[A-Za-z0-9._-]{1,200}$/;
@@ -15,6 +16,9 @@ export async function POST(req: Request) {
   const f = await req.formData().catch(() => null);
   if (!f) return NextResponse.json({ error: "Could not read the form." }, { status: 400 });
   if (s(f.get("bot-field"))) return NextResponse.json({ ok: true }); // honeypot
+  const ip = await clientIp(req.headers);
+  if (!await humanCheck(s(f.get("cf-turnstile-response"), 4000), ip)) return NextResponse.json({ error: NOT_HUMAN }, { status: 400 });
+  if (!await allowed("rfq", ip)) return NextResponse.json({ error: TOO_MANY }, { status: 429 });
   const me = await getMe().catch(() => null);
 
   let items: { n: string; c: string; u: string; q: string; o?: string }[] = [];

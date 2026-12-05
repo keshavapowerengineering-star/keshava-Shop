@@ -1,7 +1,9 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { adminClient } from "@/lib/supabase/server";
 
 export default async function Dashboard() {
+  await requireStaff();   // the layout also checks, but a page can be fetched on its own
   const db = adminClient();
   const head = { count: "exact" as const, head: true };
   const [rfqs, companies, toConfirm, inWork, offline] = await Promise.all([

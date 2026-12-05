@@ -1,8 +1,10 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { adminClient } from "@/lib/supabase/server";
 import { StatusPill } from "@/components/account-nav";
 
 export default async function Rfqs({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+  await requireStaff();   // the layout also checks, but a page can be fetched on its own
   const { status } = await searchParams;
   let q = adminClient().from("rfqs").select("id,number,name,company_name,phone,deliver_to,need_by,status,items,boq_name,more,created_at,company_id").order("created_at", { ascending: false }).limit(300);
   if (status && ["new", "quoted", "accepted", "closed"].includes(status)) q = q.eq("status", status);

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { loadQuote, saveQuote, type QItem } from "@/lib/quote-list";
+import { Turnstile } from "./turnstile";
 
 type Prefill = { name: string; company: string; phone: string; email: string; gstin: string } | null;
 
@@ -63,6 +64,7 @@ export function RfqForm({ wa, prefill }: { wa: string; prefill: Prefill }) {
       saveQuote([]); setSent(j.number || "sent"); f.reset();
     } catch (err) {
       setNote(<>{(err as Error).message || "Something went wrong."} You can also <a href={wa}>WhatsApp us</a>.</>);
+      window.turnstile?.reset();
     } finally { setBusy(false); }
   }
 
@@ -93,6 +95,7 @@ export function RfqForm({ wa, prefill }: { wa: string; prefill: Prefill }) {
         <div className="row2"><div className="field"><label htmlFor="rn">Name</label><input id="rn" name="name" autoComplete="name" required defaultValue={prefill?.name} /></div><div className="field"><label htmlFor="rc">Company</label><input id="rc" name="company" autoComplete="organization" defaultValue={prefill?.company} /></div></div>
         <div className="row2"><div className="field"><label htmlFor="rp">Phone</label><input id="rp" type="tel" name="phone" autoComplete="tel" defaultValue={prefill?.phone} /></div><div className="field"><label htmlFor="rm">Email</label><input id="rm" type="email" name="email" autoComplete="email" defaultValue={prefill?.email} /></div></div>
         <div className="field"><label htmlFor="gst">GSTIN (for the invoice, optional)</label><input id="gst" name="gstin" maxLength={15} style={{ textTransform: "uppercase" }} defaultValue={prefill?.gstin} /></div></div>
+      <Turnstile />
       <div className="hero-cta"><button className="btn solid" type="submit" data-via="net" disabled={busy}>Send for quote <span className="ar">→</span></button><button className="btn wa" type="submit" data-via="wa" disabled={busy}>Send on WhatsApp</button></div>
       <div className="notice" role="status">{note}</div>
     </form>

@@ -122,3 +122,19 @@ test("price pick: catalogue lines with 1,000+ catalogue numbers stay fast and ex
   assert.equal(pick(rows, "3VA1001", "Siemens")?.p, 5000);
   assert.equal(pick(rows, "3VA1000", "Siemens"), null);
 });
+
+test("every admin page and admin action checks for staff itself (a page can be fetched without its layout)", async () => {
+  const { readdirSync, readFileSync, statSync } = await import("node:fs");
+  const walk = (d: string): string[] => readdirSync(d).flatMap((n) => { const p = `${d}/${n}`; return statSync(p).isDirectory() ? walk(p) : [p]; });
+  for (const p of walk("app/admin").filter((x) => x.endsWith("page.tsx"))) {
+    const s = readFileSync(p, "utf8");
+    const body = s.slice(s.indexOf("export default async function"));
+    const check = body.indexOf("await requireStaff()"), data = body.search(/adminClient\(|gridData\(/);
+    assert.ok(check > 0 && (data < 0 || check < data), `${p}: requireStaff() must come before any data is read`);
+  }
+  const actions = readFileSync("app/actions/admin.ts", "utf8").split("export async function ").slice(1);
+  for (const a of actions) {
+    const check = a.indexOf("requireStaff()"), data = a.search(/adminClient\(/);
+    assert.ok(check > 0 && (data < 0 || check < data), `action ${a.slice(0, a.indexOf("("))}: requireStaff() must come first`);
+  }
+});

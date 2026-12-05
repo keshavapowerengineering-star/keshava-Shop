@@ -16,6 +16,7 @@ export async function GET(req: Request) {
   const me = await getMe().catch(() => null);
   const state = !me ? "anon" : !me.company ? "nocompany" : me.company.status === "approved" ? "approved" : me.company.status === "suspended" ? "suspended" : "pending";
   const company = me?.company ?? null;
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) return NextResponse.json({ state, list: {}, mine: {}, lo: {} }, { headers: h });   // no database set up
   try {
     const [full, cards] = await Promise.all([
       ids.length ? pricesFor(company, ids) : Promise.resolve({ list: {}, mine: {} }),

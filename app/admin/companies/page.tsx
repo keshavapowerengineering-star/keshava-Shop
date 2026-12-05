@@ -1,8 +1,10 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { adminClient } from "@/lib/supabase/server";
 import { StatusPill } from "@/components/account-nav";
 
 export default async function Companies({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+  await requireStaff();   // the layout also checks, but a page can be fetched on its own
   const { status } = await searchParams;
   let q = adminClient().from("companies").select("id,name,gstin,city,status,credit_allowed,created_at,customer_prices(count),profiles(count)").order("created_at", { ascending: false });
   if (status && ["pending", "approved", "suspended"].includes(status)) q = q.eq("status", status);

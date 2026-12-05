@@ -1,3 +1,4 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase/server";
@@ -8,6 +9,7 @@ import { updateRfq, saveQuote } from "@/app/actions/admin";
 import { SELLER } from "@/lib/config";
 
 export default async function RfqAdmin({ params }: { params: Promise<{ id: string }> }) {
+  await requireStaff();   // the layout also checks, but a page can be fetched on its own
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const db = adminClient();

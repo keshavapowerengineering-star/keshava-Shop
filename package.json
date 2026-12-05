@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
     "load:prices": "node --env-file=.env.local scripts/load-prices.mjs",
-    "load:images": "node --env-file=.env.local scripts/load-images.mjs"
+    "load:images": "node --env-file=.env.local scripts/load-images.mjs",
+    "backup:catalog": "node --env-file=.env.local scripts/backup-catalog.mjs",
+    "test:e2e": "playwright test"
   },
   "engines": {
     "node": ">=20"
@@ -25,6 +27,7 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

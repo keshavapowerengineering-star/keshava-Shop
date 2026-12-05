@@ -32,7 +32,7 @@ working from the bundled copy, but logins and orders need the project resumed fr
 
 ### 1. Supabase
 1. Create a project at supabase.com (region: Mumbai).
-2. SQL editor → paste and run `supabase/migrations/0001_init.sql`, then `supabase/migrations/0002_brands_list_prices.sql`, then `supabase/migrations/0003_catalogue_numbers.sql`, then `supabase/seed.sql` (the 87 products).
+2. SQL editor → paste and run `supabase/migrations/0001_init.sql`, then `supabase/migrations/0002_brands_list_prices.sql`, then `0003_catalogue_numbers.sql`, `0004_product_images.sql` and `0005_rate_limits_and_errors.sql` (all in `supabase/migrations/`), then `supabase/seed.sql` (the 87 products).
 3. Authentication → URL configuration: Site URL `https://shop.keshavapower.in`; add redirect URL `https://shop.keshavapower.in/auth/callback`
    (and your Netlify preview address while testing, e.g. `https://keshava-shop.netlify.app/auth/callback`).
 4. Authentication → Email: keep “Confirm email” on. For more than a few sign-ups a day, set up custom SMTP (the built-in sender is rate-limited).
@@ -107,6 +107,21 @@ Admin → Products before issuing real invoices. The invoice button refuses line
 ### 8. Live payments (owner only)
 When Cashfree KYC is approved: switch Cashfree to Production, then in Netlify set `CASHFREE_ENV=production` and enter the **production**
 App ID and secret yourself, add the production webhook, and redeploy. The admin header shows “Cashfree: TEST mode” or “LIVE”.
+
+### Safety and upkeep (Phase 1)
+- **Bot check:** Cloudflare dashboard → Turnstile → add `shop.keshavapower.in`; put the two keys in Netlify as
+  `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`. Without them the check is off; per-connection limits apply
+  either way (quote requests 10/hour, uploads 20/hour, sign-ups and password resets 5/hour, logins 20 per 15 minutes).
+- **Admin → Health:** setup status (database size, migrations, Cashfree mode, email alerts, bot check) and recent server
+  errors. With email alerts on, staff get an email for the first error in any 30 minutes.
+- **Admin → Export:** orders, order lines, invoices, customers, quote requests and list prices as CSV. Download weekly
+  until Supabase daily backups (Pro) are on.
+- **Nightly tidy-up** (`netlify/functions/nightly-tidy.mjs`, 02:30 IST): deletes BOQ files that were uploaded but never
+  sent, and old log rows.
+- **Backup catalogue:** after loading products or prices, run `npm run backup:catalog` and commit
+  `data/catalog-backup.json`; the shop shows it if the database cannot be reached.
+- **Checks on GitHub** (`.github/workflows/check.yml`): typecheck, unit tests, database tests, build and browser smoke
+  tests on every push. Locally: `npm run build && npm run test:e2e`.
 
 ## Test checklist (on the Netlify test address, Cashfree sandbox)
 1. Sign up as a buyer → confirm email → add company with a GSTIN (try a wrong check digit: it must be refused).

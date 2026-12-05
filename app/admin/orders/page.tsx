@@ -1,3 +1,4 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { adminClient } from "@/lib/supabase/server";
 import { inr } from "@/lib/money";
@@ -5,6 +6,7 @@ import { ORDER_STATUS_LABEL, type OrderStatus } from "@/lib/types";
 import { StatusPill } from "@/components/account-nav";
 
 export default async function OrdersAdmin({ searchParams }: { searchParams: Promise<{ status?: string; pay?: string }> }) {
+  await requireStaff();   // the layout also checks, but a page can be fetched on its own
   const { status, pay } = await searchParams;
   let q = adminClient().from("orders").select("id,number,status,payment_status,payment_method,total,created_at,po_number,companies(name),invoices(number)").order("created_at", { ascending: false }).limit(300);
   if (status === "sourcing") q = q.in("status", ["confirmed", "sourcing"]);

@@ -312,3 +312,4 @@ img.photo{display:block;object-fit:contain;background:#fff}
 .pd-pic img.photo{width:100%;max-width:440px;max-height:400px;height:auto}
 .tile .ti img.photo{width:118px;height:118px;border-radius:8px}
 .mini-ic img.photo{width:64px;height:64px}
+.ts{margin:4px 0 16px;min-height:65px}

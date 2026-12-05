@@ -1,3 +1,4 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase/server";
@@ -8,6 +9,7 @@ import { setQuoteStatus, saveQuote } from "@/app/actions/admin";
 import { inr } from "@/lib/money";
 
 export default async function QuoteAdmin({ params }: { params: Promise<{ id: string }> }) {
+  await requireStaff();   // the layout also checks, but a page can be fetched on its own
   const { id } = await params;
   const db = adminClient();
   if (id === "new") {

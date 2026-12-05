@@ -1,7 +1,9 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { adminClient } from "@/lib/supabase/server";
 
 export default async function Products({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  await requireStaff();   // the layout also checks, but a page can be fetched on its own
   const { q = "" } = await searchParams;
   const db = adminClient();
   const [{ data: prods }, { data: cats }] = await Promise.all([

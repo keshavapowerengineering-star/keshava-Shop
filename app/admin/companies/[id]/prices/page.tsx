@@ -1,3 +1,4 @@
+import { requireStaff } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase/server";
@@ -9,6 +10,7 @@ import { gridData } from "@/lib/admin-prices";
 import { LinePicker } from "@/components/line-picker";
 
 export default async function Prices({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ show?: string }> }) {
+  await requireStaff();   // the layout also checks, but a page can be fetched on its own
   const { id } = await params;
   const show = (await searchParams).show?.slice(0, 61);
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
