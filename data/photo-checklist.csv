@@ -1,0 +1,198 @@
+code,photo_file_name,name,brands,category,sub_category
+mcb,mcb.jpg,Miniature circuit breaker (MCB),"",Switchgear & protection,MCBs & distribution boards
+rccb,rccb.jpg,Residual current circuit breaker (RCCB),"",Switchgear & protection,MCBs & distribution boards
+isolator,isolator.jpg,Isolator / switch disconnector,"",Switchgear & protection,MCBs & distribution boards
+dist-board,dist-board.jpg,Distribution board (DB),"",Switchgear & protection,MCBs & distribution boards
+abb-mcb,abb-mcb.jpg,ABB miniature circuit breakers (MCBs),ABB,Switchgear & protection,MCBs & distribution boards
+abb-distribution-boards,abb-distribution-boards.jpg,ABB distribution boards and enclosures,ABB,Switchgear & protection,MCBs & distribution boards
+abb-rccb,abb-rccb.jpg,ABB RCCBs and RCBOs,ABB,Switchgear & protection,MCBs & distribution boards
+abb-mcb-accessories,abb-mcb-accessories.jpg,ABB MCB and RCCB accessories,ABB,Switchgear & protection,MCBs & distribution boards
+legrand-dx3-mcb,legrand-dx3-mcb.jpg,Legrand DX³ MCBs,Legrand,Switchgear & protection,MCBs & distribution boards
+legrand-distribution-boards,legrand-distribution-boards.jpg,Legrand Ekinox³ distribution boards and enclosures,Legrand,Switchgear & protection,MCBs & distribution boards
+legrand-rccb,legrand-rccb.jpg,"Legrand DX³ RCCBs, RCBOs and RCD add-ons",Legrand,Switchgear & protection,MCBs & distribution boards
+legrand-dx3-accessories,legrand-dx3-accessories.jpg,Legrand DX³ auxiliaries and time switches,Legrand,Switchgear & protection,MCBs & distribution boards
+siemens-mcb,siemens-mcb.jpg,Siemens Betagard MCBs and isolators,Siemens,Switchgear & protection,MCBs & distribution boards
+siemens-rccb,siemens-rccb.jpg,Siemens RCCBs and RCBOs,Siemens,Switchgear & protection,MCBs & distribution boards
+siemens-mcb-accessories,siemens-mcb-accessories.jpg,Siemens MCB and RCCB accessories,Siemens,Switchgear & protection,MCBs & distribution boards
+siemens-insta-contactors,siemens-insta-contactors.jpg,Siemens Insta modular contactors,Siemens,Switchgear & protection,MCBs & distribution boards
+siemens-distribution-boards,siemens-distribution-boards.jpg,Siemens Betagard distribution boards,Siemens,Switchgear & protection,MCBs & distribution boards
+mccb,mccb.jpg,Moulded case circuit breaker (MCCB),"",Switchgear & protection,MCCBs & ACBs
+acb,acb.jpg,Air circuit breaker (ACB),"",Switchgear & protection,MCCBs & ACBs
+changeover,changeover.jpg,Changeover switch / ATS,"",Switchgear & protection,MCCBs & ACBs
+abb-mccb,abb-mccb.jpg,ABB Tmax XT and SACE Formula MCCBs,ABB,Switchgear & protection,MCCBs & ACBs
+abb-mccb-accessories,abb-mccb-accessories.jpg,"ABB MCCB accessories (Tmax XT, Formula)",ABB,Switchgear & protection,MCCBs & ACBs
+abb-acb,abb-acb.jpg,ABB SACE air circuit breakers,ABB,Switchgear & protection,MCCBs & ACBs
+abb-changeover,abb-changeover.jpg,ABB changeover and automatic transfer switches,ABB,Switchgear & protection,MCCBs & ACBs
+legrand-dmx-acb,legrand-dmx-acb.jpg,Legrand DMX³ air circuit breakers,Legrand,Switchgear & protection,MCCBs & ACBs
+legrand-dpx-mccb,legrand-dpx-mccb.jpg,Legrand DPX³ MCCBs,Legrand,Switchgear & protection,MCCBs & ACBs
+legrand-mccb-accessories,legrand-mccb-accessories.jpg,Legrand DPX³ and DRX MCCB accessories,Legrand,Switchgear & protection,MCCBs & ACBs
+legrand-drx-mccb,legrand-drx-mccb.jpg,Legrand DRX MCCBs,Legrand,Switchgear & protection,MCCBs & ACBs
+legrand-changeover,legrand-changeover.jpg,"Legrand changeover switches (TSE, DX³)",Legrand,Switchgear & protection,MCCBs & ACBs
+siemens-changeover,siemens-changeover.jpg,Siemens changeover switches,Siemens,Switchgear & protection,MCCBs & ACBs
+siemens-acb,siemens-acb.jpg,"Siemens air circuit breakers (3WA, 3WT, 3WJ)",Siemens,Switchgear & protection,MCCBs & ACBs
+siemens-3vj-mccb,siemens-3vj-mccb.jpg,Siemens 3VJ MCCBs,Siemens,Switchgear & protection,MCCBs & ACBs
+siemens-3vj-accessories,siemens-3vj-accessories.jpg,Siemens 3VJ MCCB accessories,Siemens,Switchgear & protection,MCCBs & ACBs
+siemens-3va-mccb,siemens-3va-mccb.jpg,Siemens SENTRON 3VA MCCBs,Siemens,Switchgear & protection,MCCBs & ACBs
+siemens-3va-accessories,siemens-3va-accessories.jpg,Siemens SENTRON 3VA and 3VM accessories,Siemens,Switchgear & protection,MCCBs & ACBs
+siemens-3vm-mccb,siemens-3vm-mccb.jpg,Siemens SENTRON 3VM MCCBs,Siemens,Switchgear & protection,MCCBs & ACBs
+contactor,contactor.jpg,Power contactor,"",Switchgear & protection,"Contactors, relays & starters"
+olr,olr.jpg,Thermal overload relay,"",Switchgear & protection,"Contactors, relays & starters"
+mpcb,mpcb.jpg,Motor protection circuit breaker (MPCB),"",Switchgear & protection,"Contactors, relays & starters"
+dol-starter,dol-starter.jpg,DOL starter,"",Switchgear & protection,"Contactors, relays & starters"
+star-delta,star-delta.jpg,Automatic star-delta starter,"",Switchgear & protection,"Contactors, relays & starters"
+timer,timer.jpg,Timer relay,"",Switchgear & protection,"Contactors, relays & starters"
+abb-contactors,abb-contactors.jpg,"ABB contactors (AF, AX, ESB, mini)",ABB,Switchgear & protection,"Contactors, relays & starters"
+abb-contactor-accessories,abb-contactor-accessories.jpg,ABB contactor and starter accessories,ABB,Switchgear & protection,"Contactors, relays & starters"
+abb-starters,abb-starters.jpg,"ABB DOL and star-delta starters, motor management",ABB,Switchgear & protection,"Contactors, relays & starters"
+abb-mpcb,abb-mpcb.jpg,ABB manual motor starters (MS / MO),ABB,Switchgear & protection,"Contactors, relays & starters"
+abb-overload-relays,abb-overload-relays.jpg,ABB thermal and electronic overload relays,ABB,Switchgear & protection,"Contactors, relays & starters"
+abb-softstarters,abb-softstarters.jpg,ABB soft starters,ABB,Switchgear & protection,"Contactors, relays & starters"
+abb-relays,abb-relays.jpg,"ABB relays, timers and earth-leakage relays",ABB,Switchgear & protection,"Contactors, relays & starters"
+legrand-contactors,legrand-contactors.jpg,Legrand CTX³ contactors,Legrand,Switchgear & protection,"Contactors, relays & starters"
+legrand-overload-relays,legrand-overload-relays.jpg,Legrand RTX³ thermal overload relays,Legrand,Switchgear & protection,"Contactors, relays & starters"
+legrand-mpcb,legrand-mpcb.jpg,Legrand MPX³ motor protection circuit breakers,Legrand,Switchgear & protection,"Contactors, relays & starters"
+siemens-capacitor-contactors,siemens-capacitor-contactors.jpg,"Siemens capacitor-duty contactors (3MT7, 3TS)",Siemens,Switchgear & protection,"Contactors, relays & starters"
+siemens-overload-relays,siemens-overload-relays.jpg,"Siemens overload relays (3RU, 3RB, 3MU7, 3UA)",Siemens,Switchgear & protection,"Contactors, relays & starters"
+siemens-contactor-accessories,siemens-contactor-accessories.jpg,Siemens contactor and starter spares and accessories,Siemens,Switchgear & protection,"Contactors, relays & starters"
+siemens-contactors,siemens-contactors.jpg,"Siemens contactors (SIRIUS 3RT, 3TS, 3TF)",Siemens,Switchgear & protection,"Contactors, relays & starters"
+siemens-relays,siemens-relays.jpg,"Siemens relays, timers and monitoring relays",Siemens,Switchgear & protection,"Contactors, relays & starters"
+siemens-starters,siemens-starters.jpg,"Siemens starters, load feeders and motor management",Siemens,Switchgear & protection,"Contactors, relays & starters"
+siemens-softstarters,siemens-softstarters.jpg,Siemens SIRIUS 3RW soft starters,Siemens,Switchgear & protection,"Contactors, relays & starters"
+siemens-mpcb,siemens-mpcb.jpg,Siemens SIRIUS 3RV motor protection circuit breakers,Siemens,Switchgear & protection,"Contactors, relays & starters"
+push-button,push-button.jpg,Push buttons & selector switches,"",Switchgear & protection,Control & indication
+lamp,lamp.jpg,LED indicating lamps,"",Switchgear & protection,Control & indication
+mfm,mfm.jpg,Digital multifunction meter,"",Switchgear & protection,Control & indication
+ct,ct.jpg,Current transformer (CT),"",Switchgear & protection,Control & indication
+abb-arc-guard,abb-arc-guard.jpg,ABB Arc Guard system TVOC-2,ABB,Switchgear & protection,Control & indication
+abb-other,abb-other.jpg,ABB electrification: other items,ABB,Switchgear & protection,Control & indication
+abb-push-buttons,abb-push-buttons.jpg,"ABB push buttons, selector switches and pilot lights",ABB,Switchgear & protection,Control & indication
+abb-power-supplies,abb-power-supplies.jpg,ABB DIN-rail power supplies,ABB,Switchgear & protection,Control & indication
+abb-interfaces,abb-interfaces.jpg,ABB communication interfaces,ABB,Switchgear & protection,Control & indication
+abb-machine-safety,abb-machine-safety.jpg,"ABB machine safety (Jokab: relays, light curtains, locks)",ABB,Switchgear & protection,Control & indication
+abb-meters,abb-meters.jpg,"ABB energy meters, network analysers and time switches",ABB,Switchgear & protection,Control & indication
+legrand-meters,legrand-meters.jpg,Legrand EMDX³ meters and energy management,Legrand,Switchgear & protection,Control & indication
+legrand-other,legrand-other.jpg,Legrand: other items,Legrand,Switchgear & protection,Control & indication
+siemens-meters,siemens-meters.jpg,"Siemens energy meters, power monitoring and time switches",Siemens,Switchgear & protection,Control & indication
+siemens-control-switches,siemens-control-switches.jpg,"Siemens 3LD control, cam and main switches",Siemens,Switchgear & protection,Control & indication
+siemens-other,siemens-other.jpg,Siemens low-voltage: other items,Siemens,Switchgear & protection,Control & indication
+siemens-push-buttons,siemens-push-buttons.jpg,"Siemens push buttons, stations and indicating lamps",Siemens,Switchgear & protection,Control & indication
+siemens-position-switches,siemens-position-switches.jpg,Siemens position and safety switches (3SE),Siemens,Switchgear & protection,Control & indication
+abb-wiring-devices,abb-wiring-devices.jpg,"ABB switches and sockets (IVIE, Tvisha, Liora)",ABB,Switchgear & protection,"Switches, sockets & wiring devices"
+legrand-classic-elite,legrand-classic-elite.jpg,Legrand Classic and Elite modular switches and plates,Legrand,Switchgear & protection,"Switches, sockets & wiring devices"
+legrand-wiring-devices,legrand-wiring-devices.jpg,"Legrand switches, sockets and cover plates",Legrand,Switchgear & protection,"Switches, sockets & wiring devices"
+legrand-door-entry,legrand-door-entry.jpg,Legrand video door entry and movement detectors,Legrand,Switchgear & protection,"Switches, sockets & wiring devices"
+legrand-arteor,legrand-arteor.jpg,Legrand Arteor switches and sockets,Legrand,Switchgear & protection,"Switches, sockets & wiring devices"
+legrand-round-square,legrand-round-square.jpg,Legrand round and square switches and cover plates,Legrand,Switchgear & protection,"Switches, sockets & wiring devices"
+legrand-myrius,legrand-myrius.jpg,Legrand Myrius switches and sockets,Legrand,Switchgear & protection,"Switches, sockets & wiring devices"
+legrand-britzy,legrand-britzy.jpg,Legrand Britzy switches and sockets,Legrand,Switchgear & protection,"Switches, sockets & wiring devices"
+legrand-industrial-plugs,legrand-industrial-plugs.jpg,"Legrand industrial plugs and sockets (Hypra, P17)",Legrand,Switchgear & protection,"Switches, sockets & wiring devices"
+siemens-wiring-devices,siemens-wiring-devices.jpg,Siemens switches and sockets,Siemens,Switchgear & protection,"Switches, sockets & wiring devices"
+abb-switch-disconnectors,abb-switch-disconnectors.jpg,ABB switch disconnectors and fuse switches,ABB,Switchgear & protection,"Fuses, switch disconnectors & surge protection"
+abb-fuses,abb-fuses.jpg,ABB HRC fuse links and bases,ABB,Switchgear & protection,"Fuses, switch disconnectors & surge protection"
+abb-spd,abb-spd.jpg,ABB surge protection devices (OVR),ABB,Switchgear & protection,"Fuses, switch disconnectors & surge protection"
+legrand-spd,legrand-spd.jpg,Legrand surge protection devices,Legrand,Switchgear & protection,"Fuses, switch disconnectors & surge protection"
+siemens-switch-disconnectors,siemens-switch-disconnectors.jpg,Siemens switch disconnectors and fuse switches,Siemens,Switchgear & protection,"Fuses, switch disconnectors & surge protection"
+siemens-fuses,siemens-fuses.jpg,Siemens HRC and semiconductor fuses,Siemens,Switchgear & protection,"Fuses, switch disconnectors & surge protection"
+siemens-spd,siemens-spd.jpg,Siemens surge protection devices,Siemens,Switchgear & protection,"Fuses, switch disconnectors & surge protection"
+legrand-power-quality,legrand-power-quality.jpg,"Legrand capacitors, reactors and power quality",Legrand,Switchgear & protection,Capacitors & power quality
+siemens-capacitors,siemens-capacitors.jpg,Siemens SIECAP capacitors and harmonic filters,Siemens,Switchgear & protection,Capacitors & power quality
+lt-xlpe-al,lt-xlpe-al.jpg,"LT XLPE armoured cable, aluminium",Polycab,Cables & accessories,Power cables
+lt-xlpe-cu,lt-xlpe-cu.jpg,"LT XLPE armoured cable, copper",Polycab,Cables & accessories,Power cables
+ht-xlpe,ht-xlpe.jpg,"HT XLPE armoured cable, aluminium",Polycab,Cables & accessories,Power cables
+control-cable,control-cable.jpg,"Control cable, armoured",Polycab,Cables & accessories,Control & instrumentation cables
+instr-cable,instr-cable.jpg,Instrumentation cable,Polycab,Cables & accessories,Control & instrumentation cables
+flex-cable,flex-cable.jpg,Flexible cable,"Polycab, Finolex",Cables & accessories,Control & instrumentation cables
+screened-cable,screened-cable.jpg,"Braided screened cable, unarmoured",Polycab,Cables & accessories,Control & instrumentation cables
+fr-flex-cable,fr-flex-cable.jpg,"Industrial flexible cable, FR PVC",Finolex,Cables & accessories,Control & instrumentation cables
+frls-wire,frls-wire.jpg,FR / FRLS house wire,"Polycab, Finolex",Cables & accessories,Building wires
+earth-wire,earth-wire.jpg,Earthing wire (green / yellow-green),"",Cables & accessories,Building wires
+lugs,lugs.jpg,Cable lugs,"",Cables & accessories,Terminations & joints
+glands,glands.jpg,Cable glands,"",Cables & accessories,Terminations & joints
+heat-shrink,heat-shrink.jpg,Heat-shrink termination kit,"",Cables & accessories,Terminations & joints
+joint-kit,joint-kit.jpg,Straight-through joint kit,"",Cables & accessories,Terminations & joints
+ties-ferrules,ties-ferrules.jpg,"Cable ties, ferrules & markers","",Cables & accessories,Terminations & joints
+ladder-tray,ladder-tray.jpg,Ladder cable tray,"",Cables & accessories,Cable trays & conduits
+perforated-tray,perforated-tray.jpg,Perforated cable tray,"",Cables & accessories,Cable trays & conduits
+conduit,conduit.jpg,Conduits & accessories,"",Cables & accessories,Cable trays & conduits
+legrand-trunking,legrand-trunking.jpg,"Legrand DLP trunking, floor boxes and desk power",Legrand,Cables & accessories,Cable trays & conduits
+telephone-cable,telephone-cable.jpg,Telephone & switchboard cable,"Polycab, Finolex",Cables & accessories,"Data, communication & CCTV cables"
+coaxial-cable,coaxial-cable.jpg,Co-axial cable (coils),"Polycab, Finolex",Cables & accessories,"Data, communication & CCTV cables"
+coaxial-cable-armoured,coaxial-cable-armoured.jpg,"Co-axial cable, armoured",Polycab,Cables & accessories,"Data, communication & CCTV cables"
+cctv-cable,cctv-cable.jpg,CCTV cable,Polycab,Cables & accessories,"Data, communication & CCTV cables"
+cctv-cable-coil,cctv-cable-coil.jpg,CCTV cable (coils),"Polycab, Finolex",Cables & accessories,"Data, communication & CCTV cables"
+speaker-wire,speaker-wire.jpg,"Speaker wire, oxygen-free copper","Polycab, Finolex",Cables & accessories,"Data, communication & CCTV cables"
+jelly-telephone-cable,jelly-telephone-cable.jpg,Jelly-filled telephone cable,Polycab,Cables & accessories,"Data, communication & CCTV cables"
+lan-cable,lan-cable.jpg,"LAN cable, 305 m box","Polycab, Finolex",Cables & accessories,"Data, communication & CCTV cables"
+lan-cable-armoured,lan-cable-armoured.jpg,"LAN cable, armoured",Polycab,Cables & accessories,"Data, communication & CCTV cables"
+bms-cable,bms-cable.jpg,Building management system (BMS) cable,Polycab,Cables & accessories,"Data, communication & CCTV cables"
+legrand-structured-cabling,legrand-structured-cabling.jpg,Legrand LCS³ structured cabling and PDUs,Legrand,Cables & accessories,"Data, communication & CCTV cables"
+service-cable,service-cable.jpg,"Service cable, 2 core",Polycab,Cables & accessories,"Submersible, welding & service cables"
+submersible-cable,submersible-cable.jpg,3-core flat submersible cable,"Polycab, Finolex",Cables & accessories,"Submersible, welding & service cables"
+welding-cable,welding-cable.jpg,Welding cable,Polycab,Cables & accessories,"Submersible, welding & service cables"
+solar-cable,solar-cable.jpg,Solar DC cable,Finolex,Cables & accessories,"Submersible, welding & service cables"
+led-high-bay,led-high-bay.jpg,LED high-bay,"",Industrial lighting,High-bay & well-glass
+led-well-glass,led-well-glass.jpg,LED well-glass fitting,"",Industrial lighting,High-bay & well-glass
+led-flood,led-flood.jpg,LED flood light,"",Industrial lighting,"Flood, street & area lighting"
+led-street,led-street.jpg,LED street light,"",Industrial lighting,"Flood, street & area lighting"
+light-pole,light-pole.jpg,Street light pole,"",Industrial lighting,"Flood, street & area lighting"
+photocell,photocell.jpg,Timer & photocell switch,"",Industrial lighting,"Flood, street & area lighting"
+flp-well-glass,flp-well-glass.jpg,Flameproof LED well-glass,"",Industrial lighting,Hazardous-area lighting
+flp-tube,flp-tube.jpg,Flameproof LED tube-light fitting,"",Industrial lighting,Hazardous-area lighting
+flp-junction,flp-junction.jpg,Flameproof junction box,"",Industrial lighting,Hazardous-area lighting
+led-batten,led-batten.jpg,LED batten,"",Industrial lighting,Indoor & emergency
+led-panel,led-panel.jpg,LED panel light,"",Industrial lighting,Indoor & emergency
+emergency-light,emergency-light.jpg,Emergency light / exit sign,"",Industrial lighting,Indoor & emergency
+tefc-motor,tefc-motor.jpg,Three-phase induction motor (TEFC),"","Motors, pumps & spares",Electric motors
+flp-motor,flp-motor.jpg,Flameproof motor,"","Motors, pumps & spares",Electric motors
+geared-motor,geared-motor.jpg,Geared motor,"","Motors, pumps & spares",Electric motors
+abb-tefc-motors,abb-tefc-motors.jpg,"ABB TEFC induction motors (IE2, IE3, IE4)",ABB,"Motors, pumps & spares",Electric motors
+abb-m3bp-motors,abb-m3bp-motors.jpg,ABB M3BP cast-iron motors,ABB,"Motors, pumps & spares",Electric motors
+abb-flameproof-motors,abb-flameproof-motors.jpg,"ABB flameproof motors (IE2, IE3, IE4)",ABB,"Motors, pumps & spares",Electric motors
+abb-crane-duty-motors,abb-crane-duty-motors.jpg,ABB crane-duty motors (DOL and VFD),ABB,"Motors, pumps & spares",Electric motors
+abb-smoke-venting-motors,abb-smoke-venting-motors.jpg,ABB smoke-venting motors,ABB,"Motors, pumps & spares",Electric motors
+bonfiglioli-motors,bonfiglioli-motors.jpg,"Bonfiglioli AC motors (BN, BE, BX)",Bonfiglioli,"Motors, pumps & spares",Electric motors
+centrifugal-pump,centrifugal-pump.jpg,Centrifugal pump set,"","Motors, pumps & spares",Pumps
+monoblock-pump,monoblock-pump.jpg,Monoblock pump,"","Motors, pumps & spares",Pumps
+dewatering-pump,dewatering-pump.jpg,Submersible dewatering pump,"","Motors, pumps & spares",Pumps
+bearings,bearings.jpg,Ball & roller bearings,"","Motors, pumps & spares",Bearings & transmission
+couplings,couplings.jpg,Couplings,"","Motors, pumps & spares",Bearings & transmission
+v-belts,v-belts.jpg,V-belts & pulleys,"","Motors, pumps & spares",Bearings & transmission
+mech-seals,mech-seals.jpg,Mechanical seals,"","Motors, pumps & spares",Bearings & transmission
+motor-rewinding,motor-rewinding.jpg,Motor rewinding,"","Motors, pumps & spares",Repair services
+pump-overhaul,pump-overhaul.jpg,Pump overhaul,"","Motors, pumps & spares",Repair services
+bonfiglioli-worm-gearboxes,bonfiglioli-worm-gearboxes.jpg,"Bonfiglioli VF, W and VFR worm gearboxes",Bonfiglioli,"Motors, pumps & spares",Gearboxes & geared motors
+bonfiglioli-worm-accessories,bonfiglioli-worm-accessories.jpg,Bonfiglioli VF and W gearbox accessories,Bonfiglioli,"Motors, pumps & spares",Gearboxes & geared motors
+bonfiglioli-as-series,bonfiglioli-as-series.jpg,Bonfiglioli AS series inline helical gearboxes,Bonfiglioli,"Motors, pumps & spares",Gearboxes & geared motors
+bonfiglioli-ta-series,bonfiglioli-ta-series.jpg,Bonfiglioli TA series shaft-mounted speed reducers,Bonfiglioli,"Motors, pumps & spares",Gearboxes & geared motors
+bonfiglioli-a-series,bonfiglioli-a-series.jpg,Bonfiglioli A series bevel-helical gearboxes,Bonfiglioli,"Motors, pumps & spares",Gearboxes & geared motors
+bonfiglioli-f-series,bonfiglioli-f-series.jpg,Bonfiglioli F series shaft-mounted gearboxes,Bonfiglioli,"Motors, pumps & spares",Gearboxes & geared motors
+hydrant-valve,hydrant-valve.jpg,Landing / hydrant valve,"",Fire-fighting,Hydrant system
+fire-hose,fire-hose.jpg,Fire hose with couplings,"",Fire-fighting,Hydrant system
+branch-pipe,branch-pipe.jpg,Branch pipe & nozzles,"",Fire-fighting,Hydrant system
+hose-reel,hose-reel.jpg,Hose reel drum,"",Fire-fighting,Hydrant system
+hose-box,hose-box.jpg,Hose box,"",Fire-fighting,Hydrant system
+sprinkler-head,sprinkler-head.jpg,Sprinkler heads,"",Fire-fighting,Sprinklers & valves
+butterfly-valve,butterfly-valve.jpg,Butterfly valve,"",Fire-fighting,Sprinklers & valves
+gate-valve,gate-valve.jpg,Gate valve,"",Fire-fighting,Sprinklers & valves
+pressure-gauge,pressure-gauge.jpg,Pressure gauge & switch,"",Fire-fighting,Sprinklers & valves
+abc-extinguisher,abc-extinguisher.jpg,ABC dry powder extinguisher,"",Fire-fighting,Fire extinguishers
+co2-extinguisher,co2-extinguisher.jpg,CO₂ extinguisher,"",Fire-fighting,Fire extinguishers
+foam-extinguisher,foam-extinguisher.jpg,Mechanical foam extinguisher,"",Fire-fighting,Fire extinguishers
+modular-extinguisher,modular-extinguisher.jpg,Modular (ceiling) ABC extinguisher,"",Fire-fighting,Fire extinguishers
+earth-electrode,earth-electrode.jpg,Earth electrode,"","Earthing, safety & tools",Earthing & lightning protection
+earth-compound,earth-compound.jpg,Earth enhancing compound,"","Earthing, safety & tools",Earthing & lightning protection
+earth-strip,earth-strip.jpg,Earthing strip,"","Earthing, safety & tools",Earthing & lightning protection
+pit-cover,pit-cover.jpg,Earth pit cover & chamber,"","Earthing, safety & tools",Earthing & lightning protection
+ese-arrester,ese-arrester.jpg,ESE lightning arrester,"","Earthing, safety & tools",Earthing & lightning protection
+air-terminal,air-terminal.jpg,Conventional air terminal,"","Earthing, safety & tools",Earthing & lightning protection
+helmet,helmet.jpg,Safety helmet,"","Earthing, safety & tools",Personal protective equipment
+safety-shoes,safety-shoes.jpg,Safety shoes,"","Earthing, safety & tools",Personal protective equipment
+elec-gloves,elec-gloves.jpg,Electrical insulating gloves,"","Earthing, safety & tools",Personal protective equipment
+harness,harness.jpg,Full-body safety harness,"","Earthing, safety & tools",Personal protective equipment
+insulating-mat,insulating-mat.jpg,Electrical insulating mat,"","Earthing, safety & tools",Personal protective equipment
+reflective-jacket,reflective-jacket.jpg,Reflective jacket,"","Earthing, safety & tools",Personal protective equipment
+insulation-tester,insulation-tester.jpg,Insulation resistance tester,"","Earthing, safety & tools",Test instruments & tools
+earth-tester,earth-tester.jpg,Earth resistance tester,"","Earthing, safety & tools",Test instruments & tools
+clamp-meter,clamp-meter.jpg,Clamp meter,"","Earthing, safety & tools",Test instruments & tools
+crimping-tool,crimping-tool.jpg,Crimping tool,"","Earthing, safety & tools",Test instruments & tools
+insulation-tape,insulation-tape.jpg,Insulation tape & consumables,"","Earthing, safety & tools",Test instruments & tools

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { adminClient } from "@/lib/supabase/server";
 import { inSlices, selectAll } from "@/lib/supabase/all";
+import { IMAGE_BUCKET, IMAGE_MAX, IMAGE_TYPES } from "@/lib/images";
 import { STATES, validateGSTIN } from "@/lib/gst";
 import type { FormState } from "@/components/form";
 import { splitRow } from "@/lib/csv";
@@ -37,6 +38,21 @@ export async function saveProduct(_: FormState, f: FormData): Promise<FormState>
     popular: f.get("popular") === "on", active: f.get("active") === "on",
   };
   if (!row.name) return { error: "Name is required." };
+  // photo: upload a new one, or remove the current one
+  row.image_credit = str(f, "image_credit", 120);
+  const photo = f.get("photo");
+  if (photo instanceof File && photo.size > 0) {
+    const ext = IMAGE_TYPES[photo.type];
+    if (!ext) return { error: "The photo must be a JPG, PNG or WebP file." };
+    if (photo.size > IMAGE_MAX) return { error: "The photo is larger than 2 MB. Please make it smaller and try again." };
+    if (f.get("photo_rights") !== "on") return { error: "Please tick that you took the photo or the brand allows you to use it." };
+    const path = `${id}/${Date.now()}.${ext}`;
+    const { error: up } = await db.storage.from(IMAGE_BUCKET).upload(path, photo, { contentType: photo.type, cacheControl: "31536000", upsert: false });
+    if (up) return { error: "Could not upload the photo: " + up.message };
+    row.image_path = path;
+  } else if (f.get("photo_remove") === "on") {
+    row.image_path = "";
+  }
   const iconFrom = str(f, "icon_from", 61);
   if (iconFrom) {
     const { data: src } = await db.from("products").select("icon_svg").eq("id", iconFrom).maybeSingle();
@@ -48,8 +64,11 @@ export async function saveProduct(_: FormState, f: FormData): Promise<FormState>
     const { error } = await db.from("products").insert(row);
     if (error) return { error: error.message };
   } else {
-    const { error } = await db.from("products").update(row).eq("id", str(f, "orig_id", 61));
+    const orig = str(f, "orig_id", 61);
+    const { data: before } = "image_path" in row ? await db.from("products").select("image_path").eq("id", orig).maybeSingle() : { data: null };
+    const { error } = await db.from("products").update(row).eq("id", orig);
     if (error) return { error: error.message };
+    if (before?.image_path && before.image_path !== row.image_path) await db.storage.from(IMAGE_BUCKET).remove([before.image_path]);   // old photo
   }
   revalidateTag("catalog"); revalidatePath("/", "layout");
   if (isNew) redirect(`/admin/products/${id}?saved=1`);

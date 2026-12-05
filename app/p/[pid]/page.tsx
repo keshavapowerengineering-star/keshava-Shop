@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getCatalog, getOptionInfo } from "@/lib/catalog";
 import { SELLER } from "@/lib/config";
-import { Icon, ProductCard } from "@/components/product-card";
+import { ProductCard, ProductPic } from "@/components/product-card";
 import { PriceProvider, ProductBuy, Tabs } from "@/components/prices";
 
 export const revalidate = 300;
@@ -33,7 +33,9 @@ export default async function ProductPage({ params }: Props) {
   const attrs = (
     <div className="attrs"><h4>Key Attributes:</h4><table><tbody>{p.specs.slice(0, 5).map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></div>
   );
-  const pic = <div className="pd-pic"><Icon svg={p.icon_svg} /><small>Illustration. Make and model are confirmed in the quote or order.</small></div>;
+  const pic = <div className="pd-pic"><ProductPic p={p} eager /><small>{p.image_path
+    ? <>{p.image_credit || "Product photo"}. Shown for reference; the exact catalogue number is confirmed in the quote or order.</>
+    : "Illustration. Make and model are confirmed in the quote or order."}</small></div>;
   return (
     <main id="main">
       <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><Link href={`/${c.id}`}>{c.name}</Link><span>›</span><Link href={`/${c.id}?sub=${s.id}`}>{s.name}</Link><span>›</span><b>{p.name}</b></nav>

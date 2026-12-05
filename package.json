@@ -9,7 +9,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
-    "load:prices": "node --env-file=.env.local scripts/load-prices.mjs"
+    "load:prices": "node --env-file=.env.local scripts/load-prices.mjs",
+    "load:images": "node --env-file=.env.local scripts/load-images.mjs"
   },
   "engines": {
     "node": ">=20"

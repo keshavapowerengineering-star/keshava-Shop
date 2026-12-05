@@ -305,3 +305,10 @@ main{min-height:60vh}
   .cattable td:nth-child(4){order:2}.cattable td:nth-child(2){order:3;grid-column:1/-1;font-size:.85rem;color:var(--muted)}
   .cattable td:nth-child(5){order:4;grid-column:1/-1}.cattable td:nth-child(5) .btn{width:100%}
 }
+
+/* Product photos (where a product has one; otherwise the line drawing shows) */
+img.photo{display:block;object-fit:contain;background:#fff}
+.pc-pic img.photo{width:100%;height:100%;padding:12px}
+.pd-pic img.photo{width:100%;max-width:440px;max-height:400px;height:auto}
+.tile .ti img.photo{width:118px;height:118px;border-radius:8px}
+.mini-ic img.photo{width:64px;height:64px}

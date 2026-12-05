@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/supabase/server";
 import { ActionForm, Submit } from "@/components/form";
-import { Icon } from "@/components/product-card";
+import { Icon, ProductPic } from "@/components/product-card";
 import { saveProduct } from "@/app/actions/admin";
 
 const GST = [0, 0.25, 3, 5, 12, 18, 28, 40];
@@ -37,7 +37,15 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
           <div className="field"><label htmlFor="so">Order in list</label><input id="so" name="sort" type="number" defaultValue={p?.sort ?? 0} /></div></div>
         <div className="row2"><div className="field"><label htmlFor="hs">HSN / SAC (4, 6 or 8 digits)</label><input id="hs" name="hsn" defaultValue={p?.hsn} inputMode="numeric" /></div>
           <div className="field"><label htmlFor="gs">GST rate</label><select id="gs" name="gst_rate" defaultValue={String(Number(p?.gst_rate ?? 18))}>{GST.map((g) => <option key={g} value={g}>{g}%</option>)}</select></div></div>
-        <div className="field"><label htmlFor="ic">Picture: {p?.icon_svg ? <span className="mini-ic"><Icon svg={p.icon_svg} /></span> : "none yet"} — use the same line drawing as…</label>
+        <fieldset className="photo-fs"><legend>Photo</legend>
+          {p?.image_path ? <div className="row-photo"><span className="mini-ic"><ProductPic p={p as { name: string; icon_svg: string; image_path: string }} /></span>
+            <label className="chk"><input type="checkbox" name="photo_remove" /> Remove this photo (the line drawing shows instead)</label></div>
+            : <p className="dim" style={{ margin: "0 0 8px" }}>No photo yet: the shop shows the line drawing.</p>}
+          <div className="field"><label htmlFor="ph">{p?.image_path ? "Replace with" : "Upload"} a photo (JPG, PNG or WebP, up to 2 MB; square, white background works best)</label><input id="ph" name="photo" type="file" accept="image/jpeg,image/png,image/webp" /></div>
+          <div className="field"><label htmlFor="pc">Photo credit shown under the photo</label><input id="pc" name="image_credit" defaultValue={p?.image_credit || ""} placeholder="e.g. Photo: Siemens" maxLength={120} /></div>
+          <label className="chk"><input type="checkbox" name="photo_rights" /> We took this photo, or the brand has allowed us to use it (needed for a new photo)</label>
+        </fieldset>
+        <div className="field"><label htmlFor="ic">Line drawing (shown when there is no photo): {p?.icon_svg ? <span className="mini-ic"><Icon svg={p.icon_svg} /></span> : "none yet"} — use the same line drawing as…</label>
           <select id="ic" name="icon_from" defaultValue=""><option value="">{isNew ? "(choose a similar product)" : "(keep current picture)"}</option>{all?.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></div>
         <div className="field chk"><label><input type="checkbox" name="active" defaultChecked={p?.active ?? true} /> Shown in the shop</label><label><input type="checkbox" name="popular" defaultChecked={p?.popular ?? false} /> Show under “Popular products”</label></div>
         <Submit>Save product</Submit>

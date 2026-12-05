@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getCatalog } from "@/lib/catalog";
 import { SELLER } from "@/lib/config";
-import { ProductCard, Icon } from "@/components/product-card";
+import { ProductCard, ProductPic } from "@/components/product-card";
 import { PriceProvider } from "@/components/prices";
 import { I } from "@/components/icons";
 
@@ -25,8 +25,9 @@ export default async function Home() {
 
         <h2 className="h-sec" id="categories">Explore Categories</h2>
         <div className="tiles">{subcategories.map((s) => {
-          const first = products.find((p) => p.subcategory_id === s.id);
-          return <Link key={s.id} className="tile" href={`/${s.category_id}?sub=${s.id}`}><span className="ti">{first && <Icon svg={first.icon_svg} />}</span>{s.name}</Link>;
+          const inSub = products.filter((p) => p.subcategory_id === s.id);
+          const first = inSub.find((p) => p.image_path) || inSub[0];
+          return <Link key={s.id} className="tile" href={`/${s.category_id}?sub=${s.id}`}><span className="ti">{first && <ProductPic p={first} className="tpic" />}</span>{s.name}</Link>;
         })}</div>
 
         <div className="usp">

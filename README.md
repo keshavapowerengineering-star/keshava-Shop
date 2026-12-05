@@ -85,6 +85,10 @@ After that, staff can give other users admin access from Admin → Customers →
   then paste the rows into “Import from Excel / CSV”. A row can be repeated for each brand. New sizes and brands are added automatically.
   Products without a price keep showing “Price on request”.
 - **Account prices** for a company: Admin → Customers → (company) → Prices. Same grid and import, plus “copy from list prices ± %”.
+- **Photos** (run migration `0004_product_images.sql` first): only photos you took, or that the brand allows you to use
+  (dealer agreement). One at a time: Admin → Products → (product) → Photo, with a credit line such as “Photo: Siemens”.
+  Many at once: name each file after the product code (`data/photo-checklist.csv` lists every code and file name),
+  put them in a folder and run `npm run load:images -- <folder> --allowed`. Products without a photo keep their line drawing.
 - **Brands**: Admin → Products → (product) → Brands, one per line. Shown as text on cards and product pages, with a Brand filter.
   Use a maker's logo only with their written permission.
 - Anyone logged in with a company (approved or awaiting approval) can buy at list prices; approved companies get their account prices and credit terms.

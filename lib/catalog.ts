@@ -33,7 +33,7 @@ async function loadFromDb(): Promise<Catalog> {
   const [c, s, p] = await Promise.all([
     sb.from("categories").select("*").order("sort"),
     sb.from("subcategories").select("*").order("sort"),
-    sb.from("products").select("id,category_id,subcategory_id,name,short,specs,options,unit,icon_svg,hsn,gst_rate,sort,popular,active,brands").eq("active", true).order("sort"),
+    sb.from("products").select("id,category_id,subcategory_id,name,short,specs,options,unit,icon_svg,hsn,gst_rate,sort,popular,active,brands,image_path,image_credit").eq("active", true).order("sort"),
   ]);
   if (c.error || s.error || p.error) throw new Error("Could not load catalogue: " + (c.error || s.error || p.error)?.message);
   if (!p.data?.length) throw new Error("no products in database (has supabase/seed.sql been run?)");
