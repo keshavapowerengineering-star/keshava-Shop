@@ -9,3 +9,5 @@ next-env.d.ts
 .netlify/
 test-results/
 playwright-report/
+supabase/.temp/
+supabase/.branches/

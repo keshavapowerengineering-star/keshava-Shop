@@ -108,6 +108,13 @@ Admin → Products before issuing real invoices. The invoice button refuses line
 When Cashfree KYC is approved: switch Cashfree to Production, then in Netlify set `CASHFREE_ENV=production` and enter the **production**
 App ID and secret yourself, add the production webhook, and redeploy. The admin header shows “Cashfree: TEST mode” or “LIVE”.
 
+### Supabase on your own computer (free, works offline)
+Needs Docker Desktop running. In the project folder: `npx supabase start` (the first start downloads about 2 GB). It
+builds the whole database from `supabase/migrations`, then loads the products and every price list (`supabase/config.jsonc`
+lists the seed files). It prints the API URL and keys: put them in `.env.local`, with `NEXT_PUBLIC_SITE_URL=http://localhost:3000`.
+Supabase Studio (tables, SQL editor) is at http://127.0.0.1:54323, and emails the shop sends land at http://127.0.0.1:54324.
+Stop with `npx supabase stop`; `npx supabase db reset` starts the data again from scratch.
+
 ### Safety and upkeep (Phase 1)
 - **Bot check:** Cloudflare dashboard → Turnstile → add `shop.keshavapower.in`; put the two keys in Netlify as
   `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`. Without them the check is off; per-connection limits apply
