@@ -1,0 +1,24 @@
+# AWS Amplify Hosting build settings (Amplify reads this file from the repository).
+# Amplify passes its environment variables to the build only; the running Next.js server sees them only if they
+# are written to .env.production during the build (docs.aws.amazon.com/amplify/latest/userguide/ssr-environment-variables.html).
+# .env.production is created on Amplify's build machine and never committed.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm install 22 && nvm use 22
+        - node -v
+        - npm ci --cache .npm --prefer-offline
+    build:
+      commands:
+        - env | grep -E '^(NEXT_PUBLIC_[A-Z_]+|SUPABASE_SERVICE_ROLE_KEY|SITE_EMAIL|CASHFREE_ENV|CASHFREE_CLIENT_ID|CASHFREE_CLIENT_SECRET|CASHFREE_API_VERSION|RESEND_API_KEY|ALERT_EMAIL_TO|ALERT_EMAIL_FROM|BANK_DETAILS|TURNSTILE_SECRET_KEY|CRON_SECRET)=' >> .env.production || true
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - .next/cache/**/*
+      - .npm/**/*
