@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getCatalog } from "@/lib/shop";
 import { SELLER } from "@/lib/config";
 import { ProductCard, ProductPic } from "@/components/product-card";
-import { SUB_ART } from "@/lib/cable-art";
+import { SUB_ART } from "@/lib/tile-art";
 import { PriceProvider } from "@/components/prices";
 import { I } from "@/components/icons";
 
@@ -33,7 +33,7 @@ export default async function Home() {
             <div className="tiles">{subs.map((s) => {
               const inSub = products.filter((p) => p.subcategory_id === s.id);
               const first = inSub.find((p) => p.image_path) || inSub[0];
-              const art = SUB_ART[s.id];   // cable sub-categories: 3D cut-away drawing; others: a product photo, else its drawing
+              const art = SUB_ART[s.id];   // every sub-category has a 3D picture (scripts/tile_art.py); a new one falls back to a product's drawing
               return <Link key={s.id} className="tile" href={`/${c.id}?sub=${s.id}`}>{art
                 ? <span className="ti art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: art }} />
                 : <span className="ti"><ProductPic p={first} className="tpic" brand="" /></span>}{s.name}</Link>;

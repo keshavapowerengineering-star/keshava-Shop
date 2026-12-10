@@ -593,6 +593,8 @@ img.brandpic{object-fit:cover;border-radius:10px}
 .pc-pic img.brandpic{padding:0;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 30%}
 .tile .ti img.brandpic{object-fit:cover}
 
-/* 3D cable drawings on the Cables & wires tiles */
+/* 3D pictures on the home-page sub-category tiles */
 .tile .ti.art{background:linear-gradient(160deg,#fff 0%,var(--teal-l) 100%)}
 .tile .ti.art svg,.cat-group .tile .ti.art svg{width:100%;height:100%;stroke-width:initial}
+.cat-group .tile .ti.art{width:104px;height:104px}
+@media (max-width:520px){.cat-group .tile .ti.art{width:92px;height:92px}}
