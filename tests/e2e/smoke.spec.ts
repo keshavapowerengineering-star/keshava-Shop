@@ -74,9 +74,13 @@ test("product page: choose a size, add to the quote list", async ({ page }) => {
 
 test("sign-up and login pages render; account pages ask to log in", async ({ page }) => {
   await page.goto("/signup");
-  await expect(page.getByRole("heading", { name: "Open an account" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Open a business account" })).toBeVisible();
   await page.goto("/account");
   await expect(page).toHaveURL(/\/login/);
+  await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
+  await page.fill("#pw", "secret123");
+  await page.getByRole("button", { name: "Show" }).click();
+  await expect(page.locator("#pw")).toHaveAttribute("type", "text");
 });
 
 test("security headers are sent", async ({ request }) => {
