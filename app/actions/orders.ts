@@ -25,13 +25,21 @@ function payMethod(f: FormData, creditAllowed: boolean): "online" | "bank_transf
   return null;
 }
 
-export async function checkout(_: FormState, f: FormData): Promise<FormState> {
-  const me = await requireBuyer("/checkout");
+/** Turns the buyer's cart into an order (shared by the cart page and the old checkout address). */
+async function orderFromCart(f: FormData): Promise<{ error: string } | { id: string; pm: "online" | "bank_transfer" | "credit" }> {
+  const me = await requireBuyer("/cart");
   const db = adminClient();
   const ship = await shipAddress(me.company.id, str(f, "address_id", 40));
   if (!ship) return { error: "Please choose a delivery address." };
   const pm = payMethod(f, me.company.credit_allowed);
   if (!pm) return { error: "Please choose how you will pay." };
+  if (pm === "online") {   // the payment gateway needs a mobile number; ask for it in the cart rather than fail later
+    const phone = str(f, "phone", 20).replace(/\D/g, "").slice(-10);
+    if ((me.profile.phone || "").replace(/\D/g, "").length < 10) {
+      if (!/^[6-9]\d{9}$/.test(phone)) return { error: "Please enter your 10-digit mobile number for the online payment." };
+      await db.from("profiles").update({ phone }).eq("id", me.userId);
+    }
+  }
   const { data: cart } = await db.from("cart_items").select("product_id,option,brand,qty,products(name,hsn,unit,gst_rate,active)").eq("user_id", me.userId).order("created_at");
   if (!cart?.length) return { error: "Your cart is empty." };
   const prices = await pricesFor(me.company, cart.map((c) => c.product_id));
@@ -48,7 +56,20 @@ export async function checkout(_: FormState, f: FormData): Promise<FormState> {
   await db.from("cart_items").delete().eq("user_id", me.userId);
   await alertStaff(`New order ${order.number} from ${me.company.name} (${inr(order.total)})`, `Payment: ${pm}\nOpen: ${siteUrl()}/admin/orders/${order.id}`);
   revalidatePath("/account");
-  redirect(pm === "online" ? `/pay/${order.id}` : `/account/orders/${order.id}?placed=1`);
+  return { id: order.id, pm };
+}
+
+/** The cart page: places the order and tells the page whether to open the payment window. */
+export async function placeOrder(f: FormData): Promise<{ error: string } | { orderId: string; pay: boolean }> {
+  const r = await orderFromCart(f);
+  return "error" in r ? r : { orderId: r.id, pay: r.pm === "online" };
+}
+
+/** Form version (no script needed): places the order, then goes to payment or to the order. */
+export async function checkout(_: FormState, f: FormData): Promise<FormState> {
+  const r = await orderFromCart(f);
+  if ("error" in r) return r;
+  redirect(r.pm === "online" ? `/pay/${r.id}` : `/account/orders/${r.id}?placed=1`);
 }
 
 /** Puts the items of an earlier order back in the cart at today's account prices. */
