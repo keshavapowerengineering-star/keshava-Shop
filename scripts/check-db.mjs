@@ -51,6 +51,7 @@ const TABLES = {
   "0001_init.sql": ["categories", "subcategories", "products", "companies", "profiles", "company_addresses", "company_invites", "customer_prices", "cart_items", "rfqs", "quotes", "quote_items", "orders", "order_items", "order_events", "payments", "invoices"],
   "0002_brands_list_prices.sql": ["list_prices"],
   "0005_rate_limits_and_errors.sql": ["rate_hits", "error_log"],
+  "0007_offers.sql": ["offers"],
 };
 const missingTables = [];
 for (const [file, ts] of Object.entries(TABLES)) for (const t of ts) if ((await count(t)) === null) { missingTables.push(t); todo.add(`Run supabase/migrations/${file} in the Supabase SQL editor`); }
@@ -58,7 +59,7 @@ for (const [file, col] of [["0002_brands_list_prices.sql", "brands"], ["0003_cat
   const r = await db.from("products").select(col).limit(1);
   if (r.error) { bad(`Column products.${col} missing: migration ${file} not run`); todo.add(`Run supabase/migrations/${file} in the Supabase SQL editor`); }
 }
-if (missingTables.length) bad(`Missing tables: ${missingTables.join(", ")}`); else ok("All 20 tables exist");
+if (missingTables.length) bad(`Missing tables: ${missingTables.join(", ")}`); else ok("All 21 tables exist");
 
 // ---------------------------------------------------------------- 2. catalogue
 head("2. Categories and sub-categories");

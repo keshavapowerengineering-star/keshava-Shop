@@ -70,7 +70,7 @@ steps.push("supabase/migrations/0003_catalogue_numbers.sql", "supabase/migration
   "supabase/migrations/0005_rate_limits_and_errors.sql");
 const noProducts = !(await has("products")) || (await one("select count(*)::int n from products")).n === 0;
 if (noProducts) steps.push("supabase/seed.sql");
-steps.push("supabase/migrations/0006_catalogue_structure.sql", "supabase/data/polycab_2026_12.sql",
+steps.push("supabase/migrations/0006_catalogue_structure.sql", "supabase/migrations/0007_offers.sql", "supabase/data/polycab_2026_12.sql",
   ...readdirSync("supabase/data").filter((f) => /^combined_2026_12_part\d+\.sql$/.test(f)).sort().map((f) => `supabase/data/${f}`));
 
 for (const [i, f] of steps.entries()) {

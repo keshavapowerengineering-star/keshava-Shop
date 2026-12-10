@@ -101,6 +101,7 @@ if (!t.error) {
     ["0004_product_images.sql", () => db.from("products").select("image_path").limit(1)],
     ["0005_rate_limits_and_errors.sql", () => db.from("error_log").select("id", head)],
     ["0006_catalogue_structure.sql", async () => { const r = await db.from("categories").select("id").eq("id", "circuit-protection").maybeSingle(); return r.error ? r : r.data ? r : { error: { message: "not run" } }; }],
+    ["0007_offers.sql", () => db.from("offers").select("id", head)],
   ]) {
     const r = await check();
     if (r.error) { bad(`Migration ${file} not run yet`); todo.push(`Run supabase/migrations/${file} in the Supabase SQL editor`); }

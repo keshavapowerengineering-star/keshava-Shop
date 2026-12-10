@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { pagePrices } from "@/lib/pricing";
+import { liveOffers, safeSavings } from "@/lib/offers";
+import { OfferBanner } from "@/components/offer-banner";
 import { getCatalog } from "@/lib/shop";
 import { SELLER } from "@/lib/config";
 import { ProductCard, ProductPic } from "@/components/product-card";
@@ -15,15 +17,19 @@ export default async function Home() {
   const subName = (id: string) => subcategories.find((s) => s.id === id)?.name || "";
   const catName = (id: string) => categories.find((c) => c.id === id)?.name || "";
   const wa = `${SELLER.whatsapp}?text=${encodeURIComponent("Hi Keshava, I need a quote for these items:")}`;
-  const pp = await pagePrices(popular.map((p) => p.id));
+  const [pp, offers, sv] = await Promise.all([pagePrices(popular.map((p) => p.id)), liveOffers(), safeSavings()]);
+  const homeOffers = offers.filter((o) => o.on_home).slice(0, 2);
+  const best = sv.products[0]?.pct || 0;
   return (
     <main id="main">
       <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><b>Industrial supplies for plants across Odisha</b></nav>
       <div className="wrap">
+        {homeOffers.length > 0 && <div className={`ofr-grid home${homeOffers.length === 1 ? " one" : ""}`}>{homeOffers.map((o, i) => <OfferBanner key={o.id} o={o} big={i === 0} />)}</div>}
         <div className="banners">
           <Link className="bnr" href="/signup"><h2>Business Accounts</h2><p>Your company&#8217;s own prices, for every user in your team</p><span className="ob">Explore →</span><span className="art" aria-hidden="true">{I.shield}</span></Link>
           <Link className="bnr g" href="/quote"><h2>Quick Order</h2><p>Send your list or BOQ in a few clicks</p><span className="ob">Order now →</span><span className="art" aria-hidden="true">{I.list}</span></Link>
           <Link className="bnr v" href="/account"><h2>Orders &amp; Invoices</h2><p>Track orders and download GST invoices</p><span className="ob">Go to dashboard →</span><span className="art" aria-hidden="true">{I.grid}</span></Link>
+          {best > 0 && <Link className="bnr o" href="/offers"><h2>Offers</h2><p>Save up to {best}% off the brands&#8217; list prices</p><span className="ob">See offers →</span><span className="art" aria-hidden="true">{I.tag}</span></Link>}
         </div>
 
         <h2 className="h-sec" id="categories">Explore Categories</h2>

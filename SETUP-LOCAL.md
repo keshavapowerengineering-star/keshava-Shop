@@ -32,8 +32,9 @@ and wait for "Success". In this order (skip the ones you have already run; runni
 4. `supabase/migrations/0004_product_images.sql`
 5. `supabase/migrations/0005_rate_limits_and_errors.sql`
 6. `supabase/migrations/0006_catalogue_structure.sql`
-7. `supabase/seed.sql`
-8. `supabase/data/polycab_2026_12.sql`
+7. `supabase/migrations/0007_offers.sql`
+8. `supabase/seed.sql`
+9. `supabase/data/polycab_2026_12.sql`
 
 Then **Authentication → URL Configuration**: Site URL `http://localhost:3000`, and add `http://localhost:3000/**` to
 Redirect URLs. **Authentication → Sign In / Providers → Email**: turn **Confirm email** off while testing.

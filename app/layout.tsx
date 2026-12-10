@@ -34,7 +34,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <header className="hdr">
           <div className="wrap hdr-1">
             <Link className="logo" href="/" aria-label="Keshava Industrial Supplies — home"><img src="/assets/logo-mark.png" alt="" width={46} height={46} /><span><b>Keshava</b><small>Industrial Supplies</small></span></Link>
-            <nav className="toplinks" aria-label="Site"><Link href="/">Home</Link><a href={M + "/contact.html"}>Find us</a><a href={M + "/"}>Corporate Website</a></nav>
+            <nav className="toplinks" aria-label="Site"><Link href="/">Home</Link><Link href="/offers" className="tl-offers">Offers</Link><a href={M + "/contact.html"}>Find us</a><a href={M + "/"}>Corporate Website</a></nav>
             <LoginButton />
           </div>
           <div className="wrap hdr-2" style={{ position: "relative" }}>

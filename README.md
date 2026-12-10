@@ -216,6 +216,17 @@ From now on, the admin area is the place to edit products.
 - Emails to customers (order confirmed, quote sent) need an email provider; staff alerts are already supported via Resend.
 - Terms of sale page is a draft for your lawyer.
 
+## Offers page (December 2026)
+
+`/offers` (linked in the header) shows:
+- **Your offers**, added in **Admin → Offers**: title, short line, badge, link to a shop page, colour, optional banner
+  picture (only one you own or the brand allows), start and end dates. They also show on the home page if ticked, and
+  disappear by themselves after the end date. Only offer what you really give: customers see the text as written.
+- **Savings worked out from the price lists**: the biggest discount off each brand's list price, per product line and
+  per brand, rounded down. A brand sold at its list price shows no saving; set a discount in Admin → List prices and
+  it appears.
+Needs migration `0007_offers.sql` (included in `npm run load:all`).
+
 ## Products without a price are hidden (December 2026)
 
 The shop shows only products that have at least one public list price (`lib/shop.ts`). Products without one
