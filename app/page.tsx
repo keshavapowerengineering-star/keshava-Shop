@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { pagePrices } from "@/lib/pricing";
 import { getCatalog } from "@/lib/shop";
 import { SELLER } from "@/lib/config";
 import { ProductCard, ProductPic } from "@/components/product-card";
@@ -14,6 +15,7 @@ export default async function Home() {
   const subName = (id: string) => subcategories.find((s) => s.id === id)?.name || "";
   const catName = (id: string) => categories.find((c) => c.id === id)?.name || "";
   const wa = `${SELLER.whatsapp}?text=${encodeURIComponent("Hi Keshava, I need a quote for these items:")}`;
+  const pp = await pagePrices(popular.map((p) => p.id));
   return (
     <main id="main">
       <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><b>Industrial supplies for plants across Odisha</b></nav>
@@ -49,7 +51,7 @@ export default async function Home() {
         </div>
 
         <h2 className="h-sec">Popular Products</h2>
-        <PriceProvider cards={popular.map((p) => p.id)}><div className="pgrid">{popular.map((p) => <ProductCard key={p.id} p={p} sub={subName(p.subcategory_id)} cat={catName(p.category_id)} />)}</div></PriceProvider>
+        <PriceProvider cards={popular.map((p) => p.id)} initialLo={pp.initialLo}><div className="pgrid">{popular.map((p) => <ProductCard key={p.id} p={p} sub={subName(p.subcategory_id)} cat={catName(p.category_id)} />)}</div></PriceProvider>
 
         <div className="rfq-band"><div><h2>Have a BOQ or indent?</h2><p>Upload it as PDF, Excel or a photo. We reply with a GST quote, usually within one working day.</p></div>
           <div className="hero-cta"><Link className="btn solid" href="/quote">{I.upload} Upload your list</Link><a className="btn wa" href={wa}>WhatsApp the list</a></div></div>

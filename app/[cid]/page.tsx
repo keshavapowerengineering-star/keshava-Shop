@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { pagePrices } from "@/lib/pricing";
 import { notFound, permanentRedirect } from "next/navigation";
 import { OLD_CATEGORY, OLD_SUB } from "@/lib/catalogue-redirects";
 import type { Metadata } from "next";
@@ -53,6 +54,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     const u = new URLSearchParams(Object.entries({ sub: sp.sub, sort: sp.sort, view: sp.view, unit: sp.unit, brand: sp.brand, ...patch }).filter(([, v]) => v) as [string, string][]);
     const s = u.toString(); return `/${c.id}${s ? "?" + s : ""}`;
   };
+  const pp = await pagePrices(items.map((p) => p.id));
   return (
     <main id="main">
       <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span>{sub ? <><Link href={`/${c.id}`}>{c.name}</Link><span>›</span><b>{sub.name}</b></> : <b>{c.name}</b>}</nav>
@@ -86,7 +88,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               </form>
               <div className="views"><Link className={list ? "" : "on"} href={q({ view: undefined })} aria-label="Grid view">{I.grid}</Link><Link className={list ? "on" : ""} href={q({ view: "list" })} aria-label="List view">{I.rows}</Link></div>
             </div>
-            <PriceProvider cards={items.map((p) => p.id)}>
+            <PriceProvider cards={items.map((p) => p.id)} initialLo={pp.initialLo}>
               <div className={list ? "pgrid list" : "pgrid"}>{items.map((p) => <ProductCard key={p.id} p={p} sub={subs.find((s) => s.id === p.subcategory_id)?.name || ""} cat={c.name} />)}</div>
             </PriceProvider>
             {!items.length && <p>No products match. <Link href={`/${c.id}`}>Clear filters</Link>.</p>}

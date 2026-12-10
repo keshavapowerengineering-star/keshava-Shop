@@ -78,3 +78,18 @@ export async function cardPrices(company: Company | null, ids: string[]): Promis
   const [list, { products }] = await Promise.all([listPrices(own), getFullCatalog()]);
   return { ...out, ...lowestFor({ list, mine }, products.filter((p) => own.includes(p.id))) };
 }
+
+/** Public prices to put straight into a page (cards' lowest prices, a product's list prices), so they do not
+ *  wait for the browser's own request. Never throws: without them the page simply loads prices as before. */
+export async function pagePrices(cards: string[], full: string[] = []): Promise<{ initialLo: Lowest; initialList: PriceMap }> {
+  try {
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return { initialLo: {}, initialList: {} };
+    const [base, list] = await Promise.all([cards.length ? listLowest() : Promise.resolve({} as Lowest), full.length ? listPrices(full) : Promise.resolve({} as PriceMap)]);
+    const initialLo: Lowest = {};
+    for (const id of cards) if (base[id]) initialLo[id] = base[id];
+    return { initialLo, initialList: list };
+  } catch (e) {
+    console.error("Prices for the page could not be read:", (e as Error).message);
+    return { initialLo: {}, initialList: {} };
+  }
+}

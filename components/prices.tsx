@@ -6,7 +6,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { loadQuote, saveQuote, quoteKey } from "@/lib/quote-list";
 import { effective, lowest, withGst, type Effective, type PRow } from "@/lib/price-pick";
 
-type PriceState = "loading" | "unknown" | "anon" | "nocompany" | "pending" | "approved" | "suspended";   // unknown: the price check failed
+type PriceState = "loading" | "public" | "unknown" | "anon" | "nocompany" | "pending" | "approved" | "suspended";   // unknown: the price check failed
 type Map = Record<string, PRow[]>;
 type Lo = Record<string, Effective & { varies: boolean }>;
 type Ctx = { state: PriceState; list: Map; mine: Map; lo: Lo };
@@ -17,16 +17,23 @@ export const fmtINR = (n: number) => "₹" + n.toLocaleString("en-IN", { minimum
 /** Loads prices for the products on the page: public list prices, plus account prices for approved companies.
  *  `ids`: products whose every price is needed (the product page's own product); `cards`: products shown as cards,
  *  for which only the lowest price is fetched. */
-export function PriceProvider({ ids = [], cards = [], children }: { ids?: string[]; cards?: string[]; children: React.ReactNode }) {
-  const [v, setV] = useState<Ctx>({ state: "loading", list: {}, mine: {}, lo: {} });
+export function PriceProvider({ ids = [], cards = [], initialList, initialLo, children }: {
+  ids?: string[]; cards?: string[]; children: React.ReactNode;
+  /** Public list prices already put into the page by the server, so they show at once ("public" state);
+   *  the request below then adds what depends on the buyer (login state, account prices). */
+  initialList?: Map; initialLo?: Lo;
+}) {
+  const known = !!(initialList && Object.keys(initialList).length) || !!(initialLo && Object.keys(initialLo).length);
+  const [v, setV] = useState<Ctx>({ state: known ? "public" : "loading", list: initialList || {}, mine: {}, lo: initialLo || {} });
   const key = `ids=${encodeURIComponent(ids.join(","))}&lo=${encodeURIComponent(cards.join(","))}`;
   useEffect(() => {
     let live = true;
     fetch(`/api/prices?${key}`, { cache: "no-store" })
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-      .then((j) => live && setV({ state: j.state || "unknown", list: j.list || {}, mine: j.mine || {}, lo: j.lo || {} }))
-      // Do not assume "logged out" when the check fails: the cart itself then says what is needed.
-      .catch(() => live && setV({ state: "unknown", list: {}, mine: {}, lo: {} }));
+      .then((j) => live && setV({ state: j.state || "unknown", list: { ...initialList, ...j.list }, mine: j.mine || {}, lo: { ...initialLo, ...j.lo } }))
+      // Do not assume "logged out" when the check fails (the cart itself then says what is needed), and keep the public prices.
+      .catch(() => live && setV({ state: "unknown", list: initialList || {}, mine: {}, lo: initialLo || {} }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     return () => { live = false; };
   }, [key]);
   return <Ctx.Provider value={v}>{children}</Ctx.Provider>;
