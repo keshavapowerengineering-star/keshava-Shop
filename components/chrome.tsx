@@ -26,9 +26,11 @@ export function LoginButton() {
   return <Link className="login-btn" href="/login">Login / Register</Link>;
 }
 
-/** Categories drop-down button. */
-export function CategoriesMenu({ cats }: { cats: { id: string; name: string }[] }) {
+/** Categories drop-down: categories on the left; on a wide screen, the one pointed at shows its sub-categories. */
+export function CategoriesMenu({ cats }: { cats: { id: string; name: string; subs: { id: string; name: string }[] }[] }) {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(cats[0]?.id || "");
+  const cur = cats.find((c) => c.id === active);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const close = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
@@ -40,8 +42,14 @@ export function CategoriesMenu({ cats }: { cats: { id: string; name: string }[] 
     <div ref={ref}>
       <button type="button" className="cat-btn" aria-expanded={open} aria-controls="catmenu" onClick={() => setOpen(!open)}>{I.menu}<span>Categories</span></button>
       <nav id="catmenu" className="catmenu" hidden={!open} aria-label="Product categories">
-        {cats.map((c) => <Link key={c.id} href={`/${c.id}`} onClick={() => setOpen(false)}>{c.name}{I.chev}</Link>)}
-        <Link className="more" href="/#categories" onClick={() => setOpen(false)}>View all categories</Link>
+        <div className="cm-cats">
+          {cats.map((c) => <Link key={c.id} href={`/${c.id}`} className={c.id === active ? "on" : ""} onMouseEnter={() => setActive(c.id)} onFocus={() => setActive(c.id)} onClick={() => setOpen(false)}>{c.name}{I.chev}</Link>)}
+          <Link className="more" href="/#categories" onClick={() => setOpen(false)}>View all categories</Link>
+        </div>
+        {cur && <div className="cm-subs" aria-label={`${cur.name}: sub-categories`}>
+          <Link className="cm-all" href={`/${cur.id}`} onClick={() => setOpen(false)}>All {cur.name} →</Link>
+          {cur.subs.map((s) => <Link key={s.id} href={`/${cur.id}?sub=${s.id}`} onClick={() => setOpen(false)}>{s.name}</Link>)}
+        </div>}
       </nav>
     </div>
   );

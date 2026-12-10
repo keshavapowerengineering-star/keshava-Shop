@@ -313,3 +313,29 @@ img.photo{display:block;object-fit:contain;background:#fff}
 .tile .ti img.photo{width:118px;height:118px;border-radius:8px}
 .mini-ic img.photo{width:64px;height:64px}
 .ts{margin:4px 0 16px;min-height:65px}
+
+/* Category menu with sub-categories (December 2026 catalogue) */
+.catmenu{width:min(780px,94vw);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);padding:0}
+.catmenu .cm-cats{padding:8px 0;border-right:1px solid var(--line)}
+.catmenu .cm-cats a{padding:11px 22px;font-size:.95rem}
+.catmenu .cm-cats a.on{background:var(--blue-l);color:var(--blue)}
+.catmenu .cm-subs{padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:2px 14px}
+.catmenu .cm-subs a{padding:8px 8px;font-weight:400;font-size:.92rem;border-radius:4px}
+.catmenu .cm-subs .cm-all{grid-column:1/-1;font-weight:600;color:var(--blue);margin-bottom:4px}
+@media (max-width:760px){.catmenu{grid-template-columns:1fr}.catmenu .cm-subs{display:none}.catmenu .cm-cats{border-right:0}}
+
+/* Home: sub-categories grouped under their category */
+.cat-group{margin:0 0 30px}
+.cg-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cg-head h3{margin:0;font-size:1.2rem}.cg-head h3 a{color:var(--text);text-decoration:none}.cg-head h3 a:hover{color:var(--blue)}
+.cg-head p{margin:0;color:var(--muted);font-size:.9rem;flex:1 1 320px}
+.cg-head .cg-all{font-size:.92rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.cat-group .tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cat-group .tile{font-size:.92rem;padding:12px 10px 16px;gap:10px}
+@media (max-width:600px){.cat-group .tiles{grid-template-columns:repeat(2,1fr)}}
+
+/* Search: shortcuts to matching sub-categories */
+.subhits{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;font-weight:600}
+.subhits .chip{font-weight:400;padding:5px 12px;border:1px solid var(--line2);border-radius:999px;text-decoration:none;color:var(--blue);background:#fff}
+.subhits .chip:hover{border-color:var(--blue)}
+.cat-group .tile .ti{width:84px;height:84px}.cat-group .tile .ti svg{width:64px;height:64px}.cat-group .tile .ti img.photo{width:84px;height:84px}

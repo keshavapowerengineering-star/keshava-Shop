@@ -13,13 +13,32 @@ test("home page shows categories and the search box", async ({ page }) => {
 });
 
 test("category page lists products and filters by sub-category", async ({ page }) => {
-  await page.goto("/switchgear");
+  await page.goto("/circuit-protection");
   const cards = page.locator("article.pc");
   await expect(cards.first()).toBeVisible();
   const all = await cards.count();
-  await page.locator(".filters .opts a", { hasText: "MCCBs & ACBs" }).click();
-  await expect(page).toHaveURL(/sub=mccb-acb/);
+  await page.locator(".filters .opts a", { hasText: "MCCBs & accessories" }).click();
+  await expect(page).toHaveURL(/sub=mccb/);
   expect(await cards.count()).toBeLessThan(all);
+  await expect(cards.first()).toContainText("Moulded case circuit breaker");   // the any-brand product leads
+});
+
+test("old category addresses redirect to the new structure", async ({ page }) => {
+  await page.goto("/switchgear?sub=mccb-acb");
+  await expect(page).toHaveURL(/\/circuit-protection\?sub=mccb$/);
+  await page.goto("/switchgear?sub=starters");
+  await expect(page).toHaveURL(/\/motor-control\?sub=starters$/);
+  await page.goto("/switchgear");
+  await expect(page).toHaveURL(/\/circuit-protection$/);
+  await page.goto("/cables?sub=wires");
+  await expect(page).toHaveURL(/\/cables\?sub=house-wires$/);
+});
+
+test("search understands trade words and offers matching sub-categories", async ({ page }) => {
+  await page.goto("/search?q=elcb");
+  await expect(page.locator("article.pc h3 a").first()).toContainText(/RCCB|residual/i);
+  await page.goto("/search?q=surge protection");
+  await expect(page.locator(".subhits .chip", { hasText: "Surge protection" })).toBeVisible();
 });
 
 test("search finds a product by a brand catalogue number and opens it filtered", async ({ page }) => {

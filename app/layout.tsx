@@ -16,8 +16,12 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 const M = SELLER.mainSite;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  let cats: { id: string; name: string }[] = [];
-  try { cats = (await getCatalog()).categories; } catch { /* render the chrome anyway */ }
+  let cats: { id: string; name: string; subs: { id: string; name: string }[] }[] = [];
+  try {
+    const { categories, subcategories, products } = await getCatalog();
+    const used = new Set(products.map((p) => p.subcategory_id));
+    cats = categories.map((c) => ({ id: c.id, name: c.name, subs: subcategories.filter((s) => s.category_id === c.id && used.has(s.id)).map((s) => ({ id: s.id, name: s.name })) }));
+  } catch { /* render the chrome anyway */ }
   const email = siteEmail();
   return (
     <html lang="en">

@@ -1,3 +1,4 @@
+import type { Product } from "../lib/types";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
@@ -137,4 +138,15 @@ test("every admin page and admin action checks for staff itself (a page can be f
     const check = a.indexOf("requireStaff()"), data = a.search(/adminClient\(/);
     assert.ok(check > 0 && (data < 0 || check < data), `action ${a.slice(0, a.indexOf("("))}: requireStaff() must come first`);
   }
+});
+
+test("search: trade words, plurals and the any-brand product first", async () => {
+  const { searchProducts } = await import("../lib/search");
+  const P = (id: string, name: string, extra: Partial<Product> = {}) => ({ id, name, short: "", unit: "nos", options: [], brands: [], specs: [], category_id: "c", subcategory_id: "s", ...extra }) as unknown as Product;
+  const ps = [P("bms-cable", "BMS cable", { options: ["4 sq mm"] }), P("frls-wire", "FR / FRLS house wire", { options: ["4 sq mm, FR, 90 m coil"] }),
+    P("rccb", "Residual current circuit breaker (RCCB)"), P("abb-rccb", "ABB RCCBs and RCBOs", { brands: ["ABB"] }), P("olr", "Thermal overload relay")];
+  assert.deepEqual(searchProducts(ps, "4 sq mm wire").map((p) => p.id).slice(0, 1), ["frls-wire"]);
+  assert.deepEqual(searchProducts(ps, "elcb").map((p) => p.id), ["rccb", "abb-rccb"]);
+  assert.deepEqual(searchProducts(ps, "olr").map((p) => p.id), ["olr"]);
+  assert.deepEqual(searchProducts(ps, "rccbs").map((p) => p.id), ["rccb", "abb-rccb"]);
 });

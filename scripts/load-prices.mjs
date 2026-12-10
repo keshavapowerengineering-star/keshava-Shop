@@ -21,7 +21,13 @@ const say = (s) => process.stdout.write(s);
 { const { error } = await db.from("products").select("option_info").limit(1);
   if (error) fail("Checking migration 0003 (run supabase/migrations/0003_catalogue_numbers.sql in the SQL editor first)", error); }
 
-say(`Loading ${file}\n  sub-categories… `);
+say(`Loading ${file}\n`);
+if (data.categories?.length) {
+  say("  categories… ");
+  const { error } = await db.from("categories").upsert(data.categories, { onConflict: "id" }); if (error) fail("Categories", error);
+  say(`${data.categories.length}\n`);
+}
+say("  sub-categories… ");
 { const { error } = await db.from("subcategories").upsert(data.subcategories, { onConflict: "id" }); if (error) fail("Sub-categories", error); }
 say(`${data.subcategories.length}\n  products… `);
 for (const part of chunks(data.products, 4)) {

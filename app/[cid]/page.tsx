@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { OLD_CATEGORY, OLD_SUB } from "@/lib/catalogue-redirects";
 import type { Metadata } from "next";
 import { getCatalog } from "@/lib/catalog";
 import { ProductCard } from "@/components/product-card";
@@ -27,10 +28,19 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const { cid } = await params;
   const sp = await searchParams;
   const { categories, subcategories, products } = await getCatalog();
+  // old addresses (before the December 2026 reorganisation) go to where their products are now
+  const wantSub = sp.sub ? OLD_SUB[sp.sub] || sp.sub : undefined;
+  const subHome = wantSub ? subcategories.find((s) => s.id === wantSub) : undefined;
+  const newCid = subHome?.category_id || OLD_CATEGORY[cid] || cid;
+  if (newCid !== cid || wantSub !== sp.sub) {
+    if (!categories.some((x) => x.id === newCid)) notFound();
+    const u = new URLSearchParams(Object.entries({ ...sp, sub: subHome ? wantSub : undefined }).filter(([, v]) => v) as [string, string][]).toString();
+    permanentRedirect(`/${newCid}${u ? "?" + u : ""}`);
+  }
   const c = categories.find((x) => x.id === cid);
   if (!c) notFound();
-  const subs = subcategories.filter((s) => s.category_id === c.id);
   const all = products.filter((p) => p.category_id === c.id);
+  const subs = subcategories.filter((s) => s.category_id === c.id && all.some((p) => p.subcategory_id === s.id));   // empty ones hidden
   const sub = subs.find((s) => s.id === sp.sub);
   const units = Array.from(new Set(all.map((p) => p.unit)));
   const brands = Array.from(new Set(all.flatMap((p) => p.brands || []))).sort((a, b) => a.localeCompare(b));

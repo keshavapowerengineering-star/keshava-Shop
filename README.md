@@ -108,6 +108,15 @@ Admin → Products before issuing real invoices. The invoice button refuses line
 When Cashfree KYC is approved: switch Cashfree to Production, then in Netlify set `CASHFREE_ENV=production` and enter the **production**
 App ID and secret yourself, add the production webhook, and redeploy. The admin header shows “Cashfree: TEST mode” or “LIVE”.
 
+### Catalogue structure (December 2026)
+10 categories and 47 sub-categories, organised by what a buyer looks for: Circuit breakers & protection, Motor control &
+automation, Cables & wires, Cable accessories & management, Switches, sockets & door entry, Metering & power quality,
+Industrial lighting, Motors, gearboxes & pumps, Fire-fighting, and Earthing, safety & tools. Each sub-category lists the
+any-brand product first, then the ABB, Legrand and Siemens ranges, then accessories. The structure lives in
+`scripts/taxonomy.py`; after changing it run `python3 -I scripts/make_structure_sql.py` and the generators. A database
+loaded earlier moves over with `supabase/migrations/0006_catalogue_structure.sql`, then `npm run load:prices` once.
+Product addresses (/p/…) are unchanged; old category links (/switchgear, ?sub=mcb-db and so on) redirect.
+
 ### Supabase on your own computer (free, works offline)
 Needs Docker Desktop running. In the project folder: `npx supabase start` (the first start downloads about 2 GB). It
 builds the whole database from `supabase/migrations`, then loads the products and every price list (`supabase/config.jsonc`

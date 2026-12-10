@@ -2568,6 +2568,14 @@ abb-mpcb,ABB manual motor starters (MS / MO),1SAM360000R1011,ABB,15040.00,15040.
 abb-mpcb,ABB manual motor starters (MS / MO),1SAM360000R1013,ABB,16760.00,16760.00,0,9.0 20 100 MO132-20 n,
 abb-mpcb,ABB manual motor starters (MS / MO),1SAM360000R1014,ABB,17330.00,17330.00,0,12.5 25 50 MO132-25 n,
 abb-mpcb,ABB manual motor starters (MS / MO),1SAM360000R1015,ABB,30600.00,30600.00,0,15.5 32 50 MO132-32 n,
+abb-mpcb,ABB manual motor starters (MS / MO),1SAM461000R1011,ABB,29470.00,29470.00,0,16 100 MO165-16,
+abb-mpcb,ABB manual motor starters (MS / MO),1SAM461000R1012,ABB,30950.00,30950.00,0,20 100 MO165-20,
+abb-mpcb,ABB manual motor starters (MS / MO),1SAM461000R1014,ABB,31460.00,31460.00,0,32 100 MO165-32 n,
+abb-mpcb,ABB manual motor starters (MS / MO),1SAM461000R1015,ABB,31820.00,31820.00,0,42 50 MO165-42,
+abb-mpcb,ABB manual motor starters (MS / MO),1SAM461000R1016,ABB,37970.00,37970.00,0,54 50 MO165-54 n,
+abb-mpcb,ABB manual motor starters (MS / MO),1SAM461000R1017,ABB,39430.00,39430.00,0,65 50 MO165-65,
+abb-mpcb,ABB manual motor starters (MS / MO),1SAM461000R1018,ABB,45550.00,45550.00,0,73 30 MO165-73,
+abb-mpcb,ABB manual motor starters (MS / MO),1SAM461000R1019,ABB,47880.00,47880.00,0,80 30 MO165-80,
 abb-mpcb,ABB manual motor starters (MS / MO),1SAM340000R1001,ABB,11420.00,11420.00,0,0.10 ... 0.16 100 MS132-0.16T,
 abb-mpcb,ABB manual motor starters (MS / MO),1SAM340000R1002,ABB,11420.00,11420.00,0,0.16 ... 0.25 100 MS132-0.25T,
 abb-mpcb,ABB manual motor starters (MS / MO),1SAM340000R1003,ABB,11420.00,11420.00,0,0.25 ... 0.40 100 MS132-0.4T,
@@ -2590,185 +2598,6 @@ abb-mpcb,ABB manual motor starters (MS / MO),1SAM101923R0002,ABB,410.00,410.00,0
 abb-mpcb,ABB manual motor starters (MS / MO),1SAM101923R0012,ABB,410.00,410.00,0,MSMNO5,
 abb-mpcb,ABB manual motor starters (MS / MO),1SAM201920R1000,ABB,500.00,500.00,0,MSH-AR Shaft alignment ring MSH-AR,
 abb-mpcb,ABB manual motor starters (MS / MO),1SAM201909R1021,ABB,1960.00,1960.00,0,"MS116, MS132 MSAH1-Shaft supporter MSAH1",
-abb-other,ABB electrification: other items,1SAM461000R1011,ABB,29470.00,29470.00,0,16 100 MO165-16,
-abb-other,ABB electrification: other items,1SAM461000R1012,ABB,30950.00,30950.00,0,20 100 MO165-20,
-abb-other,ABB electrification: other items,1SAM461000R1014,ABB,31460.00,31460.00,0,32 100 MO165-32 n,
-abb-other,ABB electrification: other items,1SAM461000R1015,ABB,31820.00,31820.00,0,42 50 MO165-42,
-abb-other,ABB electrification: other items,1SAM461000R1016,ABB,37970.00,37970.00,0,54 50 MO165-54 n,
-abb-other,ABB electrification: other items,1SAM461000R1017,ABB,39430.00,39430.00,0,65 50 MO165-65,
-abb-other,ABB electrification: other items,1SAM461000R1018,ABB,45550.00,45550.00,0,73 30 MO165-73,
-abb-other,ABB electrification: other items,1SAM461000R1019,ABB,47880.00,47880.00,0,80 30 MO165-80,
-abb-other,ABB electrification: other items,1SFA898203R7000,ABB,,,0,15 30 PSTX30-690-70,
-abb-other,ABB electrification: other items,1SFA898204R7000,ABB,,,0,18.5 37 PSTX37-690-70,
-abb-other,ABB electrification: other items,1SFA898205R7000,ABB,,,0,22 45 PSTX45-690-70,
-abb-other,ABB electrification: other items,1SFA898206R7000,ABB,,,0,30 60 PSTX60-690-70,
-abb-other,ABB electrification: other items,1SFA898207R7000,ABB,,,0,37 72 PSTX72-690-70,
-abb-other,ABB electrification: other items,1SFA898208R7000,ABB,,,0,45 85 PSTX85-690-70,
-abb-other,ABB electrification: other items,1SFA898209R7000,ABB,,,0,55 106 PSTX105-690-70,
-abb-other,ABB electrification: other items,1SFA898210R7000,ABB,,,0,75 143 PSTX142-690-70,
-abb-other,ABB electrification: other items,1SFA898211R7000,ABB,,,0,90 171 PSTX170-690-70,
-abb-other,ABB electrification: other items,1SFA898212R7000,ABB,,,0,110 210 PSTX210-690-70,
-abb-other,ABB electrification: other items,1SFA898213R7000,ABB,,,0,132 250 PSTX250-690-70,
-abb-other,ABB electrification: other items,1SFA898214R7000,ABB,,,0,160 300 PSTX300-690-70,
-abb-other,ABB electrification: other items,1SFA898215R7000,ABB,,,0,200 370 PSTX370-690-70,
-abb-other,ABB electrification: other items,1SFA898216R7000,ABB,,,0,250 470 PSTX470-690-70,
-abb-other,ABB electrification: other items,1SFA898217R7000,ABB,,,0,315 570 PSTX570-690-70,
-abb-other,ABB electrification: other items,1SFA898218R7000,ABB,,,0,400 720 PSTX720-690-70,
-abb-other,ABB electrification: other items,1SFA898219R7000,ABB,,,0,450 840 PSTX840-690-70,
-abb-other,ABB electrification: other items,1SFA898220R7000,ABB,,,0,560 1050 PSTX1050-690-70,
-abb-other,ABB electrification: other items,1SFA898221R7000,ABB,,,0,710 1250 PSTX1250-690-70,
-abb-other,ABB electrification: other items,1SFA899300R1001,ABB,,,0,Profibus AB-PROFIBUS-1,
-abb-other,ABB electrification: other items,1SFA899300R1002,ABB,,,0,Profinet (2-port) Devicenet AB-DEVICENET-1,
-abb-other,ABB electrification: other items,1SFA899300R1003,ABB,,,0,Modbus-RTU AB-MODBUS-RTU-1,
-abb-other,ABB electrification: other items,1SFA899300R1005,ABB,,,0,EtherNet/IP (1-port) AB-ETHERNET-IP-1,
-abb-other,ABB electrification: other items,1SFA899300R1006,ABB,,,0,EtherNet/IP (2-port) AB-ETHERNET-IP-2,
-abb-other,ABB electrification: other items,1SFA899300R1007,ABB,,,0,EtherNet/IP (1-port) Modbus TCP (1-port) AB-MODBUS-TCP-1,
-abb-other,ABB electrification: other items,1SFA899300R1008,ABB,,,0,Modbus TCP (2-port) AB-MODBUS-TCP-2,
-abb-other,ABB electrification: other items,1SFA899300R1010,ABB,,,0,Profinet (2-port) AB-PROFINET-2,
-abb-other,ABB electrification: other items,1SVR750740R0110,ABB,61510.00,61510.00,0,CM-TCN.011S,
-abb-other,ABB electrification: other items,1SVR760740R0110,ABB,62360.00,62360.00,0,CM-TCN.011P,
-abb-other,ABB electrification: other items,1SVR750740R0120,ABB,67590.00,67590.00,0,CM-TCN.012S,
-abb-other,ABB electrification: other items,1SVR760740R0120,ABB,68560.00,68560.00,0,CM-TCN.012P,
-abb-other,ABB electrification: other items,1SVR730740R0110,ABB,52180.00,52180.00,0,CM-TCS.011S,
-abb-other,ABB electrification: other items,1SVR740740R0110,ABB,53040.00,53040.00,0,CM-TCS.011P,
-abb-other,ABB electrification: other items,9AKK107991A8329,ABB,,,0,4 ELECTRICAL INSTALLATION SOLUTION S FOR BUILDINGS,
-abb-other,ABB electrification: other items,1SYS272012R0984,ABB,2390.00,2390.00,0,0.5 SB202 M-C0.5 6,
-abb-other,ABB electrification: other items,1SYS272012R0014,ABB,2390.00,2390.00,0,1 SB202 M-C1 6,
-abb-other,ABB electrification: other items,1SYS272012R0974,ABB,2390.00,2390.00,0,1.6 SB202 M-C1.6 6,
-abb-other,ABB electrification: other items,1SYS272012R0024,ABB,2190.00,2190.00,0,2 SB202 M-C2 6,
-abb-other,ABB electrification: other items,1SYS272012R0034,ABB,2190.00,2190.00,0,3 SB202 M-C3 6,
-abb-other,ABB electrification: other items,1SYS272012R0044,ABB,2190.00,2190.00,0,4 SB202 M-C4 6,
-abb-other,ABB electrification: other items,1SYS272012R0064,ABB,1540.00,1540.00,0,SB202 M C 16 6 SB202 M-C6 n 6,
-abb-other,ABB electrification: other items,1SYS272012R0104,ABB,1540.00,1540.00,0,2P 10 SB202 M-C10 n 6,
-abb-other,ABB electrification: other items,1SYS272012R0164,ABB,1540.00,1540.00,0,16 SB202 M-C16 n 6,
-abb-other,ABB electrification: other items,1SYS272012R0204,ABB,1540.00,1540.00,0,20 SB202 M-C20 n 6,
-abb-other,ABB electrification: other items,1SYS272012R0254,ABB,1540.00,1540.00,0,25 SB202 M-C25 n 6,
-abb-other,ABB electrification: other items,1SYS272012R0324,ABB,1540.00,1540.00,0,32 SB202 M-C32 n 6,
-abb-other,ABB electrification: other items,1SYS272012R0404,ABB,2470.00,2470.00,0,40 SB202 M-C40 n 6,
-abb-other,ABB electrification: other items,1SYS272012R0504,ABB,2470.00,2470.00,0,50 SB202 M-C50 n 6,
-abb-other,ABB electrification: other items,1SYS272012R0634,ABB,2470.00,2470.00,0,63 SB202 M-C63 n 6,
-abb-other,ABB electrification: other items,1SYS273012R0984,ABB,3680.00,3680.00,0,0.5 SB203 M-C0.5 4,
-abb-other,ABB electrification: other items,1SYS273012R0014,ABB,3680.00,3680.00,0,1 SB203 M-C1 4,
-abb-other,ABB electrification: other items,1SYS273012R0974,ABB,3680.00,3680.00,0,1.6 SB203 M-C1.6 4,
-abb-other,ABB electrification: other items,1SYS273012R0024,ABB,3370.00,3370.00,0,2 SB203 M-C2 4,
-abb-other,ABB electrification: other items,1SYS273012R0034,ABB,3370.00,3370.00,0,3 SB203 M-C3 4,
-abb-other,ABB electrification: other items,1SYS273012R0044,ABB,3370.00,3370.00,0,4 SB203 M-C4 4,
-abb-other,ABB electrification: other items,1SYS273012R0064,ABB,2530.00,2530.00,0,SB203 M C 16 6 SB203 M-C6 n 4,
-abb-other,ABB electrification: other items,1SYS273012R0104,ABB,2530.00,2530.00,0,3P 10 SB203 M-C10 n 4,
-abb-other,ABB electrification: other items,1SYS273012R0164,ABB,2530.00,2530.00,0,16 SB203 M-C16 n 4,
-abb-other,ABB electrification: other items,1SYS273012R0204,ABB,2530.00,2530.00,0,20 SB203 M-C20 n 4,
-abb-other,ABB electrification: other items,1SYS273012R0254,ABB,2530.00,2530.00,0,25 SB203 M-C25 n 4,
-abb-other,ABB electrification: other items,1SYS273012R0324,ABB,2530.00,2530.00,0,32 SB203 M-C32 n 4,
-abb-other,ABB electrification: other items,1SYS273012R0404,ABB,3880.00,3880.00,0,40 SB203 M-C40 n 4,
-abb-other,ABB electrification: other items,1SYS273012R0504,ABB,3880.00,3880.00,0,50 SB203 M-C50 n 4,
-abb-other,ABB electrification: other items,1SYS273012R0634,ABB,3880.00,3880.00,0,63 SB203 M-C63 n 4,
-abb-other,ABB electrification: other items,1SYS273112R0984,ABB,5440.00,5440.00,0,0.5 SB203 M-C0.5 NA 3,
-abb-other,ABB electrification: other items,1SYS273112R0014,ABB,5440.00,5440.00,0,1 SB203 M-C1 NA 3,
-abb-other,ABB electrification: other items,1SYS273112R0974,ABB,5440.00,5440.00,0,1.6 SB203 M-C1.6 NA 3,
-abb-other,ABB electrification: other items,1SYS273112R0024,ABB,4800.00,4800.00,0,2 SB203 M-C2 NA 3,
-abb-other,ABB electrification: other items,1SYS273112R0034,ABB,4800.00,4800.00,0,3 SB203 M-C3 NA 3,
-abb-other,ABB electrification: other items,1SYS273112R0044,ABB,4800.00,4800.00,0,4 SB203 M-C4 NA 3,
-abb-other,ABB electrification: other items,1SYS273112R0064,ABB,3450.00,3450.00,0,6 SB203 M-C6 NA n 3,
-abb-other,ABB electrification: other items,1SYS273112R0104,ABB,3450.00,3450.00,0,3P+N 10 SB203 M-C10 NA n 3,
-abb-other,ABB electrification: other items,1SYS273112R0164,ABB,3450.00,3450.00,0,16 SB203 M-C16 NA n 3,
-abb-other,ABB electrification: other items,1SYS273112R0204,ABB,3450.00,3450.00,0,20 SB203 M-C20 NA n 3,
-abb-other,ABB electrification: other items,1SYS273112R0254,ABB,3450.00,3450.00,0,25 SB203 M-C25 NA n 3,
-abb-other,ABB electrification: other items,1SYS273112R0324,ABB,3450.00,3450.00,0,32 SB203 M-C32 NA n 3,
-abb-other,ABB electrification: other items,1SYS273112R0404,ABB,4860.00,4860.00,0,40 SB203 M-C40 NA n 3,
-abb-other,ABB electrification: other items,1SYS273112R0504,ABB,4860.00,4860.00,0,50 SB203 M-C50 NA n 3,
-abb-other,ABB electrification: other items,1SYS273112R0634,ABB,4860.00,4860.00,0,63 SB203 M-C63 NA n 3,
-abb-other,ABB electrification: other items,1SYS274012R0984,ABB,5160.00,5160.00,0,0.5 SB204 M-C0.5 3,
-abb-other,ABB electrification: other items,1SYS274012R0014,ABB,5160.00,5160.00,0,1 SB204 M-C1 3,
-abb-other,ABB electrification: other items,1SYS274012R0974,ABB,5160.00,5160.00,0,1.6 SB204 M-C1.6 3,
-abb-other,ABB electrification: other items,1SYS274012R0024,ABB,4540.00,4540.00,0,2 SB204 M-C2 3,
-abb-other,ABB electrification: other items,1SYS274012R0034,ABB,4540.00,4540.00,0,3 SB204 M-C3 3,
-abb-other,ABB electrification: other items,1SYS274012R0044,ABB,4540.00,4540.00,0,4 SB204 M-C4 3,
-abb-other,ABB electrification: other items,1SYS274012R0064,ABB,3250.00,3250.00,0,6 SB204 M-C6 n 3,
-abb-other,ABB electrification: other items,1SYS274012R0104,ABB,3250.00,3250.00,0,4P 10 SB204 M-C10 n 3,
-abb-other,ABB electrification: other items,1SYS274012R0164,ABB,3250.00,3250.00,0,16 SB204 M-C16 n 3,
-abb-other,ABB electrification: other items,1SYS274012R0204,ABB,3250.00,3250.00,0,20 SB204 M-C20 n 3,
-abb-other,ABB electrification: other items,1SYS274012R0254,ABB,3250.00,3250.00,0,25 SB204 M-C25 n 3,
-abb-other,ABB electrification: other items,1SYS274012R0324,ABB,3250.00,3250.00,0,32 SB204 M-C32 n 3,
-abb-other,ABB electrification: other items,1SYS274012R0404,ABB,4980.00,4980.00,0,40 SB204 M-C40 n 3,
-abb-other,ABB electrification: other items,1SYS274012R0504,ABB,4980.00,4980.00,0,50 SB204 M-C50 n 3,
-abb-other,ABB electrification: other items,1SYS274012R0634,ABB,4980.00,4980.00,0,63 SB204 M-C63 n 3,
-abb-other,ABB electrification: other items,1SYS273012R0981,ABB,4370.00,4370.00,0,0.5 SB203 M-D0.5 4,
-abb-other,ABB electrification: other items,1SYS273012R0011,ABB,4370.00,4370.00,0,1 SB203 M-D1 4,
-abb-other,ABB electrification: other items,1SYS273012R0971,ABB,4370.00,4370.00,0,1.6 SB203 M-D1.6 4,
-abb-other,ABB electrification: other items,1SYS273012R0021,ABB,3830.00,3830.00,0,2 SB203 M-D2 4,
-abb-other,ABB electrification: other items,1SYS273012R0031,ABB,3830.00,3830.00,0,3 SB203 M-D3 4,
-abb-other,ABB electrification: other items,1SYS273012R0041,ABB,3830.00,3830.00,0,4 SB203 M-D4 4,
-abb-other,ABB electrification: other items,1SYS273012R0061,ABB,2890.00,2890.00,0,6 SB203 M-D6 4,
-abb-other,ABB electrification: other items,1SYS273012R0101,ABB,2890.00,2890.00,0,SB203 M D 16 3P 10 SB203 M-D10 4,
-abb-other,ABB electrification: other items,1SYS273012R0161,ABB,2890.00,2890.00,0,16 SB203 M-D16 4,
-abb-other,ABB electrification: other items,1SYS273012R0201,ABB,2890.00,2890.00,0,20 SB203 M-D20 4,
-abb-other,ABB electrification: other items,1SYS273012R0251,ABB,2890.00,2890.00,0,25 SB203 M-D25 4,
-abb-other,ABB electrification: other items,1SYS273012R0321,ABB,2890.00,2890.00,0,32 SB203 M-D32 4,
-abb-other,ABB electrification: other items,1SYS273012R0401,ABB,4570.00,4570.00,0,40 SB203 M-D40 4,
-abb-other,ABB electrification: other items,1SYS273012R0501,ABB,4570.00,4570.00,0,50 SB203 M-D50 4,
-abb-other,ABB electrification: other items,1SYS273012R0631,ABB,4570.00,4570.00,0,63 SB203 M-D63 4,
-abb-other,ABB electrification: other items,1SYS274012R0981,ABB,4810.00,4810.00,0,0.5 SB204 M-D0.5 3,
-abb-other,ABB electrification: other items,1SYS274012R0011,ABB,4810.00,4810.00,0,1 SB204 M-D1 3,
-abb-other,ABB electrification: other items,1SYS274012R0971,ABB,4810.00,4810.00,0,1.6 SB204 M-D1.6 3,
-abb-other,ABB electrification: other items,1SYS274012R0021,ABB,5050.00,5050.00,0,2 SB204 M-D2 3,
-abb-other,ABB electrification: other items,1SYS274012R0031,ABB,5050.00,5050.00,0,3 SB204 M-D3 3,
-abb-other,ABB electrification: other items,1SYS274012R0041,ABB,5050.00,5050.00,0,4 SB204 M-D4 3,
-abb-other,ABB electrification: other items,1SYS274012R0061,ABB,4020.00,4020.00,0,6 SB204 M-D6 3,
-abb-other,ABB electrification: other items,1SYS274012R0101,ABB,4020.00,4020.00,0,SB204 M D 16 4P 10 SB204 M-D10 3,
-abb-other,ABB electrification: other items,1SYS274012R0161,ABB,4020.00,4020.00,0,16 SB204 M-D16 3,
-abb-other,ABB electrification: other items,1SYS274012R0201,ABB,4020.00,4020.00,0,20 SB204 M-D20 3,
-abb-other,ABB electrification: other items,1SYS274012R0251,ABB,4020.00,4020.00,0,25 SB204 M-D25 3,
-abb-other,ABB electrification: other items,1SYS274012R0321,ABB,4020.00,4020.00,0,32 SB204 M-D32 3,
-abb-other,ABB electrification: other items,1SYS274012R0401,ABB,5280.00,5280.00,0,40 SB204 M-D40 3,
-abb-other,ABB electrification: other items,1SYS274012R0501,ABB,5280.00,5280.00,0,50 SB204 M-D50 3,
-abb-other,ABB electrification: other items,1SYS274012R0631,ABB,5280.00,5280.00,0,63 SB204 M-D63 3,
-abb-other,ABB electrification: other items,1SYS423001D0101,ABB,,,0,,
-abb-other,ABB electrification: other items,2CCG000242R0001,ABB,,,0,0.329 1 0.329 1,
-abb-other,ABB electrification: other items,2CCG000245R0001,ABB,,,0,Control Digital Unit Input Module 508135 SCU200 DM11,
-abb-other,ABB electrification: other items,2CCG001158R0001,ABB,,,0,0.075 1 0.101 1,
-abb-other,ABB electrification: other items,2CCG000246R0001,ABB,,,0,Digital Output Module 508142 DM00 0.085 1,
-abb-other,ABB electrification: other items,2CCG001157R0001,ABB,,,0,Control Unit with wireless interface SCU200-W 0.105 1,
-abb-other,ABB electrification: other items,2CCG000243R0001,ABB,,,0,Flat cable 5m 508111 INS105 0.046 1,
-abb-other,ABB electrification: other items,2CCG000244R0001,ABB,,,0,Sensors Connector set (35pcs) 508128 INS135 0.024 35,
-abb-other,ABB electrification: other items,2CCA880225R0001,ABB,,,0,80 A CMS-120LA 0.012 1,
-abb-other,ABB electrification: other items,2CCA880226R0001,ABB,,,0,40 A CMS-121LA 0.012 1,
-abb-other,ABB electrification: other items,2CCA880227R0001,ABB,,,0,20 A CMS-122LA 0.012 1,
-abb-other,ABB electrification: other items,2CCA880220R0001,ABB,,,0,80 A CMS-120CA 0.011 1,
-abb-other,ABB electrification: other items,2CCA880221R0001,ABB,,,0,40 A CMS-121CA 0.011 1,
-abb-other,ABB electrification: other items,2CCA880222R0001,ABB,,,0,20 A CMS-122CA 0.011 1,
-abb-other,ABB electrification: other items,2CCA880100R0001,ABB,,,0,80 A CMS-100PS 0.012 1,
-abb-other,ABB electrification: other items,2CCA880101R0001,ABB,,,0,40 A CMS-101PS 0.012 1,
-abb-other,ABB electrification: other items,2CCA880102R0001,ABB,,,0,20 A CMS-102PS 0.012 1,
-abb-other,ABB electrification: other items,2CCA880107R0001,ABB,,,0,80 A CMS-100CA 0.011 1,
-abb-other,ABB electrification: other items,2CCA880108R0001,ABB,,,0,40 A CMS-101CA 0.011 1,
-abb-other,ABB electrification: other items,2CCA880109R0001,ABB,,,0,20 A CMS-102CA 0.011 1,
-abb-other,ABB electrification: other items,2CCA880117R0001,ABB,,,0,160 A CMS-200CA 0.026 1,
-abb-other,ABB electrification: other items,2CCA880118R0001,ABB,,,0,80 A CMS-201CA 0.026 1,
-abb-other,ABB electrification: other items,2CCA880119R0001,ABB,,,0,40 A CMS-202CA 0.026 1,
-abb-other,ABB electrification: other items,2CCG001491R0001,ABB,,,0,Flat cable 2m INS102 0.017 1,
-abb-other,ABB electrification: other items,2CCG001493R0001,ABB,,,0,Flat cable 10m INS110 0.09 1,
-abb-other,ABB electrification: other items,2CCG001494R0001,ABB,,,0,Flat cable 30m INS130 0.27 1,
-abb-other,ABB electrification: other items,2CCG001160R0001,ABB,,,0,Power Supply Module* - 15W INS-PS-1 0.077 1,
-abb-other,ABB electrification: other items,2CCG001213R0001,ABB,,,0,Smart Signal/Auxiliary Contact INS-S/H 0.028 1,
-abb-other,ABB electrification: other items,2CMA268075R1000,ABB,,,0,Tap-off Box Module* INS-TB 0.045 1,
-abb-other,ABB electrification: other items,2CCG000247R0001,ABB,,,0,Digital Input and Output Module DM10 0.08 1,
-abb-other,ABB electrification: other items,1SYP121502C0016,ABB,,,0,IP- 2MOD Metal Enclosure/1.6mm 2P enclosure 2,
-abb-other,ABB electrification: other items,1SYP121504C0016,ABB,,,0,IP- 4MOD Metal Enclosure/1.6mm 4P enclosure 4,
-abb-other,ABB electrification: other items,1SYP121506C0016,ABB,,,0,IP- 6MOD Metal Enclosure/1.6mm 6P enclosure 6 request,
-abb-other,ABB electrification: other items,1SYP121508C0016,ABB,,,0,IP- 8MOD Metal Enclosure/1.6mm 8P enclosure 8,
-abb-other,ABB electrification: other items,1SYP111520C0016,ABB,,,0,IP- 20A SP 2Pin P&S Enclosure/1.6mm 1 1,
-abb-other,ABB electrification: other items,1SYP111522C0016,ABB,,,0,IP- 20A DP 2Pin P&S Enclosure/1.6mm 1 2,
-abb-other,ABB electrification: other items,1SYP111530C0016,ABB,,,0,IP- 30A TP 3Pin P&S Enclosure/1.6mm 1 3,
-abb-other,ABB electrification: other items,1SYN869004R0103,ABB,2210.00,2210.00,0,SVFL 13M/CEB For all SVFL 13Mod DBs,
-abb-other,ABB electrification: other items,1SYN869004R0104,ABB,2690.00,2690.00,0,SVFL 14M/CEB For all SVFL 14Mod DBs,
-abb-other,ABB electrification: other items,1SYN880456R0014,ABB,,,0,"Easy and intuitive installation system, providing maximum values in performance, comfort and",
-abb-other,ABB electrification: other items,2CLA227190N1001,ABB,,,0,1-gang 2 modules N2271.9 20,
-abb-other,ABB electrification: other items,1SYK100001A1557,ABB,2677.00,2677.00,0,ITM1USBC BL 2A 1M USB charger 1 M 10/200 ..,
-abb-other,ABB electrification: other items,1SYK100001A1554,ABB,3053.00,3053.00,0,ITM1HDMI BL HDMI Port 2.0 1 M 5/100,
-abb-other,ABB electrification: other items,1SYK100001A1548,ABB,1485.00,1485.00,0,ITM1D400 BL Dimmer 400W 1 M 20/400,
-abb-other,ABB electrification: other items,1SYK100001A1549,ABB,1880.00,1880.00,0,ITM2D1000 BL Dimmer 1000W 2 M 20/400,
-abb-other,ABB electrification: other items,1SYK100001A1572,ABB,,,0,Electrification products price list 361,
-abb-other,ABB electrification: other items,1SYK100001A1575,ABB,1012.00,1012.00,0,.. 474,
 abb-overload-relays,ABB thermal and electronic overload relays,1SAZ211201R2005,ABB,3670.00,3670.00,0,0.1 ... 0.16 TA25DU 0.16M n,
 abb-overload-relays,ABB thermal and electronic overload relays,1SAZ211201R2009,ABB,3670.00,3670.00,0,0.16 ... 0.25 TA25DU 0.25M n,
 abb-overload-relays,ABB thermal and electronic overload relays,1SAZ211201R2013,ABB,3670.00,3670.00,0,0.25 ... 0.4 TA25DU 0.4M n,
@@ -2988,6 +2817,40 @@ abb-softstarters,ABB soft starters,1SFA898118R7000,ABB,,,0,400 720 PSTX720-600-7
 abb-softstarters,ABB soft starters,1SFA898119R7000,ABB,,,0,450 840 PSTX840-600-70,
 abb-softstarters,ABB soft starters,1SFA898120R7000,ABB,,,0,560 1050 PSTX1050-600-70,
 abb-softstarters,ABB soft starters,1SFA898121R7000,ABB,,,0,710 1250 PSTX1250-600-70,
+abb-softstarters,ABB soft starters,1SFA898203R7000,ABB,,,0,15 30 PSTX30-690-70,
+abb-softstarters,ABB soft starters,1SFA898204R7000,ABB,,,0,18.5 37 PSTX37-690-70,
+abb-softstarters,ABB soft starters,1SFA898205R7000,ABB,,,0,22 45 PSTX45-690-70,
+abb-softstarters,ABB soft starters,1SFA898206R7000,ABB,,,0,30 60 PSTX60-690-70,
+abb-softstarters,ABB soft starters,1SFA898207R7000,ABB,,,0,37 72 PSTX72-690-70,
+abb-softstarters,ABB soft starters,1SFA898208R7000,ABB,,,0,45 85 PSTX85-690-70,
+abb-softstarters,ABB soft starters,1SFA898209R7000,ABB,,,0,55 106 PSTX105-690-70,
+abb-softstarters,ABB soft starters,1SFA898210R7000,ABB,,,0,75 143 PSTX142-690-70,
+abb-softstarters,ABB soft starters,1SFA898211R7000,ABB,,,0,90 171 PSTX170-690-70,
+abb-softstarters,ABB soft starters,1SFA898212R7000,ABB,,,0,110 210 PSTX210-690-70,
+abb-softstarters,ABB soft starters,1SFA898213R7000,ABB,,,0,132 250 PSTX250-690-70,
+abb-softstarters,ABB soft starters,1SFA898214R7000,ABB,,,0,160 300 PSTX300-690-70,
+abb-softstarters,ABB soft starters,1SFA898215R7000,ABB,,,0,200 370 PSTX370-690-70,
+abb-softstarters,ABB soft starters,1SFA898216R7000,ABB,,,0,250 470 PSTX470-690-70,
+abb-softstarters,ABB soft starters,1SFA898217R7000,ABB,,,0,315 570 PSTX570-690-70,
+abb-softstarters,ABB soft starters,1SFA898218R7000,ABB,,,0,400 720 PSTX720-690-70,
+abb-softstarters,ABB soft starters,1SFA898219R7000,ABB,,,0,450 840 PSTX840-690-70,
+abb-softstarters,ABB soft starters,1SFA898220R7000,ABB,,,0,560 1050 PSTX1050-690-70,
+abb-softstarters,ABB soft starters,1SFA898221R7000,ABB,,,0,710 1250 PSTX1250-690-70,
+abb-interfaces,ABB communication interfaces,1SFA899300R1001,ABB,,,0,Profibus AB-PROFIBUS-1,
+abb-interfaces,ABB communication interfaces,1SFA899300R1002,ABB,,,0,Profinet (2-port) Devicenet AB-DEVICENET-1,
+abb-interfaces,ABB communication interfaces,1SFA899300R1003,ABB,,,0,Modbus-RTU AB-MODBUS-RTU-1,
+abb-interfaces,ABB communication interfaces,1SFA899300R1005,ABB,,,0,EtherNet/IP (1-port) AB-ETHERNET-IP-1,
+abb-interfaces,ABB communication interfaces,1SFA899300R1006,ABB,,,0,EtherNet/IP (2-port) AB-ETHERNET-IP-2,
+abb-interfaces,ABB communication interfaces,1SFA899300R1007,ABB,,,0,EtherNet/IP (1-port) Modbus TCP (1-port) AB-MODBUS-TCP-1,
+abb-interfaces,ABB communication interfaces,1SFA899300R1008,ABB,,,0,Modbus TCP (2-port) AB-MODBUS-TCP-2,
+abb-interfaces,ABB communication interfaces,1SFA899300R1010,ABB,,,0,Profinet (2-port) AB-PROFINET-2,
+abb-interfaces,ABB communication interfaces,1SAJ242000R0001,ABB,,,0,Profibus DP communication interface PDP32.0,
+abb-interfaces,ABB communication interfaces,1SAJ251000R0001,ABB,,,0,terminal block for fieldbus connection 31.0,
+abb-interfaces,ABB communication interfaces,1SAJ243000R0001,ABB,,,0,Profibus DP active bus termination PDR31.0,
+abb-interfaces,ABB communication interfaces,1SAJ260000R0100,ABB,,,0,Ethernet Modbus TCP interface MTQ22-FBP.0,
+abb-interfaces,ABB communication interfaces,1SAJ261000R0100,ABB,,,0,Ethernet Profinet IO interface PNQ22-FBP.0,
+abb-interfaces,ABB communication interfaces,1SAJ262000R0100,ABB,,,0,EtherNet/IPTM interface EIU32.0,
+abb-interfaces,ABB communication interfaces,1SAJ263000R0100,ABB,,,0,PNU32+SMK3.0 Ethernet Profinet IO interface PNU32.0,
 abb-push-buttons,"ABB push buttons, selector switches and pilot lights",1SFA619100R1011,ABB,,,0,¨ To order color red replace ¨ with 1: n,
 abb-push-buttons,"ABB push buttons, selector switches and pilot lights",1SFA619100R101,ABB,214.00,214.00,0,1 NO CP1-10 ¨ -10 1 X 10 ¨,
 abb-push-buttons,"ABB push buttons, selector switches and pilot lights",1SFA619100R102,ABB,328.00,328.00,0,2 NO CP1-10 ¨ -20 1 X 10 ¨,
@@ -3354,6 +3217,66 @@ abb-mcb,ABB miniature circuit breakers (MCBs),1SYS271112R0324,ABB,1560.00,1560.0
 abb-mcb,ABB miniature circuit breakers (MCBs),1SYS271112R0404,ABB,2530.00,2530.00,0,40 SB201 M-C40 NA n 6,
 abb-mcb,ABB miniature circuit breakers (MCBs),1SYS271112R0504,ABB,2530.00,2530.00,0,50 SB201 M-C50 NA n 6,
 abb-mcb,ABB miniature circuit breakers (MCBs),1SYS271112R0634,ABB,2530.00,2530.00,0,63 SB201 M-C63 NA n 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0984,ABB,2390.00,2390.00,0,0.5 SB202 M-C0.5 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0014,ABB,2390.00,2390.00,0,1 SB202 M-C1 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0974,ABB,2390.00,2390.00,0,1.6 SB202 M-C1.6 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0024,ABB,2190.00,2190.00,0,2 SB202 M-C2 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0034,ABB,2190.00,2190.00,0,3 SB202 M-C3 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0044,ABB,2190.00,2190.00,0,4 SB202 M-C4 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0064,ABB,1540.00,1540.00,0,SB202 M C 16 6 SB202 M-C6 n 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0104,ABB,1540.00,1540.00,0,2P 10 SB202 M-C10 n 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0164,ABB,1540.00,1540.00,0,16 SB202 M-C16 n 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0204,ABB,1540.00,1540.00,0,20 SB202 M-C20 n 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0254,ABB,1540.00,1540.00,0,25 SB202 M-C25 n 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0324,ABB,1540.00,1540.00,0,32 SB202 M-C32 n 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0404,ABB,2470.00,2470.00,0,40 SB202 M-C40 n 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0504,ABB,2470.00,2470.00,0,50 SB202 M-C50 n 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0634,ABB,2470.00,2470.00,0,63 SB202 M-C63 n 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0984,ABB,3680.00,3680.00,0,0.5 SB203 M-C0.5 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0014,ABB,3680.00,3680.00,0,1 SB203 M-C1 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0974,ABB,3680.00,3680.00,0,1.6 SB203 M-C1.6 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0024,ABB,3370.00,3370.00,0,2 SB203 M-C2 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0034,ABB,3370.00,3370.00,0,3 SB203 M-C3 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0044,ABB,3370.00,3370.00,0,4 SB203 M-C4 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0064,ABB,2530.00,2530.00,0,SB203 M C 16 6 SB203 M-C6 n 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0104,ABB,2530.00,2530.00,0,3P 10 SB203 M-C10 n 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0164,ABB,2530.00,2530.00,0,16 SB203 M-C16 n 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0204,ABB,2530.00,2530.00,0,20 SB203 M-C20 n 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0254,ABB,2530.00,2530.00,0,25 SB203 M-C25 n 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0324,ABB,2530.00,2530.00,0,32 SB203 M-C32 n 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0404,ABB,3880.00,3880.00,0,40 SB203 M-C40 n 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0504,ABB,3880.00,3880.00,0,50 SB203 M-C50 n 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0634,ABB,3880.00,3880.00,0,63 SB203 M-C63 n 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273112R0984,ABB,5440.00,5440.00,0,0.5 SB203 M-C0.5 NA 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273112R0014,ABB,5440.00,5440.00,0,1 SB203 M-C1 NA 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273112R0974,ABB,5440.00,5440.00,0,1.6 SB203 M-C1.6 NA 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273112R0024,ABB,4800.00,4800.00,0,2 SB203 M-C2 NA 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273112R0034,ABB,4800.00,4800.00,0,3 SB203 M-C3 NA 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273112R0044,ABB,4800.00,4800.00,0,4 SB203 M-C4 NA 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273112R0064,ABB,3450.00,3450.00,0,6 SB203 M-C6 NA n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273112R0104,ABB,3450.00,3450.00,0,3P+N 10 SB203 M-C10 NA n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273112R0164,ABB,3450.00,3450.00,0,16 SB203 M-C16 NA n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273112R0204,ABB,3450.00,3450.00,0,20 SB203 M-C20 NA n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273112R0254,ABB,3450.00,3450.00,0,25 SB203 M-C25 NA n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273112R0324,ABB,3450.00,3450.00,0,32 SB203 M-C32 NA n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273112R0404,ABB,4860.00,4860.00,0,40 SB203 M-C40 NA n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273112R0504,ABB,4860.00,4860.00,0,50 SB203 M-C50 NA n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273112R0634,ABB,4860.00,4860.00,0,63 SB203 M-C63 NA n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0984,ABB,5160.00,5160.00,0,0.5 SB204 M-C0.5 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0014,ABB,5160.00,5160.00,0,1 SB204 M-C1 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0974,ABB,5160.00,5160.00,0,1.6 SB204 M-C1.6 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0024,ABB,4540.00,4540.00,0,2 SB204 M-C2 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0034,ABB,4540.00,4540.00,0,3 SB204 M-C3 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0044,ABB,4540.00,4540.00,0,4 SB204 M-C4 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0064,ABB,3250.00,3250.00,0,6 SB204 M-C6 n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0104,ABB,3250.00,3250.00,0,4P 10 SB204 M-C10 n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0164,ABB,3250.00,3250.00,0,16 SB204 M-C16 n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0204,ABB,3250.00,3250.00,0,20 SB204 M-C20 n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0254,ABB,3250.00,3250.00,0,25 SB204 M-C25 n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0324,ABB,3250.00,3250.00,0,32 SB204 M-C32 n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0404,ABB,4980.00,4980.00,0,40 SB204 M-C40 n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0504,ABB,4980.00,4980.00,0,50 SB204 M-C50 n 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0634,ABB,4980.00,4980.00,0,63 SB204 M-C63 n 3,
 abb-mcb,ABB miniature circuit breakers (MCBs),1SYS271012R0981,ABB,950.00,950.00,0,"0.5 SB201 M-D0,5 12",
 abb-mcb,ABB miniature circuit breakers (MCBs),1SYS271012R0011,ABB,950.00,950.00,0,1 SB201 M-D1 12,
 abb-mcb,ABB miniature circuit breakers (MCBs),1SYS271012R0971,ABB,950.00,950.00,0,"1.6 SB201 M-D1,6 12",
@@ -3384,6 +3307,36 @@ abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0321,ABB,1770.00,1770.0
 abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0401,ABB,2920.00,2920.00,0,40 SB202 M-D40 6,
 abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0501,ABB,2920.00,2920.00,0,50 SB202 M-D50 6,
 abb-mcb,ABB miniature circuit breakers (MCBs),1SYS272012R0631,ABB,2920.00,2920.00,0,63 SB202 M-D63 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0981,ABB,4370.00,4370.00,0,0.5 SB203 M-D0.5 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0011,ABB,4370.00,4370.00,0,1 SB203 M-D1 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0971,ABB,4370.00,4370.00,0,1.6 SB203 M-D1.6 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0021,ABB,3830.00,3830.00,0,2 SB203 M-D2 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0031,ABB,3830.00,3830.00,0,3 SB203 M-D3 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0041,ABB,3830.00,3830.00,0,4 SB203 M-D4 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0061,ABB,2890.00,2890.00,0,6 SB203 M-D6 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0101,ABB,2890.00,2890.00,0,SB203 M D 16 3P 10 SB203 M-D10 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0161,ABB,2890.00,2890.00,0,16 SB203 M-D16 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0201,ABB,2890.00,2890.00,0,20 SB203 M-D20 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0251,ABB,2890.00,2890.00,0,25 SB203 M-D25 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0321,ABB,2890.00,2890.00,0,32 SB203 M-D32 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0401,ABB,4570.00,4570.00,0,40 SB203 M-D40 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0501,ABB,4570.00,4570.00,0,50 SB203 M-D50 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS273012R0631,ABB,4570.00,4570.00,0,63 SB203 M-D63 4,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0981,ABB,4810.00,4810.00,0,0.5 SB204 M-D0.5 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0011,ABB,4810.00,4810.00,0,1 SB204 M-D1 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0971,ABB,4810.00,4810.00,0,1.6 SB204 M-D1.6 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0021,ABB,5050.00,5050.00,0,2 SB204 M-D2 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0031,ABB,5050.00,5050.00,0,3 SB204 M-D3 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0041,ABB,5050.00,5050.00,0,4 SB204 M-D4 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0061,ABB,4020.00,4020.00,0,6 SB204 M-D6 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0101,ABB,4020.00,4020.00,0,SB204 M D 16 4P 10 SB204 M-D10 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0161,ABB,4020.00,4020.00,0,16 SB204 M-D16 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0201,ABB,4020.00,4020.00,0,20 SB204 M-D20 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0251,ABB,4020.00,4020.00,0,25 SB204 M-D25 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0321,ABB,4020.00,4020.00,0,32 SB204 M-D32 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0401,ABB,5280.00,5280.00,0,40 SB204 M-D40 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0501,ABB,5280.00,5280.00,0,50 SB204 M-D50 3,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS274012R0631,ABB,5280.00,5280.00,0,63 SB204 M-D63 3,
 abb-mcb,ABB miniature circuit breakers (MCBs),1SYS271022R0065,ABB,510.00,510.00,0,6 A SB201M I-B6 12,
 abb-mcb,ABB miniature circuit breakers (MCBs),1SYS271022R0105,ABB,510.00,510.00,0,10 A SB201M I-B10 12,
 abb-mcb,ABB miniature circuit breakers (MCBs),1SYS271022R0165,ABB,510.00,510.00,0,16 A SB201M I-B16 12,
@@ -3581,6 +3534,7 @@ abb-mcb,ABB miniature circuit breakers (MCBs),1SYS252067R0324,ABB,2720.00,2720.0
 abb-mcb,ABB miniature circuit breakers (MCBs),1SYS252067R0404,ABB,3680.00,3680.00,0,40 SB202-C40DC 6,
 abb-mcb,ABB miniature circuit breakers (MCBs),1SYS252067R0504,ABB,3680.00,3680.00,0,50 SB202-C50DC 6,
 abb-mcb,ABB miniature circuit breakers (MCBs),1SYS252067R0634,ABB,3680.00,3680.00,0,63 SB202-C63DC 6,
+abb-mcb,ABB miniature circuit breakers (MCBs),1SYS423001D0101,ABB,,,0,,
 abb-mcb,ABB miniature circuit breakers (MCBs),2CSA275901R9065,ABB,,,0,6 374312 S-ARC1 M B6 1,
 abb-mcb,ABB miniature circuit breakers (MCBs),2CSA275901R9105,ABB,,,0,10 342113 S-ARC1 M B10 1,
 abb-mcb,ABB miniature circuit breakers (MCBs),2CSA275901R9135,ABB,,,0,13 342014 S-ARC1 M B13 1,
@@ -3802,6 +3756,13 @@ abb-distribution-boards,ABB distribution boards and enclosures,1SYP091604C0016,A
 abb-distribution-boards,ABB distribution boards and enclosures,1SYP091606C0016,ABB,,,0,IP-PS 63A 06 WAY MD DB/1.6mm 6 way 8 18,
 abb-distribution-boards,ABB distribution boards and enclosures,1SYP091608C0016,ABB,,,0,IP-PS 63A 08 WAY MD DB/1.6mm 8 way 8 24 request,
 abb-distribution-boards,ABB distribution boards and enclosures,1SYP091612C0016,ABB,,,0,IP-PS 63A 12 WAY MD DB/1.6mm 12 way 8 36,
+abb-distribution-boards,ABB distribution boards and enclosures,1SYP121502C0016,ABB,,,0,IP- 2MOD Metal Enclosure/1.6mm 2P enclosure 2,
+abb-distribution-boards,ABB distribution boards and enclosures,1SYP121504C0016,ABB,,,0,IP- 4MOD Metal Enclosure/1.6mm 4P enclosure 4,
+abb-distribution-boards,ABB distribution boards and enclosures,1SYP121506C0016,ABB,,,0,IP- 6MOD Metal Enclosure/1.6mm 6P enclosure 6 request,
+abb-distribution-boards,ABB distribution boards and enclosures,1SYP121508C0016,ABB,,,0,IP- 8MOD Metal Enclosure/1.6mm 8P enclosure 8,
+abb-distribution-boards,ABB distribution boards and enclosures,1SYP111520C0016,ABB,,,0,IP- 20A SP 2Pin P&S Enclosure/1.6mm 1 1,
+abb-distribution-boards,ABB distribution boards and enclosures,1SYP111522C0016,ABB,,,0,IP- 20A DP 2Pin P&S Enclosure/1.6mm 1 2,
+abb-distribution-boards,ABB distribution boards and enclosures,1SYP111530C0016,ABB,,,0,IP- 30A TP 3Pin P&S Enclosure/1.6mm 1 3,
 abb-distribution-boards,ABB distribution boards and enclosures,1SYP140112C00,ABB,,,0,e.g. for 12 W SPN DB partcode 01 will be replaced by,
 abb-distribution-boards,ABB distribution boards and enclosures,1SYN869006R0001,ABB,2250.00,2250.00,0,SHC WD 4 4 way 4+2 ..,
 abb-distribution-boards,ABB distribution boards and enclosures,1SYN869007R0001,ABB,2300.00,2300.00,0,SHC WD 6 6 way 6+2,
@@ -3906,6 +3867,8 @@ abb-distribution-boards,ABB distribution boards and enclosures,1SYN869004R0096,A
 abb-distribution-boards,ABB distribution boards and enclosures,1SYN869004R0097,ABB,2060.00,2060.00,0,SVDB M 6/CEB For 6 way SVDB IP43 DB,
 abb-distribution-boards,ABB distribution boards and enclosures,1SYN869004R0098,ABB,2100.00,2100.00,0,SVDB M 8/CEB For 8 way SVDB IP43 DB,
 abb-distribution-boards,ABB distribution boards and enclosures,1SYN869004R0099,ABB,2400.00,2400.00,0,SVDB M 12/CEB For 12 way SVDB IP43 DB,
+abb-distribution-boards,ABB distribution boards and enclosures,1SYN869004R0103,ABB,2210.00,2210.00,0,SVFL 13M/CEB For all SVFL 13Mod DBs,
+abb-distribution-boards,ABB distribution boards and enclosures,1SYN869004R0104,ABB,2690.00,2690.00,0,SVFL 14M/CEB For all SVFL 14Mod DBs,
 abb-distribution-boards,ABB distribution boards and enclosures,1SYN869004R0100,ABB,3940.00,3940.00,0,SVTDB M/CEB For all SVTDBs(IP43DBs),
 abb-distribution-boards,ABB distribution boards and enclosures,1SYN141013C0001,ABB,3130.00,3130.00,0,S7SEG M4/CEB For 4 way 7 SEG IP43 DB,
 abb-distribution-boards,ABB distribution boards and enclosures,1SYN141014C0001,ABB,3660.00,3660.00,0,S7SEG M6/CEB For 6 way 7 SEG IP43 DB,
@@ -3923,6 +3886,7 @@ abb-distribution-boards,ABB distribution boards and enclosures,1SLM006501A1201,A
 abb-distribution-boards,ABB distribution boards and enclosures,1SLM006501A1202,ABB,11740.00,11740.00,0,terminal connectors 12,
 abb-distribution-boards,ABB distribution boards and enclosures,1SLM006502A1203,ABB,14920.00,14920.00,0,terminal connectors 18,
 abb-distribution-boards,ABB distribution boards and enclosures,1SLM006501A1204,ABB,16230.00,16230.00,0,with terminal connectors 24,
+abb-distribution-boards,ABB distribution boards and enclosures,1SYN880456R0014,ABB,,,0,"Easy and intuitive installation system, providing maximum values in performance, comfort and",
 abb-relays,"ABB relays, timers and earth-leakage relays",1SVR507100R2000,ABB,2139.00,2139.00,0,"Time relay, ON-delay 240 VAC, 50Hz | 24 V DC/AC, 50Hz 0.3 s to 30 h 1 CO CT-ERX.14",
 abb-relays,"ABB relays, timers and earth-leakage relays",1SVR507110R2000,ABB,2290.00,2290.00,0,"Time relay, OFF-delay 240 VAC, 50Hz | 24 V DC/AC, 50Hz 0.3 s to 30 h 1 CO CT-AHX.14",
 abb-relays,"ABB relays, timers and earth-leakage relays",1SVR507210R4100,ABB,2344.00,2344.00,0,"Time relay, star-delta 240 VAC, 50Hz 3 s to 120 s 1 NO + 1 NO CT-SDX.25",
@@ -4070,6 +4034,12 @@ abb-relays,"ABB relays, timers and earth-leakage relays",1SVR405633R3100,ABB,730
 abb-relays,"ABB relays, timers and earth-leakage relays",1SVR405643R3100,ABB,850.00,850.00,0,CR-MX230AC4LT n,
 abb-relays,"ABB relays, timers and earth-leakage relays",1SVR405651R1400,ABB,320.00,320.00,0,"For 2 c/o (SPDT) contacts, black CR-M2SFB n",
 abb-relays,"ABB relays, timers and earth-leakage relays",1SVR405651R3400,ABB,410.00,410.00,0,"For 2 or 4 c/o (SPDT) contacts, black CR-M4SFB n",
+abb-relays,"ABB relays, timers and earth-leakage relays",1SVR750740R0110,ABB,61510.00,61510.00,0,CM-TCN.011S,
+abb-relays,"ABB relays, timers and earth-leakage relays",1SVR760740R0110,ABB,62360.00,62360.00,0,CM-TCN.011P,
+abb-relays,"ABB relays, timers and earth-leakage relays",1SVR750740R0120,ABB,67590.00,67590.00,0,CM-TCN.012S,
+abb-relays,"ABB relays, timers and earth-leakage relays",1SVR760740R0120,ABB,68560.00,68560.00,0,CM-TCN.012P,
+abb-relays,"ABB relays, timers and earth-leakage relays",1SVR730740R0110,ABB,52180.00,52180.00,0,CM-TCS.011S,
+abb-relays,"ABB relays, timers and earth-leakage relays",1SVR740740R0110,ABB,53040.00,53040.00,0,CM-TCS.011P,
 abb-relays,"ABB relays, timers and earth-leakage relays",1SAJ929200R0020,ABB,,,0,20 mm CEM11-FBP.20,
 abb-relays,"ABB relays, timers and earth-leakage relays",1SAJ929200R0035,ABB,,,0,35 mm CEM11-FBP.35,
 abb-relays,"ABB relays, timers and earth-leakage relays",1SAJ929200R0060,ABB,,,0,2 60 mm CEM11-FBP.60,
@@ -4143,13 +4113,6 @@ abb-power-supplies,ABB DIN-rail power supplies,1SVR427091R9120,ABB,310.00,310.00
 abb-power-supplies,ABB DIN-rail power supplies,1SVR427091R9140,ABB,410.00,410.00,0,24 V DC / 4.5 A L-bracket 2 Vertical Mounting CP-PX-A-LBR.05 10,
 abb-power-supplies,ABB DIN-rail power supplies,1SVR427091R9150,ABB,440.00,440.00,0,24 V DC / 6.5 A L-bracket 2 Vertical Mounting CP-PX-A-LBR.06 10,
 abb-power-supplies,ABB DIN-rail power supplies,1SVR427091R9160,ABB,530.00,530.00,0,Vertical Mounting CP-PX-A-LBR.07 10,
-abb-interfaces,ABB communication interfaces,1SAJ242000R0001,ABB,,,0,Profibus DP communication interface PDP32.0,
-abb-interfaces,ABB communication interfaces,1SAJ251000R0001,ABB,,,0,terminal block for fieldbus connection 31.0,
-abb-interfaces,ABB communication interfaces,1SAJ243000R0001,ABB,,,0,Profibus DP active bus termination PDR31.0,
-abb-interfaces,ABB communication interfaces,1SAJ260000R0100,ABB,,,0,Ethernet Modbus TCP interface MTQ22-FBP.0,
-abb-interfaces,ABB communication interfaces,1SAJ261000R0100,ABB,,,0,Ethernet Profinet IO interface PNQ22-FBP.0,
-abb-interfaces,ABB communication interfaces,1SAJ262000R0100,ABB,,,0,EtherNet/IPTM interface EIU32.0,
-abb-interfaces,ABB communication interfaces,1SAJ263000R0100,ABB,,,0,PNU32+SMK3.0 Ethernet Profinet IO interface PNU32.0,
 abb-machine-safety,"ABB machine safety (Jokab: relays, light curtains, locks)",2TLA010040R0000,ABB,24140.00,24140.00,0,a) l b) l l l BSR10,
 abb-machine-safety,"ABB machine safety (Jokab: relays, light curtains, locks)",2TLA010040R0001,ABB,25270.00,25270.00,0,BSR10P,
 abb-machine-safety,"ABB machine safety (Jokab: relays, light curtains, locks)",2TLA010040R0200,ABB,24140.00,24140.00,0,a) l b) l l l BSR11,
@@ -4573,13 +4536,43 @@ abb-meters,"ABB energy meters, network analysers and time switches",2CSG202160R1
 abb-meters,"ABB energy meters, network analysers and time switches",2CSG202150R1101,ABB,,,0,200 R4M-200 0.250 1,
 abb-meters,"ABB energy meters, network analysers and time switches",2TAZ666012R2001,ABB,,,0,D1D 15 -ME 200 514437 200 A 1000 V MID Modbus Cl. B/1,
 abb-meters,"ABB energy meters, network analysers and time switches",2TAZ666012R2000,ABB,,,0,Modbus RTU D1D 15 -ME 650 650 A PTB Active Reactive. request,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCG000242R0001,ABB,,,0,0.329 1 0.329 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCG000245R0001,ABB,,,0,Control Digital Unit Input Module 508135 SCU200 DM11,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCG001158R0001,ABB,,,0,0.075 1 0.101 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCG000246R0001,ABB,,,0,Digital Output Module 508142 DM00 0.085 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCG001157R0001,ABB,,,0,Control Unit with wireless interface SCU200-W 0.105 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCG000243R0001,ABB,,,0,Flat cable 5m 508111 INS105 0.046 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCG000244R0001,ABB,,,0,Sensors Connector set (35pcs) 508128 INS135 0.024 35,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCA880225R0001,ABB,,,0,80 A CMS-120LA 0.012 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCA880226R0001,ABB,,,0,40 A CMS-121LA 0.012 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCA880227R0001,ABB,,,0,20 A CMS-122LA 0.012 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCA880220R0001,ABB,,,0,80 A CMS-120CA 0.011 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCA880221R0001,ABB,,,0,40 A CMS-121CA 0.011 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCA880222R0001,ABB,,,0,20 A CMS-122CA 0.011 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCA880100R0001,ABB,,,0,80 A CMS-100PS 0.012 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCA880101R0001,ABB,,,0,40 A CMS-101PS 0.012 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCA880102R0001,ABB,,,0,20 A CMS-102PS 0.012 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCA880107R0001,ABB,,,0,80 A CMS-100CA 0.011 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCA880108R0001,ABB,,,0,40 A CMS-101CA 0.011 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCA880109R0001,ABB,,,0,20 A CMS-102CA 0.011 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCA880117R0001,ABB,,,0,160 A CMS-200CA 0.026 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCA880118R0001,ABB,,,0,80 A CMS-201CA 0.026 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCA880119R0001,ABB,,,0,40 A CMS-202CA 0.026 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCG001491R0001,ABB,,,0,Flat cable 2m INS102 0.017 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCG001493R0001,ABB,,,0,Flat cable 10m INS110 0.09 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCG001494R0001,ABB,,,0,Flat cable 30m INS130 0.27 1,
 abb-meters,"ABB energy meters, network analysers and time switches",2CCG001159R0001,ABB,,,0,Energy Meter Module* - 40mA INS-E3 0.052 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCG001160R0001,ABB,,,0,Power Supply Module* - 15W INS-PS-1 0.077 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCG001213R0001,ABB,,,0,Smart Signal/Auxiliary Contact INS-S/H 0.028 1,
 abb-meters,"ABB energy meters, network analysers and time switches",2CMA268055R1000,ABB,,,0,Energy Meter Module* - 5A INS-E3-5 0.052 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CMA268075R1000,ABB,,,0,Tap-off Box Module* INS-TB 0.045 1,
+abb-meters,"ABB energy meters, network analysers and time switches",2CCG000247R0001,ABB,,,0,Digital Input and Output Module DM10 0.08 1,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYP131500C0001,ABB,,,0,IP- Blank Plate 1 40,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYN880452R0014,ABB,,,0,Triple BS Range rocker metal switch boxes & KNX sensors AMD5153,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYN880453R0014,ABB,,,0,AMD5153 AMD5253,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYN880454R0014,ABB,,,0,Triple Half/Double rocker rocker switch rockers switch & switch KNX & KNX sensors and sensors other functions AMD5153 AMD5153 AMD5144 AMD5253 AMD5253 AMD5244 AMD5344 AMD5444,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYN880455R0014,ABB,,,0,AMD5344 AMD5444,
+abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",2CLA227190N1001,ABB,,,0,1-gang 2 modules N2271.9 20,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1001..,ABB,,,0,IIS10610 BL - 6A 1 way switch 1 20/400 209,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1001,ABB,,,0,IIS10620 BL - 6A 2 way switch 1 20/400,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1002,ABB,,,0,IVIE mechanisms - White - 374,
@@ -4781,10 +4774,16 @@ abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1547,ABB,1222.00,1222.00,0,ITM1FLEX BL Flex outlet 1 M 20/400 288,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1550,ABB,1222.00,1222.00,0,ITM2LDFL BL LED foot lamp 2 M 20/400 .. 990,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1551,ABB,1222.00,1222.00,0,.. 539,
+abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1557,ABB,2677.00,2677.00,0,ITM1USBC BL 2A 1M USB charger 1 M 10/200 ..,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1553,ABB,3571.00,3571.00,0,ITM2USBC BL USB charger 2A 2 M 10/200,
+abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1554,ABB,3053.00,3053.00,0,ITM1HDMI BL HDMI Port 2.0 1 M 5/100,
+abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1548,ABB,1485.00,1485.00,0,ITM1D400 BL Dimmer 400W 1 M 20/400,
+abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1549,ABB,1880.00,1880.00,0,ITM2D1000 BL Dimmer 1000W 2 M 20/400,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1571,ABB,,,0,ITP0133 BL 1 M Plate 1 M 15/360 .. 208,
+abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1572,ABB,,,0,Electrification products price list 361,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1573,ABB,,,0,ITPP343 BL 3 M Plate power 3 M 10/240 .. 270,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1574,ABB,1012.00,1012.00,0,ITP0453 BL 4 M Plate 4 M 10/190 .. 295,
+abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1575,ABB,1012.00,1012.00,0,.. 474,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1576,ABB,1012.00,1012.00,0,ITP0893 BL 8 M Plate 8 M 5/120 .. 546,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1577,ABB,1012.00,1012.00,0,ITP0855 BL 8 M Plate square 8 M 5/95 .. 703,
 abb-wiring-devices,"ABB switches and sockets (IVIE, Tvisha, Liora)",1SYK100001A1578,ABB,1012.00,1012.00,0,ITP1286 BL 12 M Plate 12 M 5/95 .. 903,
@@ -6811,9 +6810,96 @@ legrand-dpx-mccb,Legrand DPX³ MCCBs,4202 08,Legrand,24957.63,24957.63,0,"Range:
 legrand-dpx-mccb,Legrand DPX³ MCCBs,4202 18,Legrand,30152.54,30152.54,0,"Range: 16A - 1250A, Ics=100%Icu, Four Optimum Frames • Thermal Adjustable - 0.8 to 1In, Magnetic Adjustable** - 5 to 10In",1
 legrand-dpx-mccb,Legrand DPX³ MCCBs,4202 09,Legrand,28932.20,28932.20,0,"Range: 16A - 1250A, Ics=100%Icu, Four Optimum Frames • Thermal Adjustable - 0.8 to 1In, Magnetic Adjustable** - 5 to 10In - 250",1
 legrand-dpx-mccb,Legrand DPX³ MCCBs,4202 19,Legrand,38991.53,38991.53,0,within,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 80,Legrand,12169.49,12169.49,0,16,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 90,Legrand,15194.92,15194.92,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 81,Legrand,12169.49,12169.49,0,25,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 91,Legrand,15194.92,15194.92,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 82,Legrand,12169.49,12169.49,0,40,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 92,Legrand,15194.92,15194.92,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 83,Legrand,12169.49,12169.49,0,63,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 93,Legrand,15194.92,15194.92,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 84,Legrand,12169.49,12169.49,0,80,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 94,Legrand,15194.92,15194.92,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 85,Legrand,12169.49,12169.49,0,100,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 95,Legrand,15194.92,15194.92,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 86,Legrand,14279.66,14279.66,0,125,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 96,Legrand,18627.12,18627.12,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 87,Legrand,18389.83,18389.83,0,160,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 97,Legrand,21652.54,21652.54,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4202 38,Legrand,31457.63,31457.63,0,36 KA 200,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4202 48,Legrand,39771.19,39771.19,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4202 39,Legrand,34898.31,34898.31,0,250,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4202 49,Legrand,42593.22,42593.22,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 01,Legrand,42144.07,42144.07,0,320,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 06,Legrand,47864.41,47864.41,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 02,Legrand,42144.07,42144.07,0,400,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 07,Legrand,48915.25,48915.25,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 03,Legrand,50703.39,50703.39,0,500,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 08,Legrand,60313.56,60313.56,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 04,Legrand,50703.39,50703.39,0,630,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 09,Legrand,61864.41,61864.41,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 52,Legrand,77381.36,77381.36,0,800,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 57,Legrand,89991.53,89991.53,0,,1
 legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 53,Legrand,91161.02,91161.02,0,DPX³ 1600 1000,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 58,Legrand,127669.49,127669.49,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 54,Legrand,140813.56,140813.56,0,1250,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 59,Legrand,153593.22,153593.22,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4201 20,Legrand,16211.86,16211.86,0,16,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4201 30,Legrand,20432.20,20432.20,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4201 21,Legrand,16211.86,16211.86,0,25,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4201 31,Legrand,20432.20,20432.20,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4201 22,Legrand,16211.86,16211.86,0,40,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4201 32,Legrand,20432.20,20432.20,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4201 23,Legrand,16211.86,16211.86,0,63,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4201 33,Legrand,20432.20,20432.20,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4201 24,Legrand,16211.86,16211.86,0,80,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4201 34,Legrand,20432.20,20432.20,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4201 25,Legrand,16211.86,16211.86,0,100,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4201 35,Legrand,20432.20,20432.20,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4201 26,Legrand,21254.24,21254.24,0,125,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4201 36,Legrand,24491.53,24491.53,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4201 27,Legrand,23915.25,23915.25,0,160,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4201 37,Legrand,27822.03,27822.03,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4202 68,Legrand,38118.64,38118.64,0,50 KA 200,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4202 78,Legrand,48152.54,48152.54,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4202 69,Legrand,40228.81,40228.81,0,250,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4202 79,Legrand,50084.75,50084.75,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 15,Legrand,42322.03,42322.03,0,320,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 20,Legrand,55771.19,55771.19,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 16,Legrand,46737.29,46737.29,0,400,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 21,Legrand,55771.19,55771.19,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 17,Legrand,53516.95,53516.95,0,500,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 22,Legrand,73067.80,73067.80,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 18,Legrand,57855.93,57855.93,0,630,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 23,Legrand,74915.25,74915.25,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 64,Legrand,85186.44,85186.44,0,800,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 69,Legrand,106279.66,106279.66,0,,1
 legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 65,Legrand,129669.49,129669.49,0,DPX³ 1600 1000,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 70,Legrand,150008.47,150008.47,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 66,Legrand,190491.53,190491.53,0,1250,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 71,Legrand,200016.95,200016.95,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4206 05,Legrand,33389.83,33389.83,0,100,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4206 15,Legrand,36855.93,36855.93,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4206 07,Legrand,41711.86,41711.86,0,160,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4206 17,Legrand,51864.41,51864.41,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4206 08,Legrand,51364.41,51364.41,0,200,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4206 18,Legrand,63203.39,63203.39,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4206 09,Legrand,54593.22,54593.22,0,250,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4206 19,Legrand,65796.61,65796.61,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 29,Legrand,55305.08,55305.08,0,320,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 34,Legrand,68491.53,68491.53,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 30,Legrand,55313.56,55313.56,0,70 KA 400,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 35,Legrand,68491.53,68491.53,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 31,Legrand,64576.27,64576.27,0,500,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 36,Legrand,83203.39,83203.39,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 32,Legrand,67872.88,67872.88,0,630,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4220 37,Legrand,89949.15,89949.15,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 76,Legrand,125949.15,125949.15,0,800,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 81,Legrand,157847.46,157847.46,0,,1
 legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 77,Legrand,188847.46,188847.46,0,DPX³ 1600 1000,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 82,Legrand,267398.31,267398.31,0,,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 78,Legrand,193474.58,193474.58,0,1250,1
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4222 83,Legrand,333338.98,333338.98,0,within,1
 legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 30,Legrand,35449.15,35449.15,0,Thermal Magnetic + Electronic Earth Leakage Module 16 KA DPX³ 160 - 16,1
 legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 31,Legrand,35449.15,35449.15,0,Thermal Magnetic + Electronic Earth Leakage Module 16 KA DPX³ 160 - 25,1
 legrand-dpx-mccb,Legrand DPX³ MCCBs,4200 32,Legrand,35449.15,35449.15,0,Thermal Magnetic + Electronic Earth Leakage Module 16 KA DPX³ 160 - 40,1
@@ -7288,6 +7374,7 @@ legrand-dpx-mccb,Legrand DPX³ MCCBs,4226 82,Legrand,45211.86,45211.86,0,Advance
 legrand-dpx-mccb,Legrand DPX³ MCCBs,4226 89,Legrand,12118.64,12118.64,0,Communication module Current Relay,1
 legrand-dpx-mccb,Legrand DPX³ MCCBs,0260 88,Legrand,27084.75,27084.75,0,Residual current relay to clip on module 2 rail 2,1
 legrand-dpx-mccb,Legrand DPX³ MCCBs,0260 98,Legrand,,,0,DPX 3 630 and 1600,
+legrand-dpx-mccb,Legrand DPX³ MCCBs,4226 31,Legrand,1745.76,1745.76,0,400A,1
 legrand-dpx-mccb,Legrand DPX³ MCCBs,5077 12,Legrand,10916.10,10916.10,0,Can be converted to PPI DB at site using conversion 3 row of 14 M 42 MCCB for DPX³ 160 MCCB,1
 legrand-dpx-mccb,Legrand DPX³ MCCBs,5077 13,Legrand,12144.07,12144.07,0,3 row of 14 M 42 MCCB for DPX³ 160 MCCB,1
 legrand-dpx-mccb,Legrand DPX³ MCCBs,5077 45,Legrand,17953.39,17953.39,0,4W DPX³ 160+12,1
@@ -7462,9 +7549,34 @@ legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,6460 05,Leg
 legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,6460 06,Legrand,,,0,EXTERNAL FIXING PLATES n,
 legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0337 90,Legrand,,,0,"X20 19"" panel - 1 U n",1
 legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,6339 10,Legrand,,,0,POWER STRIP 19 INCH WITH n,
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0337 57,Legrand,,,0,It can accept a maximum of 4 automatic extraction cassettes: Used to blank the panel n 1,
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0337 91,Legrand,,,0,"19"" panel - 1 U n",1
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0337 58,Legrand,,,0,Empty flat panel to be equipped with cassettes Blanking Cassette - copper,
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0337 93,Legrand,,,0,"19"" panel - 1 U n",1
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0327 78,Legrand,,,0,Length 500 m n 500,1
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0337 92,Legrand,,,0,"19"" panel - 1 U n",1
 legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0328 78,Legrand,,,0,It can accept up to 48 cat. 5e to cat. 6A RJ 45 connectors Length 500 m n 500,1
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0337 94,Legrand,,,0,"19"" panel - 1 U n",1
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0337 73,Legrand,,,0,UTP n 1,
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0327 77,Legrand,,,0,Length 500 m n 500,1
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0337 75,Legrand,,,0,STP n 1,
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0337 56,Legrand,,,0,n 10,
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0518 82,Legrand,,,0,Length 1 m n,1
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0518 83,Legrand,,,0,Length 2 m n,1
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0517 82,Legrand,,,0,Empty flat panel to be equipped with cassettes Blanking Cassette - copper,
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0518 84,Legrand,,,0,For use with new generation Length 3 m,
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0337 59,Legrand,,,0,Quick-Fix; they provide side n 1,
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0518 85,Legrand,,,0,Length 5 m n,1
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0518 78,Legrand,,,0,Length 1 m,1
 legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0518 79,Legrand,,,0,It can accept 6 cat. 5e to cat. Length 2 m,1
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0337 55,Legrand,,,0,Empty flat panel to be equipped with cassettes Blanking Cassette - copper - n 1,
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0518 80,Legrand,,,0,of the cassette Length 3 m,1
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0518 81,Legrand,,,0,Length 5 m,1
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0518 74,Legrand,,,0,Length 1 m,1
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0337 95,Legrand,,,0,Empty removable cassette to n 1,
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0518 75,Legrand,,,0,Length 2 m,1
 legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0518 76,Legrand,,,0,cat. 6 connectors Length 3 m,1
+legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0518 77,Legrand,,,0,installation and maintenance Length 5 m,1
 legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,0518 16,Legrand,,,0,Length 0.5 m n 1,
 legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,5723 49,Legrand,,,0,White n 10,
 legrand-structured-cabling,Legrand LCS³ structured cabling and PDUs,5728 49,Legrand,,,0,Magnesium n 10,
@@ -8476,93 +8588,6 @@ legrand-drx-mccb,Legrand DRX MCCBs,6687 70,Legrand,1296.61,1296.61,0,DRX 125HP,1
 legrand-drx-mccb,Legrand DRX MCCBs,6687 72,Legrand,1313.56,1313.56,0,DRX 250HP,1
 legrand-drx-mccb,Legrand DRX MCCBs,6687 80,Legrand,2330.51,2330.51,0,DRX 630,1
 legrand-drx-mccb,Legrand DRX MCCBs,6250 10,Legrand,279.66,279.66,0,DRX 125HP 125A,1
-legrand-other,Legrand: other items,4200 80,Legrand,12169.49,12169.49,0,16,1
-legrand-other,Legrand: other items,4200 90,Legrand,15194.92,15194.92,0,,1
-legrand-other,Legrand: other items,4200 81,Legrand,12169.49,12169.49,0,25,1
-legrand-other,Legrand: other items,4200 91,Legrand,15194.92,15194.92,0,,1
-legrand-other,Legrand: other items,4200 82,Legrand,12169.49,12169.49,0,40,1
-legrand-other,Legrand: other items,4200 92,Legrand,15194.92,15194.92,0,,1
-legrand-other,Legrand: other items,4200 83,Legrand,12169.49,12169.49,0,63,1
-legrand-other,Legrand: other items,4200 93,Legrand,15194.92,15194.92,0,,1
-legrand-other,Legrand: other items,4200 84,Legrand,12169.49,12169.49,0,80,1
-legrand-other,Legrand: other items,4200 94,Legrand,15194.92,15194.92,0,,1
-legrand-other,Legrand: other items,4200 85,Legrand,12169.49,12169.49,0,100,1
-legrand-other,Legrand: other items,4200 95,Legrand,15194.92,15194.92,0,,1
-legrand-other,Legrand: other items,4200 86,Legrand,14279.66,14279.66,0,125,1
-legrand-other,Legrand: other items,4200 96,Legrand,18627.12,18627.12,0,,1
-legrand-other,Legrand: other items,4200 87,Legrand,18389.83,18389.83,0,160,1
-legrand-other,Legrand: other items,4200 97,Legrand,21652.54,21652.54,0,,1
-legrand-other,Legrand: other items,4202 38,Legrand,31457.63,31457.63,0,36 KA 200,1
-legrand-other,Legrand: other items,4202 48,Legrand,39771.19,39771.19,0,,1
-legrand-other,Legrand: other items,4202 39,Legrand,34898.31,34898.31,0,250,1
-legrand-other,Legrand: other items,4202 49,Legrand,42593.22,42593.22,0,,1
-legrand-other,Legrand: other items,4220 01,Legrand,42144.07,42144.07,0,320,1
-legrand-other,Legrand: other items,4220 06,Legrand,47864.41,47864.41,0,,1
-legrand-other,Legrand: other items,4220 02,Legrand,42144.07,42144.07,0,400,1
-legrand-other,Legrand: other items,4220 07,Legrand,48915.25,48915.25,0,,1
-legrand-other,Legrand: other items,4220 03,Legrand,50703.39,50703.39,0,500,1
-legrand-other,Legrand: other items,4220 08,Legrand,60313.56,60313.56,0,,1
-legrand-other,Legrand: other items,4220 04,Legrand,50703.39,50703.39,0,630,1
-legrand-other,Legrand: other items,4220 09,Legrand,61864.41,61864.41,0,,1
-legrand-other,Legrand: other items,4222 52,Legrand,77381.36,77381.36,0,800,1
-legrand-other,Legrand: other items,4222 57,Legrand,89991.53,89991.53,0,,1
-legrand-other,Legrand: other items,4222 58,Legrand,127669.49,127669.49,0,,1
-legrand-other,Legrand: other items,4222 54,Legrand,140813.56,140813.56,0,1250,1
-legrand-other,Legrand: other items,4222 59,Legrand,153593.22,153593.22,0,,1
-legrand-other,Legrand: other items,4201 20,Legrand,16211.86,16211.86,0,16,1
-legrand-other,Legrand: other items,4201 30,Legrand,20432.20,20432.20,0,,1
-legrand-other,Legrand: other items,4201 21,Legrand,16211.86,16211.86,0,25,1
-legrand-other,Legrand: other items,4201 31,Legrand,20432.20,20432.20,0,,1
-legrand-other,Legrand: other items,4201 22,Legrand,16211.86,16211.86,0,40,1
-legrand-other,Legrand: other items,4201 32,Legrand,20432.20,20432.20,0,,1
-legrand-other,Legrand: other items,4201 23,Legrand,16211.86,16211.86,0,63,1
-legrand-other,Legrand: other items,4201 33,Legrand,20432.20,20432.20,0,,1
-legrand-other,Legrand: other items,4201 24,Legrand,16211.86,16211.86,0,80,1
-legrand-other,Legrand: other items,4201 34,Legrand,20432.20,20432.20,0,,1
-legrand-other,Legrand: other items,4201 25,Legrand,16211.86,16211.86,0,100,1
-legrand-other,Legrand: other items,4201 35,Legrand,20432.20,20432.20,0,,1
-legrand-other,Legrand: other items,4201 26,Legrand,21254.24,21254.24,0,125,1
-legrand-other,Legrand: other items,4201 36,Legrand,24491.53,24491.53,0,,1
-legrand-other,Legrand: other items,4201 27,Legrand,23915.25,23915.25,0,160,1
-legrand-other,Legrand: other items,4201 37,Legrand,27822.03,27822.03,0,,1
-legrand-other,Legrand: other items,4202 68,Legrand,38118.64,38118.64,0,50 KA 200,1
-legrand-other,Legrand: other items,4202 78,Legrand,48152.54,48152.54,0,,1
-legrand-other,Legrand: other items,4202 69,Legrand,40228.81,40228.81,0,250,1
-legrand-other,Legrand: other items,4202 79,Legrand,50084.75,50084.75,0,,1
-legrand-other,Legrand: other items,4220 15,Legrand,42322.03,42322.03,0,320,1
-legrand-other,Legrand: other items,4220 20,Legrand,55771.19,55771.19,0,,1
-legrand-other,Legrand: other items,4220 16,Legrand,46737.29,46737.29,0,400,1
-legrand-other,Legrand: other items,4220 21,Legrand,55771.19,55771.19,0,,1
-legrand-other,Legrand: other items,4220 17,Legrand,53516.95,53516.95,0,500,1
-legrand-other,Legrand: other items,4220 22,Legrand,73067.80,73067.80,0,,1
-legrand-other,Legrand: other items,4220 18,Legrand,57855.93,57855.93,0,630,1
-legrand-other,Legrand: other items,4220 23,Legrand,74915.25,74915.25,0,,1
-legrand-other,Legrand: other items,4222 64,Legrand,85186.44,85186.44,0,800,1
-legrand-other,Legrand: other items,4222 69,Legrand,106279.66,106279.66,0,,1
-legrand-other,Legrand: other items,4222 70,Legrand,150008.47,150008.47,0,,1
-legrand-other,Legrand: other items,4222 66,Legrand,190491.53,190491.53,0,1250,1
-legrand-other,Legrand: other items,4222 71,Legrand,200016.95,200016.95,0,,1
-legrand-other,Legrand: other items,4206 05,Legrand,33389.83,33389.83,0,100,1
-legrand-other,Legrand: other items,4206 15,Legrand,36855.93,36855.93,0,,1
-legrand-other,Legrand: other items,4206 07,Legrand,41711.86,41711.86,0,160,1
-legrand-other,Legrand: other items,4206 17,Legrand,51864.41,51864.41,0,,1
-legrand-other,Legrand: other items,4206 08,Legrand,51364.41,51364.41,0,200,1
-legrand-other,Legrand: other items,4206 18,Legrand,63203.39,63203.39,0,,1
-legrand-other,Legrand: other items,4206 09,Legrand,54593.22,54593.22,0,250,1
-legrand-other,Legrand: other items,4206 19,Legrand,65796.61,65796.61,0,,1
-legrand-other,Legrand: other items,4220 29,Legrand,55305.08,55305.08,0,320,1
-legrand-other,Legrand: other items,4220 34,Legrand,68491.53,68491.53,0,,1
-legrand-other,Legrand: other items,4220 30,Legrand,55313.56,55313.56,0,70 KA 400,1
-legrand-other,Legrand: other items,4220 35,Legrand,68491.53,68491.53,0,,1
-legrand-other,Legrand: other items,4220 31,Legrand,64576.27,64576.27,0,500,1
-legrand-other,Legrand: other items,4220 36,Legrand,83203.39,83203.39,0,,1
-legrand-other,Legrand: other items,4220 32,Legrand,67872.88,67872.88,0,630,1
-legrand-other,Legrand: other items,4220 37,Legrand,89949.15,89949.15,0,,1
-legrand-other,Legrand: other items,4222 76,Legrand,125949.15,125949.15,0,800,1
-legrand-other,Legrand: other items,4222 81,Legrand,157847.46,157847.46,0,,1
-legrand-other,Legrand: other items,4222 82,Legrand,267398.31,267398.31,0,,1
-legrand-other,Legrand: other items,4222 78,Legrand,193474.58,193474.58,0,1250,1
-legrand-other,Legrand: other items,4222 83,Legrand,333338.98,333338.98,0,within,1
 legrand-other,Legrand: other items,6687 71,Legrand,1974.58,1974.58,0,Pack Pack,1
 legrand-other,Legrand: other items,6687 73,Legrand,2050.85,2050.85,0,Pack Pack,1
 legrand-other,Legrand: other items,6687 81,Legrand,3838.98,3838.98,0,Pack Pack,1
@@ -8571,17 +8596,8 @@ legrand-other,Legrand: other items,0271 55,Legrand,2440.68,2440.68,0,Pack Pack,1
 legrand-other,Legrand: other items,0271 64,Legrand,3381.36,3381.36,0,Pack Pack,1
 legrand-other,Legrand: other items,0271 65,Legrand,3381.36,3381.36,0,Pack Pack,1
 legrand-other,Legrand: other items,6250 11,Legrand,406.78,406.78,0,Pack Pack,1
-legrand-other,Legrand: other items,4226 31,Legrand,1745.76,1745.76,0,400A,1
 legrand-other,Legrand: other items,6693 00,Legrand,177.97,177.97,0,Pack Pack,1
 legrand-other,Legrand: other items,6693 01,Legrand,220.34,220.34,0,Pack Pack,1
-legrand-other,Legrand: other items,0648 71,Legrand,683.05,683.05,0,Pack of 3*4 Extra Removable Stickers for Fixing A Wireless Control,1/25
-legrand-other,Legrand: other items,6540 32,Legrand,2991.53,2991.53,0,DISQ 60 1 6A SKT WH,1
-legrand-other,Legrand: other items,6540 29,Legrand,2991.53,2991.53,0,DISQ 60 1 6A SKT BL,1
-legrand-other,Legrand: other items,6540 30,Legrand,5313.56,5313.56,0,"or USB charging with quick, hassle-free installation. DISQ 60 1 USB A+C WH",
-legrand-other,Legrand: other items,6540 31,Legrand,5313.56,5313.56,0,DISQ 60 1 USB A+C BL,1
-legrand-other,Legrand: other items,6540 33,Legrand,5288.14,5288.14,0,15W CABLE OUTLET WH,1
-legrand-other,Legrand: other items,6540 36,Legrand,5288.14,5288.14,0,15W CABLE OUTLET BL,1
-legrand-other,Legrand: other items,6540 39,Legrand,5703.39,5703.39,0,C 15W CABLE OUTLET BL-METAL,1
 legrand-other,Legrand: other items,0 880 80,Legrand,,,0,12 (3 x 4) +,
 legrand-other,Legrand: other items,0 807 09,Legrand,,,0,FRAME,
 legrand-other,Legrand: other items,0 880 90,Legrand,,,0,,
@@ -8613,31 +8629,6 @@ legrand-other,Legrand: other items,0 807 30,Legrand,,,0,FRAME,
 legrand-other,Legrand: other items,0 807 31,Legrand,,,0,,
 legrand-other,Legrand: other items,0 807 32,Legrand,,,0,,
 legrand-other,Legrand: other items,0 807 55,Legrand,,,0,1: From 90 mm to 200 mm with the fixing kit for elevating and leveling,
-legrand-other,Legrand: other items,0337 57,Legrand,,,0,It can accept a maximum of 4 automatic extraction cassettes: Used to blank the panel n 1,
-legrand-other,Legrand: other items,0337 91,Legrand,,,0,"19"" panel - 1 U n",1
-legrand-other,Legrand: other items,0337 58,Legrand,,,0,Empty flat panel to be equipped with cassettes Blanking Cassette - copper,
-legrand-other,Legrand: other items,0337 93,Legrand,,,0,"19"" panel - 1 U n",1
-legrand-other,Legrand: other items,0327 78,Legrand,,,0,Length 500 m n 500,1
-legrand-other,Legrand: other items,0337 92,Legrand,,,0,"19"" panel - 1 U n",1
-legrand-other,Legrand: other items,0337 94,Legrand,,,0,"19"" panel - 1 U n",1
-legrand-other,Legrand: other items,0337 73,Legrand,,,0,UTP n 1,
-legrand-other,Legrand: other items,0327 77,Legrand,,,0,Length 500 m n 500,1
-legrand-other,Legrand: other items,0337 75,Legrand,,,0,STP n 1,
-legrand-other,Legrand: other items,0337 56,Legrand,,,0,n 10,
-legrand-other,Legrand: other items,0518 82,Legrand,,,0,Length 1 m n,1
-legrand-other,Legrand: other items,0518 83,Legrand,,,0,Length 2 m n,1
-legrand-other,Legrand: other items,0517 82,Legrand,,,0,Empty flat panel to be equipped with cassettes Blanking Cassette - copper,
-legrand-other,Legrand: other items,0518 84,Legrand,,,0,For use with new generation Length 3 m,
-legrand-other,Legrand: other items,0337 59,Legrand,,,0,Quick-Fix; they provide side n 1,
-legrand-other,Legrand: other items,0518 85,Legrand,,,0,Length 5 m n,1
-legrand-other,Legrand: other items,0518 78,Legrand,,,0,Length 1 m,1
-legrand-other,Legrand: other items,0337 55,Legrand,,,0,Empty flat panel to be equipped with cassettes Blanking Cassette - copper - n 1,
-legrand-other,Legrand: other items,0518 80,Legrand,,,0,of the cassette Length 3 m,1
-legrand-other,Legrand: other items,0518 81,Legrand,,,0,Length 5 m,1
-legrand-other,Legrand: other items,0518 74,Legrand,,,0,Length 1 m,1
-legrand-other,Legrand: other items,0337 95,Legrand,,,0,Empty removable cassette to n 1,
-legrand-other,Legrand: other items,0518 75,Legrand,,,0,Length 2 m,1
-legrand-other,Legrand: other items,0518 77,Legrand,,,0,installation and maintenance Length 5 m,1
 legrand-power-quality,"Legrand capacitors, reactors and power quality",IEC61439,Legrand,,,0,complying,
 legrand-power-quality,"Legrand capacitors, reactors and power quality",5150 53,Legrand,3644.07,3644.07,0,440 V,1
 legrand-power-quality,"Legrand capacitors, reactors and power quality",5150 12,Legrand,661.02,661.02,0,1 kVAr Resin heavy duty 440 V,1
@@ -10668,6 +10659,7 @@ legrand-wiring-devices,"Legrand switches, sockets and cover plates",AC27110MW,Le
 legrand-wiring-devices,"Legrand switches, sockets and cover plates",AC27111MW,Legrand,7955.93,7955.93,0,16A - Key Card Switch with RFID - 230V - 2 Module,1/20
 legrand-wiring-devices,"Legrand switches, sockets and cover plates",AC628MW,Legrand,674.58,674.58,0,230V - 2 Module,1/5/50
 legrand-wiring-devices,"Legrand switches, sockets and cover plates",679255,Legrand,198.31,198.31,0,Key Fob for Key Card Switch White,1
+legrand-wiring-devices,"Legrand switches, sockets and cover plates",0648 71,Legrand,683.05,683.05,0,Pack of 3*4 Extra Removable Stickers for Fixing A Wireless Control,1/25
 legrand-wiring-devices,"Legrand switches, sockets and cover plates",6794 36,Legrand,1457.63,1457.63,0,Rotary Dimmer - 400 Watts - 1 Module,5/50
 legrand-wiring-devices,"Legrand switches, sockets and cover plates",6794 62,Legrand,294.92,294.92,0,Telephone Socket - RJ11 - 1 Module,1/20/200
 legrand-wiring-devices,"Legrand switches, sockets and cover plates",6794 37,Legrand,2213.56,2213.56,0,Rotary Light Dimmer - 500 Watts - 2 Module,10/100
@@ -11485,6 +11477,13 @@ legrand-wiring-devices,"Legrand switches, sockets and cover plates",6813 62,Legr
 legrand-wiring-devices,"Legrand switches, sockets and cover plates",6813 63,Legrand,572.88,572.88,0,Cover Plate with Frame - 12 Module - Rose Gold,10
 legrand-wiring-devices,"Legrand switches, sockets and cover plates",6813 64,Legrand,622.03,622.03,0,Cover Plate with Frame - 16 Module - Rose Gold,10
 legrand-wiring-devices,"Legrand switches, sockets and cover plates",6813 65,Legrand,659.32,659.32,0,Cover Plate with Frame - 18 Module - Rose Gold,10
+legrand-wiring-devices,"Legrand switches, sockets and cover plates",6540 32,Legrand,2991.53,2991.53,0,DISQ 60 1 6A SKT WH,1
+legrand-wiring-devices,"Legrand switches, sockets and cover plates",6540 29,Legrand,2991.53,2991.53,0,DISQ 60 1 6A SKT BL,1
+legrand-wiring-devices,"Legrand switches, sockets and cover plates",6540 30,Legrand,5313.56,5313.56,0,"or USB charging with quick, hassle-free installation. DISQ 60 1 USB A+C WH",
+legrand-wiring-devices,"Legrand switches, sockets and cover plates",6540 31,Legrand,5313.56,5313.56,0,DISQ 60 1 USB A+C BL,1
+legrand-wiring-devices,"Legrand switches, sockets and cover plates",6540 33,Legrand,5288.14,5288.14,0,15W CABLE OUTLET WH,1
+legrand-wiring-devices,"Legrand switches, sockets and cover plates",6540 36,Legrand,5288.14,5288.14,0,15W CABLE OUTLET BL,1
+legrand-wiring-devices,"Legrand switches, sockets and cover plates",6540 39,Legrand,5703.39,5703.39,0,C 15W CABLE OUTLET BL-METAL,1
 legrand-door-entry,Legrand video door entry and movement detectors,AC4442MW,Legrand,5103.39,5103.39,0,Triple RCA Socket (Audio & Video) - 1,1/20
 legrand-door-entry,Legrand video door entry and movement detectors,AC4442MB,Legrand,5530.51,5530.51,0,DP - 2 Way - ON/OFF Triple RCA Socket (Audio & Video) - 1 Module,1/20
 legrand-door-entry,Legrand video door entry and movement detectors,AC4442MT,Legrand,5530.51,5530.51,0,Triple RCA Socket (Audio & Video) - 1 Module,1/20
@@ -15102,6 +15101,7 @@ siemens-meters,"Siemens energy meters, power monitoring and time switches",7LF53
 siemens-meters,"Siemens energy meters, power monitoring and time switches",7LF53010,Siemens,17600.00,17600.00,0,l u Synchronous time switches without power 16,
 siemens-meters,"Siemens energy meters, power monitoring and time switches",7LF49410,Siemens,71885.00,71885.00,0,USB adapter and software,
 siemens-meters,"Siemens energy meters, power monitoring and time switches",7LF49411,Siemens,7320.00,7320.00,0,"Data key profi, astro",
+siemens-meters,"Siemens energy meters, power monitoring and time switches",7KN11110MC00,Siemens,,,0,S Applications: S,
 siemens-meters,"Siemens energy meters, power monitoring and time switches",7KM3120-0BA01-1DA0,Siemens,,,0,PAC 3120 with integrated RS 485 port,
 siemens-meters,"Siemens energy meters, power monitoring and time switches",7KM3220-0BA01-1DA0,Siemens,,,0,t PAC 3220 with integrated dual,
 siemens-meters,"Siemens energy meters, power monitoring and time switches",7KM4220-0BA01-1EA0,Siemens,,,0,g PAC 4220 with integrated ethernet,
@@ -17023,70 +17023,292 @@ siemens-contactors,"Siemens contactors (SIRIUS 3RT, 3TS, 3TF)",3RF2130-1AA45,Sie
 siemens-contactors,"Siemens contactors (SIRIUS 3RT, 3TS, 3TF)",3RF2150-1AA45,Siemens,24005.00,24005.00,0,Available till stocks last Communication capable Power Contactors - 50,
 siemens-contactors,"Siemens contactors (SIRIUS 3RT, 3TS, 3TF)",3RF2170-1AA45,Siemens,27850.00,27850.00,0,Available till stocks last Communication capable Power Contactors - 70,
 siemens-contactors,"Siemens contactors (SIRIUS 3RT, 3TS, 3TF)",3RF2190-1AA45,Siemens,34450.00,34450.00,0,Available till stocks last Communication capable Power Contactors - 90,
-siemens-other,Siemens low-voltage: other items,3VS1300-0MB00,Siemens,9935.00,9935.00,0,0.1 - 0.16,
-siemens-other,Siemens low-voltage: other items,3VS1300-1MB00,Siemens,11910.00,11910.00,0,1,
-siemens-other,Siemens low-voltage: other items,3VS1300-0MC00,Siemens,9935.00,9935.00,0,0.16 - 0.24,
-siemens-other,Siemens low-voltage: other items,3VS1300-1MC00,Siemens,11910.00,11910.00,0,1,
-siemens-other,Siemens low-voltage: other items,3VS1300-0MD00,Siemens,12030.00,12030.00,0,0.24 - 0.4,
-siemens-other,Siemens low-voltage: other items,3VS1300-1MD00,Siemens,12030.00,12030.00,0,,
-siemens-other,Siemens low-voltage: other items,3VS1300-0ME00,Siemens,13550.00,13550.00,0,0.4 - 0.6,
-siemens-other,Siemens low-voltage: other items,3VS1300-1ME00,Siemens,13550.00,13550.00,0,,
-siemens-other,Siemens low-voltage: other items,3VS1300-0MF00,Siemens,14070.00,14070.00,0,0.6 - 1,
-siemens-other,Siemens low-voltage: other items,3VS1300-1MF00,Siemens,14070.00,14070.00,0,,
-siemens-other,Siemens low-voltage: other items,3VS1300-0MG00,Siemens,11660.00,11660.00,0,1 - 1.6,
-siemens-other,Siemens low-voltage: other items,3VS1300-1MG00,Siemens,14210.00,14210.00,0,1,
-siemens-other,Siemens low-voltage: other items,3VS1300-0MH00,Siemens,11660.00,11660.00,0,1.6 - 2.4,
-siemens-other,Siemens low-voltage: other items,3VS1300-1MH00,Siemens,14210.00,14210.00,0,1,
-siemens-other,Siemens low-voltage: other items,3VS1300-0NH00,Siemens,12200.00,12200.00,0,2 - 3.2,
-siemens-other,Siemens low-voltage: other items,3VS1300-1NH00,Siemens,14330.00,14330.00,0,1,
-siemens-other,Siemens low-voltage: other items,3VS1300-0MJ00,Siemens,12200.00,12200.00,0,2.4 - 4,
-siemens-other,Siemens low-voltage: other items,3VS1300-1MJ00,Siemens,14330.00,14330.00,0,1,
-siemens-other,Siemens low-voltage: other items,3VS1300-0NJ00,Siemens,12200.00,12200.00,0,3.2 - 5,
-siemens-other,Siemens low-voltage: other items,3VS1300-1NJ00,Siemens,14330.00,14330.00,0,1,
-siemens-other,Siemens low-voltage: other items,3VS1300-0MK00,Siemens,12200.00,12200.00,0,4 - 6,
-siemens-other,Siemens low-voltage: other items,3VS1300-1MK00,Siemens,14330.00,14330.00,0,1,
-siemens-other,Siemens low-voltage: other items,3VS1300-0NK00,Siemens,12200.00,12200.00,0,5 - 8,
-siemens-other,Siemens low-voltage: other items,3VS1300-1NK00,Siemens,14480.00,14480.00,0,1,
-siemens-other,Siemens low-voltage: other items,3VS1300-0ML00,Siemens,12320.00,12320.00,0,6 - 10,
-siemens-other,Siemens low-voltage: other items,3VS1300-1ML00,Siemens,14480.00,14480.00,0,1,
-siemens-other,Siemens low-voltage: other items,3VS1300-0NL00,Siemens,14150.00,14150.00,0,8 - 13,
-siemens-other,Siemens low-voltage: other items,3VS1300-1NL00,Siemens,15890.00,15890.00,0,,
-siemens-other,Siemens low-voltage: other items,3VS1300-0MM00,Siemens,14815.00,14815.00,0,10 - 16,
-siemens-other,Siemens low-voltage: other items,3VS1300-1MM00,Siemens,16620.00,16620.00,0,,
-siemens-other,Siemens low-voltage: other items,3VS1300-0MN00,Siemens,15090.00,15090.00,0,14 - 20,
-siemens-other,Siemens low-voltage: other items,3VS1300-1MN00,Siemens,16940.00,16940.00,0,,
-siemens-other,Siemens low-voltage: other items,3VS1300-0MP00,Siemens,16835.00,16835.00,0,18 - 25,
-siemens-other,Siemens low-voltage: other items,3VS1300-1MP00,Siemens,18080.00,18080.00,0,,
-siemens-other,Siemens low-voltage: other items,7KN11110MC00,Siemens,,,0,S Applications: S,
-siemens-other,Siemens low-voltage: other items,3SU1000-0AB_0-0AA0,Siemens,2210.00,2210.00,0,,
-siemens-other,Siemens low-voltage: other items,3SU1050-0AB_0-0AA0,Siemens,2855.00,2855.00,0,,
-siemens-other,Siemens low-voltage: other items,3SU1001-0AB_0-0AA0,Siemens,3080.00,3080.00,0,,
-siemens-other,Siemens low-voltage: other items,3SU1051-0AB_0-0AA0,Siemens,3480.00,3480.00,0,,
-siemens-other,Siemens low-voltage: other items,3SU1002-2BF_0-0AA0,Siemens,4790.00,4790.00,0,"mm, round, plastic, O-I, latching, actuating",
-siemens-other,Siemens low-voltage: other items,3SU1052-2BF_0-0AA0,Siemens,5335.00,5335.00,0,,
-siemens-other,Siemens low-voltage: other items,3SU1002-2BL_0-0AA0,Siemens,4790.00,4790.00,0,,
-siemens-other,Siemens low-voltage: other items,3SU1052-2BL_0-0AA0,Siemens,5335.00,5335.00,0,,
-siemens-other,Siemens low-voltage: other items,3SU1000-4BF01-0AA0,Siemens,11660.00,11660.00,0,,
-siemens-other,Siemens low-voltage: other items,3SU1050-4BF01-0AA0,Siemens,12665.00,12665.00,0,,
-siemens-other,Siemens low-voltage: other items,3SU1000-4BL01-0AA0,Siemens,12305.00,12305.00,0,"positions I-O-II, latching, actuating angle",
-siemens-other,Siemens low-voltage: other items,3SU1050-4BL01-0AA0,Siemens,13350.00,13350.00,0,,
-siemens-other,Siemens low-voltage: other items,3SU1000-1HB20-0AA0,Siemens,9270.00,9270.00,0,"22 mm, round, red, 40 mm, positive latching",
-siemens-other,Siemens low-voltage: other items,3SU1050-1HB20-0AA0,Siemens,10190.00,10190.00,0,,
-siemens-other,Siemens low-voltage: other items,3SU1001-1HB20-0AA0,Siemens,9720.00,9720.00,0,"illuminable, 22 mm, round, red, 40 mm",
-siemens-other,Siemens low-voltage: other items,3SU1051-1HB20-0AA0,Siemens,11310.00,11310.00,0,,
-siemens-other,Siemens low-voltage: other items,3SU1000-3BB42-0AK0,Siemens,4955.00,4955.00,0,,
-siemens-other,Siemens low-voltage: other items,3SU1050-3BB42-0AK0,Siemens,6030.00,6030.00,0,,
-siemens-other,Siemens low-voltage: other items,3SU1001-6AA_0-0AA0,Siemens,1805.00,1805.00,0,"Indicator lights, 22 mm, round, lens, smooth",
-siemens-other,Siemens low-voltage: other items,3SU1051-6AA_0-0AA0,Siemens,2090.00,2090.00,0,,
-siemens-other,Siemens low-voltage: other items,3SU1401-1BB_0-1AA0,Siemens,3480.00,3480.00,0,24V AC/DC *,
-siemens-other,Siemens low-voltage: other items,3SU1401-1BC_0-1AA0,Siemens,6145.00,6145.00,0,Contact 110V AC,
-siemens-other,Siemens low-voltage: other items,3SU1400-1AA10-1FA0,Siemens,3740.00,3740.00,0,1NO+1NC,
-siemens-other,Siemens low-voltage: other items,3SU1401-1BF_0-1AA0,Siemens,6145.00,6145.00,0,Modules 230V AC,
-siemens-other,Siemens low-voltage: other items,3SU1400-1AA10-1DA0,Siemens,5160.00,5160.00,0,2NO,
-siemens-other,Siemens low-voltage: other items,3SU1401-1BG_0-1AA0,Siemens,4190.00,4190.00,0,Modules 6 … 24 V AC/DC,
-siemens-other,Siemens low-voltage: other items,3SU1400-1AA10-1EA0,Siemens,5160.00,5160.00,0,2NC,
-siemens-other,Siemens low-voltage: other items,3SU1900-0DY30-0AA0,Siemens,3720.00,3720.00,0,Protective collar for,
-siemens-other,Siemens low-voltage: other items,3SU1401-1BH_0-1AA0,Siemens,7430.00,7430.00,0,24 … 240V AC/DC,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0MB00,Siemens,9935.00,9935.00,0,0.1 - 0.16,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1MB00,Siemens,11910.00,11910.00,0,1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0MC00,Siemens,9935.00,9935.00,0,0.16 - 0.24,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1MC00,Siemens,11910.00,11910.00,0,1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0MD00,Siemens,12030.00,12030.00,0,0.24 - 0.4,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1MD00,Siemens,12030.00,12030.00,0,,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0ME00,Siemens,13550.00,13550.00,0,0.4 - 0.6,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1ME00,Siemens,13550.00,13550.00,0,,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0MF00,Siemens,14070.00,14070.00,0,0.6 - 1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1MF00,Siemens,14070.00,14070.00,0,,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0MG00,Siemens,11660.00,11660.00,0,1 - 1.6,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1MG00,Siemens,14210.00,14210.00,0,1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0MH00,Siemens,11660.00,11660.00,0,1.6 - 2.4,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1MH00,Siemens,14210.00,14210.00,0,1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0NH00,Siemens,12200.00,12200.00,0,2 - 3.2,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1NH00,Siemens,14330.00,14330.00,0,1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0MJ00,Siemens,12200.00,12200.00,0,2.4 - 4,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1MJ00,Siemens,14330.00,14330.00,0,1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0NJ00,Siemens,12200.00,12200.00,0,3.2 - 5,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1NJ00,Siemens,14330.00,14330.00,0,1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0MK00,Siemens,12200.00,12200.00,0,4 - 6,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1MK00,Siemens,14330.00,14330.00,0,1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0NK00,Siemens,12200.00,12200.00,0,5 - 8,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1NK00,Siemens,14480.00,14480.00,0,1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0ML00,Siemens,12320.00,12320.00,0,6 - 10,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1ML00,Siemens,14480.00,14480.00,0,1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0NL00,Siemens,14150.00,14150.00,0,8 - 13,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1NL00,Siemens,15890.00,15890.00,0,,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0MM00,Siemens,14815.00,14815.00,0,10 - 16,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1MM00,Siemens,16620.00,16620.00,0,,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0MN00,Siemens,15090.00,15090.00,0,14 - 20,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1MN00,Siemens,16940.00,16940.00,0,,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-0MP00,Siemens,16835.00,16835.00,0,18 - 25,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3VS1300-1MP00,Siemens,18080.00,18080.00,0,,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-1A,Siemens,5760.00,5760.00,0,"1 * Three-phase busbars with infeed For 2 motor starter protectors with screw or S00, S0",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-6A,Siemens,,,0,(incl. end cover) spring-type terminals With infeed on the left,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-1E,Siemens,5760.00,5760.00,0,"For 2 motor starter protectors with screw or S00, S0",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-4A,Siemens,3470.00,3470.00,0,"2 + Three-phase busbars for system For 2 motor starter protectors with screw or S00, S0",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-5BA00,Siemens,,,0,expansion (incl. spring-type terminals,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-4B,Siemens,4640.00,4640.00,0,"For 3 motor starter protectors with screw or S00, S0",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-5E,Siemens,2605.00,2605.00,0,Extra-wide expansion plugs,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-5FA00,Siemens,3960.00,3960.00,0,5 + Terminal blocks for device infeed,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2927-5AA00,Siemens,1020.00,1020.00,0,3RV29 Infeed system - S0,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-5CA00,Siemens,1020.00,1020.00,0,For Screw-type terminals S00,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1927-5AA00,Siemens,1220.00,1220.00,0,3RV29 Infeed system - S0,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2927-7AA00,Siemens,860.00,860.00,0,"7 ^ Contactor bases for mounting direct- For contactors contactors S00, S0",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-5D,Siemens,4160.00,4160.00,0,"8 + Terminal blocks for integration of single-phase, two-phase and",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0AA10,Siemens,13200.00,13200.00,0,0.16 0.11...0.16,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0AA10,Siemens,16705.00,16705.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0AC10,Siemens,12980.00,12980.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0AA10,Siemens,22465.00,22465.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0BA10,Siemens,13200.00,13200.00,0,0.2 0.14...0.2,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0BA10,Siemens,16705.00,16705.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0BC10,Siemens,12980.00,12980.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0BA10,Siemens,22465.00,22465.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0CA10,Siemens,13200.00,13200.00,0,0.25 0.18...0.25,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0CA10,Siemens,16705.00,16705.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0CC10,Siemens,12980.00,12980.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0CA10,Siemens,22465.00,22465.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0DA10,Siemens,13200.00,13200.00,0,0.32 0.22...0.32,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0DA10,Siemens,16705.00,16705.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0DC10,Siemens,12980.00,12980.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0DA10,Siemens,22465.00,22465.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0EA10,Siemens,13200.00,13200.00,0,0.4 0.28...0.4,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0EA10,Siemens,16705.00,16705.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0EC10,Siemens,12980.00,12980.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0EA10,Siemens,22465.00,22465.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0FA10,Siemens,15245.00,15245.00,0,0.5 0.35...0.5,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0FA10,Siemens,19265.00,19265.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0FC10,Siemens,14930.00,14930.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0FA10,Siemens,22465.00,22465.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0GA10,Siemens,15245.00,15245.00,0,0.63 0.45...0.63,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0GA10,Siemens,19265.00,19265.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0GC10,Siemens,14930.00,14930.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0GA10,Siemens,22465.00,22465.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0HA10,Siemens,15245.00,15245.00,0,0.8 0.55...0.8,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0HA10,Siemens,19265.00,19265.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0HC10,Siemens,14930.00,14930.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0HA10,Siemens,22465.00,22465.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0JA10,Siemens,19265.00,19265.00,0,1 0.7...1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0JA10,Siemens,19265.00,19265.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0JC10,Siemens,14930.00,14930.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0JA10,Siemens,23790.00,23790.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0KA10,Siemens,15695.00,15695.00,0,1.25 0.9...1.25,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0KA10,Siemens,19265.00,19265.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0KC10,Siemens,14930.00,14930.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0KA10,Siemens,23790.00,23790.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1AA10,Siemens,15695.00,15695.00,0,S00 1.6 1.1...1.6,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1AA10,Siemens,19265.00,19265.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1AC10,Siemens,14930.00,14930.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1AA10,Siemens,23790.00,23790.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1BA10,Siemens,15695.00,15695.00,0,2 1.4...2,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1BA10,Siemens,19265.00,19265.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1BC10,Siemens,23790.00,23790.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1BA10,Siemens,23790.00,23790.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1CA10,Siemens,15830.00,15830.00,0,2.5 1.8...2.5,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1CA10,Siemens,19440.00,19440.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1CC10,Siemens,15355.00,15355.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1CA10,Siemens,23790.00,23790.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1DA10,Siemens,15980.00,15980.00,0,3.2 2.2...3.2,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1DA10,Siemens,19985.00,19985.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1DC10,Siemens,15485.00,15485.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1DA10,Siemens,23790.00,23790.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1EA10,Siemens,15980.00,15980.00,0,4 2.8...4,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1EA10,Siemens,19985.00,19985.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1EC10,Siemens,15485.00,15485.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1EA10,Siemens,23790.00,23790.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1FA10,Siemens,16440.00,16440.00,0,5 3.5...5,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1FA10,Siemens,15650.00,15650.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1FC10,Siemens,15650.00,15650.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1FA10,Siemens,24000.00,24000.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1GA10,Siemens,16440.00,16440.00,0,6.3 4.5...6.3,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1GA10,Siemens,15935.00,15935.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1GC10,Siemens,15935.00,15935.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1GA10,Siemens,24000.00,24000.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1HA10,Siemens,16980.00,16980.00,0,8 5.5...8,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1HA10,Siemens,21470.00,21470.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1HC10,Siemens,16610.00,16610.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1HA10,Siemens,24000.00,24000.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1JA10,Siemens,17630.00,17630.00,0,10 7...10,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1JA10,Siemens,21655.00,21655.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1JC10,Siemens,16770.00,16770.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1JA10,Siemens,26285.00,26285.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1KA10,Siemens,18985.00,18985.00,0,12.5 9...12.5,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1KA10,Siemens,22910.00,22910.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1KC10,Siemens,17790.00,17790.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1KA10,Siemens,26285.00,26285.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-4AA10,Siemens,22135.00,22135.00,0,16 10…16,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-4AA10,Siemens,25740.00,25740.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-4AC10,Siemens,20030.00,20030.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-4AA10,Siemens,26285.00,26285.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2021-4AA10,Siemens,22380.00,22380.00,0,16 10 ... 16,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2121-4AA10,Siemens,26580.00,26580.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2321-4AC10,Siemens,20250.00,20250.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2421-4AA10,Siemens,27080.00,27080.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2021-4BA10,Siemens,23905.00,23905.00,0,20 13 ... 20,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2121-4BA10,Siemens,29700.00,29700.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2321-4BC10,Siemens,28490.00,28490.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2421-4BA10,Siemens,28490.00,28490.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2021-4CA10,Siemens,29700.00,29700.00,0,22 16 ... 22,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2121-4CA10,Siemens,29700.00,29700.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2321-4CC10,Siemens,23305.00,23305.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2421-4CA10,Siemens,47300.00,47300.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2021-4DA10,Siemens,24150.00,24150.00,0,25 18 ... 25,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2121-4DA10,Siemens,29700.00,29700.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2321-4DC10,Siemens,52885.00,52885.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2421-4DA10,Siemens,52885.00,52885.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2021-4NA10,Siemens,40315.00,40315.00,0,28 23 ... 28,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2121-4NA10,Siemens,66685.00,66685.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2321-4NC10,Siemens,38825.00,38825.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2021-4EA10,Siemens,40315.00,40315.00,0,32 27 ... 32,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2121-4EA10,Siemens,66685.00,66685.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2321-4EC10,Siemens,38825.00,38825.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2021-4PA10,Siemens,46075.00,46075.00,0,36 30 ... 36,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2321-4PC10,Siemens,44790.00,44790.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2021-4FA10,Siemens,46075.00,46075.00,0,40 34 ... 40,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2321-4FC10,Siemens,44790.00,44790.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4DA10,Siemens,42985.00,42985.00,0,25 18 ... 25,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4DA10,Siemens,68090.00,68090.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4DC10,Siemens,53995.00,53995.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2431-4DA10,Siemens,53995.00,53995.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4EA10,Siemens,42985.00,42985.00,0,32 22 ... 32,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4EA10,Siemens,68090.00,68090.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4EC10,Siemens,65030.00,65030.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2431-4EA10,Siemens,65030.00,65030.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4PA10,Siemens,47330.00,47330.00,0,36 28 ... 36,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4PA10,Siemens,74990.00,74990.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4PC10,Siemens,45290.00,45290.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2431-4PA10,Siemens,71765.00,71765.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4UA10,Siemens,47330.00,47330.00,0,40 32 ... 40,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4UA10,Siemens,74990.00,74990.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4UC10,Siemens,45290.00,45290.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2431-4UA10,Siemens,71765.00,71765.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4VA10,Siemens,57780.00,57780.00,0,45 35 ... 45,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4VA10,Siemens,78755.00,78755.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4VC10,Siemens,54625.00,54625.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2431-4VA10,Siemens,73130.00,73130.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4WA10,Siemens,58880.00,58880.00,0,52 42 ... 52,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4WA10,Siemens,78755.00,78755.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4WC10,Siemens,54625.00,54625.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2431-4WA10,Siemens,73130.00,73130.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4XA10,Siemens,59630.00,59630.00,0,59 49 ... 59,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4XA10,Siemens,82795.00,82795.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4XC10,Siemens,55070.00,55070.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2431-4XA10,Siemens,75810.00,75810.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4JA10,Siemens,60770.00,60770.00,0,65 54 ... 65,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4JA10,Siemens,82795.00,82795.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4JC10,Siemens,55070.00,55070.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2431-4JA10,Siemens,75810.00,75810.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4KA10,Siemens,63755.00,63755.00,0,73 62 ... 73,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4KA10,Siemens,86940.00,86940.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4KC10,Siemens,57830.00,57830.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4RA10,Siemens,63755.00,63755.00,0,80 70 ... 80,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4RA10,Siemens,86940.00,86940.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4RC10,Siemens,57830.00,57830.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2041-4HA10,Siemens,59790.00,59790.00,0,50 36 ... 50,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2142-4HA10,Siemens,,,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2341-4HC10,Siemens,54895.00,54895.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2041-4JA10,Siemens,60350.00,60350.00,0,63 45 ... 63,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2142-4JA10,Siemens,,,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2341-4JC10,Siemens,55405.00,55405.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2041-4KA10,Siemens,63355.00,63355.00,0,75 57 ... 75,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2142-4KA10,Siemens,88530.00,88530.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2341-4KC10,Siemens,58220.00,58220.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2041-4RA10,Siemens,63355.00,63355.00,0,84 65 ... 84,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2142-4RA10,Siemens,,,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2341-4RC10,Siemens,58220.00,58220.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2041-4YA10,Siemens,64560.00,64560.00,0,93 75 ... 93,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2142-4YA10,Siemens,88530.00,88530.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2341-4YC10,Siemens,58220.00,58220.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2041-4MA10,Siemens,65150.00,65150.00,0,100 80 ... 100,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2142-4MA10,Siemens,,,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2341-4MC10,Siemens,58740.00,58740.00,0,Motor Protection Circuit Breakers - 3RV,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4DA10,Siemens,55230.00,55230.00,0,25 18 ... 25,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4DC10,Siemens,47575.00,47575.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4EA10,Siemens,59795.00,59795.00,0,32 22 ... 32,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4EC10,Siemens,47575.00,47575.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4PA10,Siemens,64400.00,64400.00,0,36 28 ... 36,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4PC10,Siemens,52885.00,52885.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4UA10,Siemens,69300.00,69300.00,0,40 32 ... 40,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4UC10,Siemens,65480.00,65480.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4VA10,Siemens,76675.00,76675.00,0,45 35 ... 45,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4VC10,Siemens,65480.00,65480.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4WA10,Siemens,77370.00,77370.00,0,52 42 ... 52,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4WC10,Siemens,66080.00,66080.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4XA10,Siemens,78060.00,78060.00,0,59 49 ... 59,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4XC10,Siemens,66080.00,66080.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4JA10,Siemens,78060.00,78060.00,0,65 54 ... 65,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4JC10,Siemens,66080.00,66080.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4KA10,Siemens,88640.00,88640.00,0,73 62 ... 73,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4KC10,Siemens,69395.00,69395.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4RA10,Siemens,93410.00,93410.00,0,80 70 ... 80,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4RC10,Siemens,69395.00,69395.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4FA10,Siemens,69410.00,69410.00,0,40 28 ... 40,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2142-4FA10,Siemens,76640.00,76640.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2342-4FC10,Siemens,70740.00,70740.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4HA10,Siemens,77730.00,77730.00,0,50 36 ... 50,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2342-4HC10,Siemens,75080.00,75080.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4JA10,Siemens,78805.00,78805.00,0,63 45 ... 63,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2342-4JC10,Siemens,75080.00,75080.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4KA10,Siemens,90000.00,90000.00,0,S3 75 57 ... 75,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2342-4KC10,Siemens,78835.00,78835.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4RA10,Siemens,94010.00,94010.00,0,84 65 ... 84,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2342-4RC10,Siemens,78835.00,78835.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4YA10,Siemens,94010.00,94010.00,0,93 75 ... 93,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2342-4YC10,Siemens,78835.00,78835.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4MA10,Siemens,94865.00,94865.00,0,100 80 ... 100,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2342-4MC10,Siemens,79555.00,79555.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4SB10,Siemens,52775.00,52775.00,0,14 9.5 ... 14 208 65 1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4TB10,Siemens,52775.00,52775.00,0,17 12 ... 17 260 65,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4BB10,Siemens,52775.00,52775.00,0,20 14 ... 20 260 65 1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4DB10,Siemens,58320.00,58320.00,0,25 18 ... 25 325 65,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4EB10,Siemens,62455.00,62455.00,0,32 22 ... 32 416 65,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4PB10,Siemens,65665.00,65665.00,0,S2 36 28 ... 36 520 65,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4UB10,Siemens,69200.00,69200.00,0,40 32 ... 40 585 65,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4VB10,Siemens,75655.00,75655.00,0,45 35 ... 45 650 65,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4WB10,Siemens,76830.00,76830.00,0,52 42 ... 52 741 65,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4XB10,Siemens,77675.00,77675.00,0,59 49 ... 59 845 65 1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4JB10,Siemens,77675.00,77675.00,0,65 54 ... 65 845 65 1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4FB10,Siemens,80510.00,80510.00,0,40 28 ... 40 520 100 1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4HB10,Siemens,80510.00,80510.00,0,50 36 ... 50 650 100 1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4JB10,Siemens,80510.00,80510.00,0,63 45 ... 63 819 100 1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4KB10,Siemens,80510.00,80510.00,0,S3 75 57 ... 75 975 100 1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4RB10,Siemens,80510.00,80510.00,0,84 65 ... 84 1170 100 1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4YB10,Siemens,80510.00,80510.00,0,93 75 ... 93 1300 100 1,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4MB10,Siemens,81240.00,81240.00,0,100 80 ... 100 1300 100,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0AA10,Siemens,10380.00,10380.00,0,0.11...0.16 1.1...1.6,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1AA10,Siemens,12820.00,12820.00,0,1.1...1.6,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0BA10,Siemens,10380.00,10380.00,0,0.14 ... 0.2,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1BA10,Siemens,12820.00,12820.00,0,1.4 ... 2,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0CA10,Siemens,10380.00,10380.00,0,0.18...0.25 1.8...2.5,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1CA10,Siemens,12820.00,12820.00,0,1.8...2.5,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0DA10,Siemens,10975.00,10975.00,0,0.22 ... 0.32 2.2 ... 3,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1DA10,Siemens,12870.00,12870.00,0,2.2 ... 3,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0EA10,Siemens,10975.00,10975.00,0,0.28...0.4 2.8...4,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1EA10,Siemens,13440.00,13440.00,0,2.8...4,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0FA10,Siemens,12725.00,12725.00,0,0.35 ... 0.5 3.5 ... 5,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1FA10,Siemens,13440.00,13440.00,0,3.5 ... 5,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0GA10,Siemens,12725.00,12725.00,0,0.45...0.63 4.5 ... 6,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1GA10,Siemens,13440.00,13440.00,0,4.5 ... 6,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0HA10,Siemens,12725.00,12725.00,0,0.55 ... 0.8 5.5 ... 8,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1HA10,Siemens,13440.00,13440.00,0,5.5 ... 8,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0JA10,Siemens,12725.00,12725.00,0,0.7...1 7 … 10,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1JA10,Siemens,13440.00,13440.00,0,7 … 10,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0KA10,Siemens,12820.00,12820.00,0,0.9 ... 1.25,
+siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1KA10,Siemens,14765.00,14765.00,0,9 … 12,
 siemens-relays,"Siemens relays, timers and monitoring relays",7UG0712-1AA20,Siemens,2915.00,2915.00,0,Line monitoring relay Self powered 3Ph-3W,
 siemens-relays,"Siemens relays, timers and monitoring relays",7UG0814-1CA20,Siemens,6830.00,6830.00,0,"Self powered 1Ph-2W, 3Ph-3W, 3Ph-4W",
 siemens-relays,"Siemens relays, timers and monitoring relays",7UG0818-1CA20,Siemens,6255.00,6255.00,0,"Self powered 3Ph-3W, 3Ph-4W",
@@ -17625,6 +17847,35 @@ siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SB59
 siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SB5823-7AH3,Siemens,5215.00,5215.00,0,3 Normal opaque push button - Green,
 siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SB5911-1AA,Siemens,145.00,145.00,0,1 Metallic holder for front connection,
 siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SB508,Siemens,145.00,145.00,0,"with 1NO contact block, ”FORWARD” actuators (when used outside",
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1000-0AB_0-0AA0,Siemens,2210.00,2210.00,0,,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1050-0AB_0-0AA0,Siemens,2855.00,2855.00,0,,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1001-0AB_0-0AA0,Siemens,3080.00,3080.00,0,,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1051-0AB_0-0AA0,Siemens,3480.00,3480.00,0,,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1002-2BF_0-0AA0,Siemens,4790.00,4790.00,0,"mm, round, plastic, O-I, latching, actuating",
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1052-2BF_0-0AA0,Siemens,5335.00,5335.00,0,,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1002-2BL_0-0AA0,Siemens,4790.00,4790.00,0,,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1052-2BL_0-0AA0,Siemens,5335.00,5335.00,0,,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1000-4BF01-0AA0,Siemens,11660.00,11660.00,0,,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1050-4BF01-0AA0,Siemens,12665.00,12665.00,0,,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1000-4BL01-0AA0,Siemens,12305.00,12305.00,0,"positions I-O-II, latching, actuating angle",
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1050-4BL01-0AA0,Siemens,13350.00,13350.00,0,,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1000-1HB20-0AA0,Siemens,9270.00,9270.00,0,"22 mm, round, red, 40 mm, positive latching",
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1050-1HB20-0AA0,Siemens,10190.00,10190.00,0,,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1001-1HB20-0AA0,Siemens,9720.00,9720.00,0,"illuminable, 22 mm, round, red, 40 mm",
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1051-1HB20-0AA0,Siemens,11310.00,11310.00,0,,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1000-3BB42-0AK0,Siemens,4955.00,4955.00,0,,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1050-3BB42-0AK0,Siemens,6030.00,6030.00,0,,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1001-6AA_0-0AA0,Siemens,1805.00,1805.00,0,"Indicator lights, 22 mm, round, lens, smooth",
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1051-6AA_0-0AA0,Siemens,2090.00,2090.00,0,,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1401-1BB_0-1AA0,Siemens,3480.00,3480.00,0,24V AC/DC *,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1401-1BC_0-1AA0,Siemens,6145.00,6145.00,0,Contact 110V AC,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1400-1AA10-1FA0,Siemens,3740.00,3740.00,0,1NO+1NC,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1401-1BF_0-1AA0,Siemens,6145.00,6145.00,0,Modules 230V AC,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1400-1AA10-1DA0,Siemens,5160.00,5160.00,0,2NO,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1401-1BG_0-1AA0,Siemens,4190.00,4190.00,0,Modules 6 … 24 V AC/DC,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1400-1AA10-1EA0,Siemens,5160.00,5160.00,0,2NC,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1900-0DY30-0AA0,Siemens,3720.00,3720.00,0,Protective collar for,
+siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1401-1BH_0-1AA0,Siemens,7430.00,7430.00,0,24 … 240V AC/DC,
 siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU10_,Siemens,980.00,980.00,0,Multiple version available _-_ _ _ _ - _ _ _ _,
 siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1500-0AA10-0AA0,Siemens,980.00,980.00,0,Holder to be selected along Plastic,
 siemens-push-buttons,"Siemens push buttons, stations and indicating lamps",3SU1550-0AA10-0AA0,Siemens,1080.00,1080.00,0,Signaling Elements Universal,
@@ -19492,258 +19743,6 @@ siemens-softstarters,Siemens SIRIUS 3RW soft starters,3UF7937-0BA00-0,Siemens,12
 siemens-softstarters,Siemens SIRIUS 3RW soft starters,3UF7933-0BA00-0,Siemens,13445.00,13445.00,0,(2.5 mtr - Round),
 siemens-softstarters,Siemens SIRIUS 3RW soft starters,3ZS1320-6CC14-0YA5,Siemens,330930.00,330930.00,0,Starter ES V18,
 siemens-softstarters,Siemens SIRIUS 3RW soft starters,3ZS1320-6CE17-0YB5,Siemens,330930.00,330930.00,0,Starter ES V21 1,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-1A,Siemens,5760.00,5760.00,0,"1 * Three-phase busbars with infeed For 2 motor starter protectors with screw or S00, S0",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-6A,Siemens,,,0,(incl. end cover) spring-type terminals With infeed on the left,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-1E,Siemens,5760.00,5760.00,0,"For 2 motor starter protectors with screw or S00, S0",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-4A,Siemens,3470.00,3470.00,0,"2 + Three-phase busbars for system For 2 motor starter protectors with screw or S00, S0",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-5BA00,Siemens,,,0,expansion (incl. spring-type terminals,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-4B,Siemens,4640.00,4640.00,0,"For 3 motor starter protectors with screw or S00, S0",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-5E,Siemens,2605.00,2605.00,0,Extra-wide expansion plugs,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-5FA00,Siemens,3960.00,3960.00,0,5 + Terminal blocks for device infeed,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2927-5AA00,Siemens,1020.00,1020.00,0,3RV29 Infeed system - S0,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-5CA00,Siemens,1020.00,1020.00,0,For Screw-type terminals S00,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1927-5AA00,Siemens,1220.00,1220.00,0,3RV29 Infeed system - S0,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2927-7AA00,Siemens,860.00,860.00,0,"7 ^ Contactor bases for mounting direct- For contactors contactors S00, S0",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2917-5D,Siemens,4160.00,4160.00,0,"8 + Terminal blocks for integration of single-phase, two-phase and",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0AA10,Siemens,13200.00,13200.00,0,0.16 0.11...0.16,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0AA10,Siemens,16705.00,16705.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0AC10,Siemens,12980.00,12980.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0AA10,Siemens,22465.00,22465.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0BA10,Siemens,13200.00,13200.00,0,0.2 0.14...0.2,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0BA10,Siemens,16705.00,16705.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0BC10,Siemens,12980.00,12980.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0BA10,Siemens,22465.00,22465.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0CA10,Siemens,13200.00,13200.00,0,0.25 0.18...0.25,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0CA10,Siemens,16705.00,16705.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0CC10,Siemens,12980.00,12980.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0CA10,Siemens,22465.00,22465.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0DA10,Siemens,13200.00,13200.00,0,0.32 0.22...0.32,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0DA10,Siemens,16705.00,16705.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0DC10,Siemens,12980.00,12980.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0DA10,Siemens,22465.00,22465.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0EA10,Siemens,13200.00,13200.00,0,0.4 0.28...0.4,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0EA10,Siemens,16705.00,16705.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0EC10,Siemens,12980.00,12980.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0EA10,Siemens,22465.00,22465.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0FA10,Siemens,15245.00,15245.00,0,0.5 0.35...0.5,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0FA10,Siemens,19265.00,19265.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0FC10,Siemens,14930.00,14930.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0FA10,Siemens,22465.00,22465.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0GA10,Siemens,15245.00,15245.00,0,0.63 0.45...0.63,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0GA10,Siemens,19265.00,19265.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0GC10,Siemens,14930.00,14930.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0GA10,Siemens,22465.00,22465.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0HA10,Siemens,15245.00,15245.00,0,0.8 0.55...0.8,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0HA10,Siemens,19265.00,19265.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0HC10,Siemens,14930.00,14930.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0HA10,Siemens,22465.00,22465.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0JA10,Siemens,19265.00,19265.00,0,1 0.7...1,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0JA10,Siemens,19265.00,19265.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0JC10,Siemens,14930.00,14930.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0JA10,Siemens,23790.00,23790.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-0KA10,Siemens,15695.00,15695.00,0,1.25 0.9...1.25,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-0KA10,Siemens,19265.00,19265.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-0KC10,Siemens,14930.00,14930.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-0KA10,Siemens,23790.00,23790.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1AA10,Siemens,15695.00,15695.00,0,S00 1.6 1.1...1.6,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1AA10,Siemens,19265.00,19265.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1AC10,Siemens,14930.00,14930.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1AA10,Siemens,23790.00,23790.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1BA10,Siemens,15695.00,15695.00,0,2 1.4...2,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1BA10,Siemens,19265.00,19265.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1BC10,Siemens,23790.00,23790.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1BA10,Siemens,23790.00,23790.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1CA10,Siemens,15830.00,15830.00,0,2.5 1.8...2.5,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1CA10,Siemens,19440.00,19440.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1CC10,Siemens,15355.00,15355.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1CA10,Siemens,23790.00,23790.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1DA10,Siemens,15980.00,15980.00,0,3.2 2.2...3.2,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1DA10,Siemens,19985.00,19985.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1DC10,Siemens,15485.00,15485.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1DA10,Siemens,23790.00,23790.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1EA10,Siemens,15980.00,15980.00,0,4 2.8...4,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1EA10,Siemens,19985.00,19985.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1EC10,Siemens,15485.00,15485.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1EA10,Siemens,23790.00,23790.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1FA10,Siemens,16440.00,16440.00,0,5 3.5...5,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1FA10,Siemens,15650.00,15650.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1FC10,Siemens,15650.00,15650.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1FA10,Siemens,24000.00,24000.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1GA10,Siemens,16440.00,16440.00,0,6.3 4.5...6.3,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1GA10,Siemens,15935.00,15935.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1GC10,Siemens,15935.00,15935.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1GA10,Siemens,24000.00,24000.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1HA10,Siemens,16980.00,16980.00,0,8 5.5...8,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1HA10,Siemens,21470.00,21470.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1HC10,Siemens,16610.00,16610.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1HA10,Siemens,24000.00,24000.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1JA10,Siemens,17630.00,17630.00,0,10 7...10,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1JA10,Siemens,21655.00,21655.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1JC10,Siemens,16770.00,16770.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1JA10,Siemens,26285.00,26285.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-1KA10,Siemens,18985.00,18985.00,0,12.5 9...12.5,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-1KA10,Siemens,22910.00,22910.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-1KC10,Siemens,17790.00,17790.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-1KA10,Siemens,26285.00,26285.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2011-4AA10,Siemens,22135.00,22135.00,0,16 10…16,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2111-4AA10,Siemens,25740.00,25740.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2311-4AC10,Siemens,20030.00,20030.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2411-4AA10,Siemens,26285.00,26285.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2021-4AA10,Siemens,22380.00,22380.00,0,16 10 ... 16,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2121-4AA10,Siemens,26580.00,26580.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2321-4AC10,Siemens,20250.00,20250.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2421-4AA10,Siemens,27080.00,27080.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2021-4BA10,Siemens,23905.00,23905.00,0,20 13 ... 20,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2121-4BA10,Siemens,29700.00,29700.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2321-4BC10,Siemens,28490.00,28490.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2421-4BA10,Siemens,28490.00,28490.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2021-4CA10,Siemens,29700.00,29700.00,0,22 16 ... 22,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2121-4CA10,Siemens,29700.00,29700.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2321-4CC10,Siemens,23305.00,23305.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2421-4CA10,Siemens,47300.00,47300.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2021-4DA10,Siemens,24150.00,24150.00,0,25 18 ... 25,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2121-4DA10,Siemens,29700.00,29700.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2321-4DC10,Siemens,52885.00,52885.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2421-4DA10,Siemens,52885.00,52885.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2021-4NA10,Siemens,40315.00,40315.00,0,28 23 ... 28,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2121-4NA10,Siemens,66685.00,66685.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2321-4NC10,Siemens,38825.00,38825.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2021-4EA10,Siemens,40315.00,40315.00,0,32 27 ... 32,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2121-4EA10,Siemens,66685.00,66685.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2321-4EC10,Siemens,38825.00,38825.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2021-4PA10,Siemens,46075.00,46075.00,0,36 30 ... 36,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2321-4PC10,Siemens,44790.00,44790.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2021-4FA10,Siemens,46075.00,46075.00,0,40 34 ... 40,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2321-4FC10,Siemens,44790.00,44790.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4DA10,Siemens,42985.00,42985.00,0,25 18 ... 25,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4DA10,Siemens,68090.00,68090.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4DC10,Siemens,53995.00,53995.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2431-4DA10,Siemens,53995.00,53995.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4EA10,Siemens,42985.00,42985.00,0,32 22 ... 32,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4EA10,Siemens,68090.00,68090.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4EC10,Siemens,65030.00,65030.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2431-4EA10,Siemens,65030.00,65030.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4PA10,Siemens,47330.00,47330.00,0,36 28 ... 36,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4PA10,Siemens,74990.00,74990.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4PC10,Siemens,45290.00,45290.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2431-4PA10,Siemens,71765.00,71765.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4UA10,Siemens,47330.00,47330.00,0,40 32 ... 40,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4UA10,Siemens,74990.00,74990.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4UC10,Siemens,45290.00,45290.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2431-4UA10,Siemens,71765.00,71765.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4VA10,Siemens,57780.00,57780.00,0,45 35 ... 45,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4VA10,Siemens,78755.00,78755.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4VC10,Siemens,54625.00,54625.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2431-4VA10,Siemens,73130.00,73130.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4WA10,Siemens,58880.00,58880.00,0,52 42 ... 52,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4WA10,Siemens,78755.00,78755.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4WC10,Siemens,54625.00,54625.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2431-4WA10,Siemens,73130.00,73130.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4XA10,Siemens,59630.00,59630.00,0,59 49 ... 59,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4XA10,Siemens,82795.00,82795.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4XC10,Siemens,55070.00,55070.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2431-4XA10,Siemens,75810.00,75810.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4JA10,Siemens,60770.00,60770.00,0,65 54 ... 65,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4JA10,Siemens,82795.00,82795.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4JC10,Siemens,55070.00,55070.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2431-4JA10,Siemens,75810.00,75810.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4KA10,Siemens,63755.00,63755.00,0,73 62 ... 73,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4KA10,Siemens,86940.00,86940.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4KC10,Siemens,57830.00,57830.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4RA10,Siemens,63755.00,63755.00,0,80 70 ... 80,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2131-4RA10,Siemens,86940.00,86940.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2331-4RC10,Siemens,57830.00,57830.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2041-4HA10,Siemens,59790.00,59790.00,0,50 36 ... 50,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2142-4HA10,Siemens,,,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2341-4HC10,Siemens,54895.00,54895.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2041-4JA10,Siemens,60350.00,60350.00,0,63 45 ... 63,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2142-4JA10,Siemens,,,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2341-4JC10,Siemens,55405.00,55405.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2041-4KA10,Siemens,63355.00,63355.00,0,75 57 ... 75,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2142-4KA10,Siemens,88530.00,88530.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2341-4KC10,Siemens,58220.00,58220.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2041-4RA10,Siemens,63355.00,63355.00,0,84 65 ... 84,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2142-4RA10,Siemens,,,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2341-4RC10,Siemens,58220.00,58220.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2041-4YA10,Siemens,64560.00,64560.00,0,93 75 ... 93,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2142-4YA10,Siemens,88530.00,88530.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2341-4YC10,Siemens,58220.00,58220.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2041-4MA10,Siemens,65150.00,65150.00,0,100 80 ... 100,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2142-4MA10,Siemens,,,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2341-4MC10,Siemens,58740.00,58740.00,0,Motor Protection Circuit Breakers - 3RV,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4DA10,Siemens,55230.00,55230.00,0,25 18 ... 25,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4DC10,Siemens,47575.00,47575.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4EA10,Siemens,59795.00,59795.00,0,32 22 ... 32,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4EC10,Siemens,47575.00,47575.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4PA10,Siemens,64400.00,64400.00,0,36 28 ... 36,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4PC10,Siemens,52885.00,52885.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4UA10,Siemens,69300.00,69300.00,0,40 32 ... 40,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4UC10,Siemens,65480.00,65480.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4VA10,Siemens,76675.00,76675.00,0,45 35 ... 45,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4VC10,Siemens,65480.00,65480.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4WA10,Siemens,77370.00,77370.00,0,52 42 ... 52,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4WC10,Siemens,66080.00,66080.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4XA10,Siemens,78060.00,78060.00,0,59 49 ... 59,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4XC10,Siemens,66080.00,66080.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4JA10,Siemens,78060.00,78060.00,0,65 54 ... 65,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4JC10,Siemens,66080.00,66080.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4KA10,Siemens,88640.00,88640.00,0,73 62 ... 73,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4KC10,Siemens,69395.00,69395.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2032-4RA10,Siemens,93410.00,93410.00,0,80 70 ... 80,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2332-4RC10,Siemens,69395.00,69395.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4FA10,Siemens,69410.00,69410.00,0,40 28 ... 40,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2142-4FA10,Siemens,76640.00,76640.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2342-4FC10,Siemens,70740.00,70740.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4HA10,Siemens,77730.00,77730.00,0,50 36 ... 50,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2342-4HC10,Siemens,75080.00,75080.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4JA10,Siemens,78805.00,78805.00,0,63 45 ... 63,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2342-4JC10,Siemens,75080.00,75080.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4KA10,Siemens,90000.00,90000.00,0,S3 75 57 ... 75,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2342-4KC10,Siemens,78835.00,78835.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4RA10,Siemens,94010.00,94010.00,0,84 65 ... 84,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2342-4RC10,Siemens,78835.00,78835.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4YA10,Siemens,94010.00,94010.00,0,93 75 ... 93,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2342-4YC10,Siemens,78835.00,78835.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4MA10,Siemens,94865.00,94865.00,0,100 80 ... 100,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2342-4MC10,Siemens,79555.00,79555.00,0,"Class 10, without auxiliary switch, increased switching capacity (100kA), screw terminals Class 20, without auxiliary switch, screw terminals",
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4SB10,Siemens,52775.00,52775.00,0,14 9.5 ... 14 208 65 1,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4TB10,Siemens,52775.00,52775.00,0,17 12 ... 17 260 65,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4BB10,Siemens,52775.00,52775.00,0,20 14 ... 20 260 65 1,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4DB10,Siemens,58320.00,58320.00,0,25 18 ... 25 325 65,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4EB10,Siemens,62455.00,62455.00,0,32 22 ... 32 416 65,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4PB10,Siemens,65665.00,65665.00,0,S2 36 28 ... 36 520 65,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4UB10,Siemens,69200.00,69200.00,0,40 32 ... 40 585 65,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4VB10,Siemens,75655.00,75655.00,0,45 35 ... 45 650 65,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4WB10,Siemens,76830.00,76830.00,0,52 42 ... 52 741 65,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4XB10,Siemens,77675.00,77675.00,0,59 49 ... 59 845 65 1,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2031-4JB10,Siemens,77675.00,77675.00,0,65 54 ... 65 845 65 1,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4FB10,Siemens,80510.00,80510.00,0,40 28 ... 40 520 100 1,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4HB10,Siemens,80510.00,80510.00,0,50 36 ... 50 650 100 1,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4JB10,Siemens,80510.00,80510.00,0,63 45 ... 63 819 100 1,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4KB10,Siemens,80510.00,80510.00,0,S3 75 57 ... 75 975 100 1,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4RB10,Siemens,80510.00,80510.00,0,84 65 ... 84 1170 100 1,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4YB10,Siemens,80510.00,80510.00,0,93 75 ... 93 1300 100 1,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV2042-4MB10,Siemens,81240.00,81240.00,0,100 80 ... 100 1300 100,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0AA10,Siemens,10380.00,10380.00,0,0.11...0.16 1.1...1.6,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1AA10,Siemens,12820.00,12820.00,0,1.1...1.6,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0BA10,Siemens,10380.00,10380.00,0,0.14 ... 0.2,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1BA10,Siemens,12820.00,12820.00,0,1.4 ... 2,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0CA10,Siemens,10380.00,10380.00,0,0.18...0.25 1.8...2.5,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1CA10,Siemens,12820.00,12820.00,0,1.8...2.5,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0DA10,Siemens,10975.00,10975.00,0,0.22 ... 0.32 2.2 ... 3,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1DA10,Siemens,12870.00,12870.00,0,2.2 ... 3,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0EA10,Siemens,10975.00,10975.00,0,0.28...0.4 2.8...4,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1EA10,Siemens,13440.00,13440.00,0,2.8...4,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0FA10,Siemens,12725.00,12725.00,0,0.35 ... 0.5 3.5 ... 5,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1FA10,Siemens,13440.00,13440.00,0,3.5 ... 5,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0GA10,Siemens,12725.00,12725.00,0,0.45...0.63 4.5 ... 6,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1GA10,Siemens,13440.00,13440.00,0,4.5 ... 6,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0HA10,Siemens,12725.00,12725.00,0,0.55 ... 0.8 5.5 ... 8,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1HA10,Siemens,13440.00,13440.00,0,5.5 ... 8,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0JA10,Siemens,12725.00,12725.00,0,0.7...1 7 … 10,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1JA10,Siemens,13440.00,13440.00,0,7 … 10,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-0KA10,Siemens,12820.00,12820.00,0,0.9 ... 1.25,
-siemens-mpcb,Siemens SIRIUS 3RV motor protection circuit breakers,3RV1011-1KA10,Siemens,14765.00,14765.00,0,9 … 12,
 bonfiglioli-worm-gearboxes,"Bonfiglioli VF, W and VFR worm gearboxes",VF 27 N-A-F-V HS,Bonfiglioli,8310.00,8310.00,0,"size VF 27, version N-A-F-V - HS (input shaft) version",
 bonfiglioli-worm-gearboxes,"Bonfiglioli VF, W and VFR worm gearboxes",VF 27 N-A-F-V P27,Bonfiglioli,10130.00,10130.00,0,"size VF 27, version N-A-F-V - IEC motor adaptor, frame P27",
 bonfiglioli-worm-gearboxes,"Bonfiglioli VF, W and VFR worm gearboxes",VF 30 U-N-A-F-P-V HS,Bonfiglioli,8110.00,8110.00,0,"size VF 30, version U-N-A-F-P-V - HS (input shaft) version",

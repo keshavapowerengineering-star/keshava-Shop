@@ -5,7 +5,7 @@ Two ways to give the shop a database. Choose one.
 | | A. Online Supabase (recommended) | B. Supabase on this Mac |
 | --- | --- | --- |
 | Needs | A free supabase.com project, internet | Docker Desktop, about 2 GB of disk |
-| Database setup | Paste 7 SQL files into the SQL editor once | Automatic |
+| Database setup | Paste 8 SQL files into the SQL editor once | Automatic |
 | Later | The same project can serve the live shop | Only for testing on this Mac |
 
 ## 1. Once: Node
@@ -31,8 +31,9 @@ and wait for "Success". In this order (skip the ones you have already run; runni
 3. `supabase/migrations/0003_catalogue_numbers.sql`
 4. `supabase/migrations/0004_product_images.sql`
 5. `supabase/migrations/0005_rate_limits_and_errors.sql`
-6. `supabase/seed.sql`
-7. `supabase/data/polycab_2026_12.sql`
+6. `supabase/migrations/0006_catalogue_structure.sql`
+7. `supabase/seed.sql`
+8. `supabase/data/polycab_2026_12.sql`
 
 Then **Authentication → URL Configuration**: Site URL `http://localhost:3000`, and add `http://localhost:3000/**` to
 Redirect URLs. **Authentication → Sign In / Providers → Email**: turn **Confirm email** off while testing.

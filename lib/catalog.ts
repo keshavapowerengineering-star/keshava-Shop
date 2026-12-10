@@ -41,21 +41,7 @@ async function loadFromDb(): Promise<Catalog> {
   return { categories: c.data as Category[], subcategories: s.data as Subcategory[], products: p.data as Product[] };
 }
 
-export function searchProducts(products: Product[], q: string): Product[] {
-  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-  if (!words.length) return [];
-  const scored = products.map((p) => {
-    const hay = [p.name, p.short, p.unit, p.id, "kis-" + p.id, ...p.options, ...(p.brands || []), ...p.specs.flat()].join(" ").toLowerCase();
-    const name = p.name.toLowerCase();
-    let score = 0;
-    for (const w of words) {
-      if (!hay.includes(w)) return { p, score: -1 };
-      score += name.includes(w) ? 3 : 1;
-    }
-    return { p, score };
-  });
-  return scored.filter((x) => x.score > 0).sort((a, b) => b.score - a.score).map((x) => x.p);
-}
+export { searchProducts } from "./search";
 
 /** Description, standard pack and note of each catalogue number of a product ({} for ordinary products).
  *  Kept out of getCatalog so the cached catalogue stays small; cached per product. */

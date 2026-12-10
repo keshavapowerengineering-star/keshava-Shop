@@ -24,11 +24,18 @@ export default async function Home() {
         </div>
 
         <h2 className="h-sec" id="categories">Explore Categories</h2>
-        <div className="tiles">{subcategories.map((s) => {
-          const inSub = products.filter((p) => p.subcategory_id === s.id);
-          const first = inSub.find((p) => p.image_path) || inSub[0];
-          return <Link key={s.id} className="tile" href={`/${s.category_id}?sub=${s.id}`}><span className="ti">{first && <ProductPic p={first} className="tpic" />}</span>{s.name}</Link>;
-        })}</div>
+        {categories.map((c) => {
+          const subs = subcategories.filter((s) => s.category_id === c.id && products.some((p) => p.subcategory_id === s.id));
+          if (!subs.length) return null;
+          return <section key={c.id} className="cat-group" aria-labelledby={`cg-${c.id}`}>
+            <div className="cg-head"><h3 id={`cg-${c.id}`}><Link href={`/${c.id}`}>{c.name}</Link></h3><p>{c.blurb}</p><Link className="cg-all" href={`/${c.id}`}>View all →</Link></div>
+            <div className="tiles">{subs.map((s) => {
+              const inSub = products.filter((p) => p.subcategory_id === s.id);
+              const first = inSub.find((p) => p.image_path) || inSub[0];
+              return <Link key={s.id} className="tile" href={`/${c.id}?sub=${s.id}`}><span className="ti"><ProductPic p={first} className="tpic" /></span>{s.name}</Link>;
+            })}</div>
+          </section>;
+        })}
 
         <div className="usp">
           <div>{I.gst}<b>GST invoice</b><span>Claim input credit on every order</span></div>

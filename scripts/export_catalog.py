@@ -9,6 +9,8 @@ build.py is loaded as a module (its __main__ block does not run), so nothing in 
 website repo is written or changed.
 """
 import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import taxonomy   # scripts/taxonomy.py: the shop's own categories, which differ from the main site's
 
 HSN = {  # suggested HSN / SAC by product type -- CONFIRM WITH YOUR CA before issuing invoices
  "mcb":"8536","rccb":"8536","isolator":"8536","dist-board":"8537","mccb":"8536","acb":"8535","changeover":"8536",
@@ -38,15 +40,18 @@ def main(site):
     sys.path.insert(0, site)
     exec(compile(open(os.path.join(site, "build.py"), encoding="utf-8").read(), "build.py", "exec"), ns)
     CATALOG, IC = ns["CATALOG"], ns["_IC"]
-    cats, subs, prods = [], [], []
-    for ci, c in enumerate(CATALOG):
-        cats.append(dict(id=c["cid"], name=c["name"], blurb=c["blurb"], sort=ci, art=ns[c["art"]]()))
-        for si, (sid, sn, sd, items) in enumerate(c["subs"]):
-            subs.append(dict(id=sid, category_id=c["cid"], name=sn, description=sd, sort=si))
-            for pi, p in enumerate(items):
-                prods.append(dict(id=p["pid"], category_id=c["cid"], subcategory_id=sid, name=p["name"], short=p["short"],
+    # products and their texts come from the main site; categories and placement from scripts/taxonomy.py
+    art = {c["cid"]: ns[c["art"]]() for c in CATALOG}
+    cats = [dict(id=cid, name=name, blurb=blurb, sort=k, art=art[art_from]) for k, (cid, name, blurb, art_from) in enumerate(taxonomy.CATEGORIES)]
+    subs = [dict(id=sid, category_id=cid, name=name, description=desc, sort=sort) for sid, cid, name, desc, sort in taxonomy.SUBS]
+    prods = []
+    for c in CATALOG:
+        for sid, sn, sd, items in c["subs"]:
+            for p in items:
+                cat, sub, sort = taxonomy.place(p["pid"])
+                prods.append(dict(id=p["pid"], category_id=cat, subcategory_id=sub, name=p["name"], short=p["short"],
                                   specs=[[k, v] for k, v in p["specs"]], options=p["opts"], unit=p["unit"], icon=p["icon"],
-                                  hsn=HSN.get(p["pid"], ""), gst_rate=18, sort=pi, popular=p["pid"] in ns["POPULAR"]))
+                                  hsn=HSN.get(p["pid"], ""), gst_rate=18, sort=sort, popular=p["pid"] in ns["POPULAR"]))
     assert len(prods) == 87, len(prods)
     missing = [p["id"] for p in prods if not p["hsn"]]
     if missing: print("No HSN suggestion for:", missing)

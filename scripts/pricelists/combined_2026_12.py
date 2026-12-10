@@ -26,6 +26,8 @@ Prices
   * Left out: incomplete catalogue numbers (ending in "/"), rows from "Discontinued" sections, and page headers.
 """
 import csv, json, os, re, sys, collections
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import taxonomy   # scripts/taxonomy.py: where each product sits in the catalogue
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data", "pricelists", "combined_price_list_all_brands.csv")
@@ -35,22 +37,16 @@ TAG = "combined_2026_12"
 DISCOUNT = {"ABB": 0, "Siemens": 0, "Legrand": 0, "Bonfiglioli": 0, "Finolex": 0}
 GST_IN_LIST = {"Legrand"}        # list price includes 18% GST (MRP)
 
-# ---------------------------------------------------------------- new sub-categories
-NEW_SUBS = [  # id, category, name, description, sort
-    ("wiring-devices", "switchgear", "Switches, sockets & wiring devices", "Modular switches, sockets, cover plates, industrial plugs and door-entry devices.", 5),
-    ("fuses-isolators", "switchgear", "Fuses, switch disconnectors & surge protection", "HRC and semiconductor fuses, fuse switches, switch disconnectors and surge protection devices.", 6),
-    ("power-quality", "switchgear", "Capacitors & power quality", "LV power capacitors, detuned reactors and harmonic filters.", 7),
-    ("gearboxes", "motors-pumps", "Gearboxes & geared motors", "Helical, bevel-helical, worm and shaft-mounted gearboxes.", 3),
-]
-
 # ---------------------------------------------------------------- product lines
-# (brand, pattern on "group | description | catalogue no.", product id, name, sub-category, HSN suggestion, icon)
+# (brand, pattern on "group | description | catalogue no.", product id, name, sub-category (unused: scripts/taxonomy.py
+#  places every product), HSN suggestion, icon)
 # First match wins, so accessories and specific ranges come before the broad ones. HSN is a suggestion for the CA.
 L = []
 def line(brand, pat, pid, name, sub, hsn="", icon="breaker"):
     L.append((brand, re.compile(pat, re.I), pid, name, sub, hsn, icon))
 
 # ABB electrification
+line("ABB", r"9AKK|ELECTRICAL INSTALLATION SOLUTIONS? FOR BUILDINGS", "-skip-", "", "")
 line("ABB", r"Arc Guard", "abb-arc-guard", "ABB Arc Guard system TVOC-2", "control", "8536", "button")
 line("ABB", r"Accessories for Tmax|Tmax XT conversion kit|Tmax XT \(Withdrawable\)|Rotary handle|Motor operator with direct|Pad Lock|Key lock|Spreaded terminals", "abb-mccb-accessories", "ABB MCCB accessories (Tmax XT, Formula)", "mccb-acb", "8538", "breaker")
 line("ABB", r"SACE Formula Air|Emax", "abb-acb", "ABB SACE air circuit breakers", "mccb-acb", "8536", "breaker")
@@ -158,6 +154,18 @@ ACC = re.compile(r"\bAUX|\bSOR\b|SOR-|\bUVR|Shunt|[Uu]ndervoltage|auxiliary (con
 ACC_CAT = re.compile(r"^3V[AJMT]9|^7UG")     # Siemens: 9-series numbers are breaker accessories; 7UG = CBCT / relays
 ACC_OF = {"abb-mccb": "abb-mccb-accessories", "abb-acb": "abb-mccb-accessories", "siemens-3va-mccb": "siemens-3va-accessories",
           "siemens-3vj-mccb": "siemens-3vj-accessories", "siemens-3vm-mccb": "siemens-3va-accessories", "legrand-dpx-mccb": "legrand-mccb-accessories", "legrand-drx-mccb": "legrand-mccb-accessories"}
+
+# Rows whose headings match no rule, placed by their catalogue-number series (checked against the brands' catalogues:
+# ABB 1SYS27 = SB20x MCBs, 1SAM46 = MO165 starters, 1SFA898 = PSTX soft starters, 1SVR7 = CM relays; Siemens 3VS1 =
+# motor protection breakers, 3SU1 = SIRIUS ACT push buttons; Legrand 420x/422x = DPX³ MCCBs, 0337/0327/0518 = LCS³).
+BY_NUMBER = [(b, re.compile(p, re.I), pid) for b, p, pid in [
+    ("ABB", r"1SYS27|1SYS42", "abb-mcb"), ("ABB", r"1SAM46", "abb-mpcb"), ("ABB", r"1SFA898", "abb-softstarters"),
+    ("ABB", r"1SFA899", "abb-interfaces"), ("ABB", r"1SVR7", "abb-relays"), ("ABB", r"1SYK|2CLA", "abb-wiring-devices"),
+    ("ABB", r"1SYP|1SYN", "abb-distribution-boards"), ("ABB", r"2CCA|2CCG|2CMA", "abb-meters"),
+    ("Siemens", r"3VS1", "siemens-mpcb"), ("Siemens", r"3SU1", "siemens-push-buttons"), ("Siemens", r"7KN1", "siemens-meters"),
+    ("Legrand", r"42(0|2)\d", "legrand-dpx-mccb"), ("Legrand", r"0337|0327|0518|0517", "legrand-structured-cabling"),
+    ("Legrand", r"6540|0648", "legrand-wiring-devices"),
+]]
 
 FALLBACK = {  # brand -> catch-all line for rows no rule matched
     "ABB": ("abb-other", "ABB electrification: other items", "control", "", "tag"),
@@ -321,6 +329,9 @@ for r in uniq:
         hit = next(x for x in L if x[2] == ACC_OF[hit[2]])
     if hit and hit[2] == "-skip-":
         report["Left out: page header / not a product"].append(r); continue
+    if not hit:                                                  # no rule on the headings: try the catalogue number
+        by_no = next((pid for b2, pat, pid in BY_NUMBER if b2 == key and pat.match(r["cat"].replace(" ", ""))), None)
+        if by_no: hit = next(x for x in L if x[2] == by_no)
     if hit: _, _, pid, name, sub, hsn, icon = hit
     else:
         pid, name, sub, hsn, icon = FALLBACK[b]
@@ -338,33 +349,28 @@ for r in uniq:
         prices.append((pid, opt, b, s, lp))
 
 # ---------------------------------------------------------------- product rows
-CAT_OF = {s: c for s, c, *_ in [(x[0], x[1]) for x in NEW_SUBS]}
-CAT_OF.update({"mcb-db": "switchgear", "mccb-acb": "switchgear", "starters": "switchgear", "control": "switchgear",
-               "motors": "motors-pumps", "transmission": "motors-pumps", "cable-mgmt": "cables", "data-cables": "cables",
-               "control-cables": "cables", "special-cables": "cables"})
 UNIT = {"ABB-M": "nos"}
 out_products, out_existing = [], []
-sort = 200
 for pid, p in products.items():
     if p.get("finolex"):
         if pid in FINOLEX_NEW:
             n = FINOLEX_NEW[pid]
-            sort += 1
-            out_products.append(dict(id=pid, category_id="cables", subcategory_id=n["sub"], name=n["name"], short=n["short"], specs=n["specs"],
+            cat, sub, srt = taxonomy.place(pid)
+            out_products.append(dict(id=pid, category_id=cat, subcategory_id=sub, name=n["name"], short=n["short"], specs=n["specs"],
                                      options=p["options"], brands=["Finolex"], unit=n["unit"], icon_svg=icons[n["icon"]], hsn="8544", gst_rate=18,
-                                     sort=sort, option_info={}))
+                                     sort=srt, option_info={}))
         else:
             out_existing.append(dict(id=pid, options=p["options"], brand="Finolex"))
         continue
-    sort += 1
     lists = "; ".join(p["lists"].keys())
     n = len(p["options"]); priced = sum(1 for x in prices if x[0] == pid)
     basis = "MRP less GST (the list's MRP includes 18% GST)" if p["brand"] in GST_IN_LIST else "List price, before GST"
     short = SHORT.get(pid) or f"{n} {p['brand']} catalogue numbers, priced from the {p['brand']} price list. Pick the catalogue number you need."
     specs = [["Catalogue numbers", f"{n} ({priced} with a list price)"], ["Brand", p["brand"]], ["Price list", lists], ["Price basis", basis]]
-    out_products.append(dict(id=pid, category_id=CAT_OF[p["sub"]], subcategory_id=p["sub"], name=p["name"], short=short, specs=specs,
+    cat, sub, srt = taxonomy.place(pid)
+    out_products.append(dict(id=pid, category_id=cat, subcategory_id=sub, name=p["name"], short=short, specs=specs,
                              options=p["options"], brands=[p["brand"]], unit="nos", icon_svg=icons[p["icon"]], hsn=p["hsn"], gst_rate=18,
-                             sort=sort, option_info=info[pid]))
+                             sort=srt, option_info=info[pid]))
 for p in out_products: assert re.match(r"^[a-z0-9][a-z0-9-]{1,60}$", p["id"]), p["id"]; assert len(set(p["options"])) == len(p["options"]), p["id"]
 lp_rows = [dict(product_id=a, option=o, brand=b, price=s, mrp=l) for a, o, b, s, l in prices]
 assert all(x["price"] > 0 and x["mrp"] >= x["price"] for x in lp_rows)
@@ -372,8 +378,10 @@ assert len({(x["product_id"], x["option"], x["brand"]) for x in lp_rows}) == len
 
 # ---------------------------------------------------------------- write: JSON for the loader
 os.makedirs(os.path.join(ROOT, "supabase", "data"), exist_ok=True)
-subs = [dict(id=i, category_id=c, name=n, description=d, sort=s) for i, c, n, d, s in NEW_SUBS]
-data = dict(source=os.path.basename(SRC), discount=DISCOUNT, subcategories=subs, products=out_products, existing=out_existing,
+# the whole catalogue structure travels with the data, so a product never points at a sub-category that is missing
+cats = [dict(id=i, name=n, blurb=b, sort=k) for k, (i, n, b, _) in enumerate(taxonomy.CATEGORIES)]
+subs = [dict(id=i, category_id=c, name=n, description=d, sort=s) for i, c, n, d, s in taxonomy.SUBS]
+data = dict(source=os.path.basename(SRC), discount=DISCOUNT, categories=cats, subcategories=subs, products=out_products, existing=out_existing,
             catalogue_products=[p["id"] for p in out_products], list_prices=lp_rows)
 with open(os.path.join(ROOT, "data", "pricelists", f"{TAG}.json"), "w", encoding="utf-8") as f:
     json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
@@ -385,15 +393,18 @@ stmts = [[]]
 def add(sql):
     if sum(len(s) for s in stmts[-1]) + len(sql) > 700_000 and stmts[-1]: stmts.append([])
     stmts[-1].append(sql)
+for c in cats:
+    add(f"insert into categories (id,name,blurb,sort) values ({q(c['id'])},{q(c['name'])},{q(c['blurb'])},{c['sort']}) "
+        "on conflict (id) do update set name=excluded.name, blurb=excluded.blurb, sort=excluded.sort;")
 for s in subs:
     add(f"insert into subcategories (id,category_id,name,description,sort) values ({q(s['id'])},{q(s['category_id'])},{q(s['name'])},{q(s['description'])},{s['sort']}) "
-        "on conflict (id) do update set name=excluded.name, description=excluded.description, sort=excluded.sort;")
+        "on conflict (id) do update set category_id=excluded.category_id, name=excluded.name, description=excluded.description, sort=excluded.sort;")
 for p in out_products:
     add("insert into products (id,category_id,subcategory_id,name,short,specs,options,brands,unit,icon_svg,hsn,gst_rate,sort,option_info) values ("
         f"{q(p['id'])},{q(p['category_id'])},{q(p['subcategory_id'])},{q(p['name'])},{q(p['short'])},{j(p['specs'])},{j(p['options'])},{j(p['brands'])},"
         f"{q(p['unit'])},{q(p['icon_svg'])},{q(p['hsn'])},{p['gst_rate']},{p['sort']},{j(p['option_info'])}) on conflict (id) do update set "
         "category_id=excluded.category_id, subcategory_id=excluded.subcategory_id, name=excluded.name, short=excluded.short, specs=excluded.specs, "
-        "options=excluded.options, brands=excluded.brands, option_info=excluded.option_info;")
+        "options=excluded.options, brands=excluded.brands, option_info=excluded.option_info, sort=excluded.sort;")
     add(f"delete from list_prices where product_id={q(p['id'])};")
 for e in out_existing:
     add(f"update products set options=(select jsonb_agg(o order by n) from (select o, min(n) n from (select o, n from jsonb_array_elements_text(options) with ordinality t(o,n) "

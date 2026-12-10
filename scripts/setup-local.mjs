@@ -100,6 +100,7 @@ if (!t.error) {
     ["0003_catalogue_numbers.sql", () => db.from("products").select("option_info").limit(1)],
     ["0004_product_images.sql", () => db.from("products").select("image_path").limit(1)],
     ["0005_rate_limits_and_errors.sql", () => db.from("error_log").select("id", head)],
+    ["0006_catalogue_structure.sql", async () => { const r = await db.from("categories").select("id").eq("id", "circuit-protection").maybeSingle(); return r.error ? r : r.data ? r : { error: { message: "not run" } }; }],
   ]) {
     const r = await check();
     if (r.error) { bad(`Migration ${file} not run yet`); todo.push(`Run supabase/migrations/${file} in the Supabase SQL editor`); }
@@ -107,8 +108,10 @@ if (!t.error) {
   }
   const [p, lp] = await Promise.all([db.from("products").select("id", head), db.from("list_prices").select("id", head)]);
   const products = p.count ?? 0, prices = lp.count ?? 0;
+  const { count: retired } = await db.from("products").select("id", head).in("id", ["abb-other", "siemens-other"]).eq("active", true);
+  if (retired) todo.push("Run: npm run load:prices (moves catalogue numbers into the new product lines)");
   if (products === 0) { bad("No products yet"); todo.push("Run supabase/seed.sql, then supabase/data/polycab_2026_12.sql, in the SQL editor"); }
-  else if (products < 197 || prices < 17000) {
+  else if (products < 195 || prices < 17000) {
     bad(`${products} products and ${prices} prices: the brand price lists are not loaded yet`);
     todo.push(prices < 746 ? "Run supabase/data/polycab_2026_12.sql in the SQL editor, then: npm run load:prices" : "Run: npm run load:prices");
   } else ok(`${products} products and ${prices} prices`);

@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getCatalog, getOptionInfo } from "@/lib/catalog";
+import { RETIRED_PRODUCT } from "@/lib/catalogue-redirects";
 import { SELLER } from "@/lib/config";
 import { ProductCard, ProductPic } from "@/components/product-card";
 import { PriceProvider, ProductBuy, Tabs } from "@/components/prices";
@@ -21,7 +22,10 @@ export default async function ProductPage({ params }: Props) {
   const { pid } = await params;
   const { categories, subcategories, products } = await getCatalog();
   const p = products.find((x) => x.id === pid);
-  if (!p) notFound();
+  if (!p) {
+    if (RETIRED_PRODUCT[pid]) permanentRedirect(`/${RETIRED_PRODUCT[pid]}`);   // product lines merged into others
+    notFound();
+  }
   const c = categories.find((x) => x.id === p.category_id)!;
   const s = subcategories.find((x) => x.id === p.subcategory_id)!;
   const info = await getOptionInfo(p.id);
