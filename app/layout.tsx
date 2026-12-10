@@ -28,7 +28,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
         <link rel="stylesheet" href="/css/store.css" />
-        <link rel="stylesheet" href="/css/app.css" />
       </head>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>

@@ -1,7 +1,10 @@
 # shop.keshavapower.in — Keshava Industrial Supplies
 
-B2B shop for Keshava Power and Engineering Pvt. Ltd., Cuttack. Next.js app on Netlify, data in Supabase
-(Postgres + login + file storage), payments through Cashfree (**test mode until the owner switches to live**).
+B2B shop for Keshava Power and Engineering Pvt. Ltd., Cuttack. Next.js app hosted on **AWS Amplify** (`amplify.yml`;
+the Netlify set-up in `netlify.toml` still works as an alternative), data in Supabase (Postgres + login + file storage),
+payments through Cashfree (**test mode until the owner switches to live**).
+
+Step-by-step AWS guide: the "Deploying the Keshava shop on AWS Amplify" doc (shared separately).
 
 The main site **keshavapower.in stays in its own repo** (`keshava-website`) and is not changed by this project.
 Until you move the `shop.keshavapower.in` domain to this app (step 6 below), the old static shop stays live.
@@ -10,7 +13,7 @@ Until you move the `shop.keshavapower.in` domain to this app (step 6 below), the
 
 | For customers | For Keshava staff (`/admin`) |
 |---|---|
-| Browse 87 product types on the same URLs as before (`/switchgear`, `/p/mccb`, …) | Approve company accounts after checking the GSTIN |
+| Browse 195 product lines in 10 categories and 47 sub-categories, with about 17,900 priced catalogue numbers (ABB, Siemens, Legrand, Bonfiglioli, Polycab, Finolex); products without a price are hidden. Old addresses (`/switchgear`, `/p/mccb`, …) redirect | Approve company accounts after checking the GSTIN |
 | Quote list + RFQ form with BOQ upload (8 MB) and WhatsApp, open to anyone | Set prices per company, per product and per rating / size; copy a price list with a ± % |
 | Business account: company, GSTIN, several users per company (owner invites colleagues) | Answer RFQs: build a quote from catalogue lines or free text, send it to the customer's account, download a quotation PDF, WhatsApp the customer |
 | Public list prices (with GST) and brands on every priced product; approved companies see their own account prices | Orders: status, delivery update, mark bank-transfer / credit payments paid |
@@ -18,11 +21,15 @@ Until you move the `shop.keshavapower.in` domain to this app (step 6 below), the
 | Accept a quote and order it in one step | Add / edit / hide products, HSN, GST rate, sizes, picture |
 | Order history, re-order at today's prices, download GST invoice PDF | Dashboard of what needs doing today |
 
-Brands are shown as text only (no logos) and no reviews are shown. List prices are public; account prices are fetched per customer after login.
+Every catalogue number / size has a 16-character **Keshava item ID** (`KIS-ABCP-6QBZ3LW`, see `lib/item-id.ts`), shown next to its price
+and searchable. Brand names are shown on every product; the ABB, Siemens and Polycab images (used with the dealers'
+permission, `lib/brand-images.ts`) stand in on listings without a photo. No reviews are shown. List prices are public and
+come with the page; account prices are added per customer after login.
 
 ## Cost
 
-Netlify free tier + Supabase free tier = ₹0 a month to start. Cashfree: no setup or annual fee. Its new-merchant offer
+Supabase free tier to start (move to Pro before going live: see the note below). Hosting: AWS Amplify, billed by AWS
+for use; Netlify's free tier also works. Cashfree: no setup or annual fee. Its new-merchant offer
 (checked Dec 2026) waives the platform fee on the first ₹20 lakh until 31 Mar 2027, then 1.95% + GST per online payment.
 Bank transfers and credit orders cost nothing.
 Note: a free Supabase project **pauses after 7 days without any visits**. If that happens, the catalogue pages keep
@@ -32,18 +39,29 @@ working from the bundled copy, but logins and orders need the project resumed fr
 
 ### 1. Supabase
 1. Create a project at supabase.com (region: Mumbai).
-2. SQL editor → paste and run `supabase/migrations/0001_init.sql`, then `supabase/migrations/0002_brands_list_prices.sql`, then `0003_catalogue_numbers.sql`, `0004_product_images.sql` and `0005_rate_limits_and_errors.sql` (all in `supabase/migrations/`), then `supabase/seed.sql` (the 87 products).
+2. Load everything with one command on your computer: `npm install`, then `npm run load:all`. It asks once for the
+   database connection string (Connect → Session pooler, with your database password), runs the set-up files
+   `supabase/migrations/0001` … `0006` that the database is missing, the catalogue (`supabase/seed.sql`) and every price
+   list, and reports what is there. Safe to run again. (By hand: run those files in the SQL editor in that order, then
+   `supabase/data/polycab_2026_12.sql` and `combined_2026_12_part01` … `part05.sql`.) `npm run check:db` checks the data any time.
 3. Authentication → URL configuration: Site URL `https://shop.keshavapower.in`; add redirect URL `https://shop.keshavapower.in/auth/callback`
-   (and your Netlify preview address while testing, e.g. `https://keshava-shop.netlify.app/auth/callback`).
+   (and your test address while testing, e.g. `https://main.xxxx.amplifyapp.com/auth/callback`).
 4. Authentication → Email: keep “Confirm email” on. For more than a few sign-ups a day, set up custom SMTP (the built-in sender is rate-limited).
 5. Project settings → API: copy the URL, the `anon` key and the `service_role` key.
 
-### 2. Netlify (a **new** site, separate from keshavapower.in)
-1. Add new site → Import from GitHub → `keshavapowerengineering-star/keshava-shop`, branch `main`. Build settings come from `netlify.toml`.
-2. Site configuration → Environment variables: everything in `.env.example`
+### 2. Hosting: AWS Amplify (a **new** app, separate from keshavapower.in)
+Follow the AWS Amplify guide. In short: Amplify → Create new app → GitHub → `keshavapowerengineering-star/keshava-Shop`,
+branch `main`; build settings come from `amplify.yml`, which writes the server settings into `.env.production` at build
+time. The nightly tidy-up runs from Supabase Cron calling `/api/cron/tidy` with `CRON_SECRET`.
+
+Netlify (alternative): Add new site → Import from GitHub, build settings from `netlify.toml`; the tidy-up is
+`netlify/functions/nightly-tidy.mjs`.
+
+Either way:
+1. Environment variables: everything in `.env.example`
    (`NEXT_PUBLIC_SITE_URL`, the three Supabase values, `SITE_EMAIL`, the Cashfree **test** keys with `CASHFREE_ENV=sandbox`).
    Optional: `BANK_DETAILS` (shown to bank-transfer customers, line breaks allowed), `RESEND_API_KEY` + `ALERT_EMAIL_TO` for email alerts on new RFQs, companies and orders.
-3. Deploy. Test on the `*.netlify.app` address first (set `NEXT_PUBLIC_SITE_URL` to that address while testing).
+2. Deploy. Test on the host's own address first (`*.amplifyapp.com` or `*.netlify.app`; set `NEXT_PUBLIC_SITE_URL` to it while testing).
 
 ### 3. Cashfree (test mode)
 1. Sign up at cashfree.com → Payment Gateway. The **Sandbox / Test** environment works before KYC.
@@ -89,8 +107,8 @@ After that, staff can give other users admin access from Admin → Customers →
   (dealer agreement). One at a time: Admin → Products → (product) → Photo, with a credit line such as “Photo: Siemens”.
   Many at once: name each file after the product code (`data/photo-checklist.csv` lists every code and file name),
   put them in a folder and run `npm run load:images -- <folder> --allowed`. Products without a photo keep their line drawing.
-- **Brands**: Admin → Products → (product) → Brands, one per line. Shown as text on cards and product pages, with a Brand filter.
-  Use a maker's logo only with their written permission.
+- **Brands**: Admin → Products → (product) → Brands, one per line. Shown on cards and product pages, with a Brand filter.
+  Brand images and logos live in `public/brands/` and `lib/brand-images.ts`: add one only with the maker's permission.
 - Anyone logged in with a company (approved or awaiting approval) can buy at list prices; approved companies get their account prices and credit terms.
 
 ### 6. Check the HSN codes
@@ -99,13 +117,14 @@ Admin → Products before issuing real invoices. The invoice button refuses line
 
 ### 7. Go live on shop.keshavapower.in
 1. On the **old** Netlify site (keshavapower.in): Domain management → remove the `shop.keshavapower.in` alias.
-2. On the **new** site: Domain management → add `shop.keshavapower.in`. DNS stays the same if it is a Netlify DNS / CNAME to Netlify.
+2. On the **new** app: Amplify → Hosting → Custom domains (or Netlify → Domain management) → add `shop.keshavapower.in`,
+   and point its DNS record where the host tells you.
 3. Set `NEXT_PUBLIC_SITE_URL=https://shop.keshavapower.in` and redeploy.
    Product and category URLs are unchanged, and saved quote lists in visitors' browsers carry over.
    The links from keshavapower.in to the shop keep working.
 
 ### 8. Live payments (owner only)
-When Cashfree KYC is approved: switch Cashfree to Production, then in Netlify set `CASHFREE_ENV=production` and enter the **production**
+When Cashfree KYC is approved: switch Cashfree to Production, then in the host's environment variables set `CASHFREE_ENV=production` and enter the **production**
 App ID and secret yourself, add the production webhook, and redeploy. The admin header shows “Cashfree: TEST mode” or “LIVE”.
 
 ### Catalogue structure (December 2026)
@@ -125,21 +144,21 @@ Supabase Studio (tables, SQL editor) is at http://127.0.0.1:54323, and emails th
 Stop with `npx supabase stop`; `npx supabase db reset` starts the data again from scratch.
 
 ### Safety and upkeep (Phase 1)
-- **Bot check:** Cloudflare dashboard → Turnstile → add `shop.keshavapower.in`; put the two keys in Netlify as
+- **Bot check:** Cloudflare dashboard → Turnstile → add `shop.keshavapower.in`; put the two keys in the host's environment variables as
   `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`. Without them the check is off; per-connection limits apply
   either way (quote requests 10/hour, uploads 20/hour, sign-ups and password resets 5/hour, logins 20 per 15 minutes).
 - **Admin → Health:** setup status (database size, migrations, Cashfree mode, email alerts, bot check) and recent server
   errors. With email alerts on, staff get an email for the first error in any 30 minutes.
 - **Admin → Export:** orders, order lines, invoices, customers, quote requests and list prices as CSV. Download weekly
   until Supabase daily backups (Pro) are on.
-- **Nightly tidy-up** (`netlify/functions/nightly-tidy.mjs`, 02:30 IST): deletes BOQ files that were uploaded but never
-  sent, and old log rows.
+- **Nightly tidy-up** (02:30 IST; AWS: Supabase Cron → `/api/cron/tidy`; Netlify: `netlify/functions/nightly-tidy.mjs`):
+  deletes BOQ files that were uploaded but never sent, and old log rows.
 - **Backup catalogue:** after loading products or prices, run `npm run backup:catalog` and commit
   `data/catalog-backup.json`; the shop shows it if the database cannot be reached.
 - **Checks on GitHub** (`.github/workflows/check.yml`): typecheck, unit tests, database tests, build and browser smoke
   tests on every push. Locally: `npm run build && npm run test:e2e`.
 
-## Test checklist (on the Netlify test address, Cashfree sandbox)
+## Test checklist (on the test address, Cashfree sandbox)
 1. Sign up as a buyer → confirm email → add company with a GSTIN (try a wrong check digit: it must be refused).
 2. As admin: approve the company, give it prices for a few products (one “any size”, one per size).
 3. As buyer: product page shows the price; anonymous browser shows “Price on request”. Add to cart, change quantity, checkout to an Odisha address (CGST + SGST) and to another state (IGST).
@@ -147,6 +166,19 @@ Stop with `npx supabase stop`; `npx supabase db reset` starts the data again fro
 5. Place a bank-transfer order; as admin mark it paid, set Confirmed → Dispatched with a delivery note; issue the invoice; download it as buyer.
 6. Re-order a past order. Invite a colleague; log in as them; they see the same orders and prices.
 7. Send an RFQ with an 8 MB PDF while logged out; as admin open the BOQ, build a quote, download the PDF. Send another RFQ logged in; send the quote to the account; accept it as the buyer.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Runs the shop on your computer at http://localhost:3000 |
+| `npm run load:all` | Brings the database fully up to date: set-up files, catalogue, every price list |
+| `npm run check:db` | Checks all the data in the database (read-only) and lists what to fix |
+| `npm run load:prices` | Loads the brand price lists only (needs set-up files 0003 to 0006) |
+| `npm run load:images -- <folder> --allowed` | Uploads product photos named after product codes |
+| `npm run backup:catalog` | Refreshes `data/catalog-backup.json`, shown if the database is down |
+| `npm run setup` | Guided first-time set-up on a new computer |
+| `npm test`, `npm run test:e2e` | Unit tests; browser tests (after `npm run build`) |
 
 ## Developing
 ```sh
@@ -164,8 +196,15 @@ from `shopgen.py`. Re-running the seed updates names and specs but keeps prices 
 From now on, the admin area is the place to edit products.
 
 ## How it is built
-- `app/` Next.js pages. Catalogue pages are static and refreshed every 5 minutes; prices load per customer from `/api/prices`.
-- Look: `public/css/store.css` (light B2B store layout: two-row header with Categories menu and big search, banners, category tiles, filter sidebar, product cards, split product page with buy box) and `public/css/app.css` (account, cart and admin pages). Colours are set at the top of `store.css`.
+- `app/` Next.js pages. Catalogue pages are static and refreshed every 5 minutes. Public prices come with the page
+  (`pagePrices` in `lib/pricing.ts`); the browser then asks `/api/prices` only for what depends on the buyer.
+  `lib/shop.ts` hides products without a price.
+- Look: one stylesheet, `public/css/store.css` ("Clean modern": Plus Jakarta Sans, white with teal-blue, rounded cards,
+  full-width layout; shop, account, cart and admin pages). Colours and sizes are set at the top. The font files are in
+  `public/fonts/` (SIL Open Font Licence).
+- Pictures: the 3D tile drawings on the home page come from `scripts/tile_art.py` (with `scripts/cable_art.py`), which
+  writes `lib/tile-art.ts`; edit the script and run it again. Brand images: `public/brands/`.
+- Keshava item IDs: `lib/item-id.ts` (and the same rule in `scripts/item_id.py`, for spreadsheets).
 - `lib/gst.ts` GSTIN check digit, CGST/SGST vs IGST by place of supply (delivery state), paise rounding. `lib/invoice-pdf.ts` invoice and quotation PDFs.
 - `lib/cashfree.ts` Cashfree PG API (orders, status, webhook signature). Payment status is always re-read from Cashfree; the browser and webhook body are not trusted.
 - `supabase/migrations/0001_init.sql` tables, row-level security (browser can only read its own company's data; all writes go through the server), invoice numbering.

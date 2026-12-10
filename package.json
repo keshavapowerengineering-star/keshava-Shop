@@ -2,7 +2,7 @@
   "name": "keshava-shop",
   "private": true,
   "version": "0.1.0",
-  "description": "shop.keshavapower.in: B2B shop for Keshava Industrial Supplies (Next.js + Supabase on Netlify)",
+  "description": "shop.keshavapower.in: B2B shop for Keshava Industrial Supplies (Next.js + Supabase, hosted on AWS Amplify)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
