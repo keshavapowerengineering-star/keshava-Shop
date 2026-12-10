@@ -168,3 +168,23 @@ test("Keshava item IDs: 16 characters, unique across the catalogue, same in Type
   assert.deepEqual(py, sample.map(([p, o, b, c]) => itemId(p, o, b, c)));
   assert.equal(itemId("abb-mcb", "1SFA611605R1100", "ABB", "circuit-protection").slice(0, 9), "KIS-ABCP-");
 });
+
+test("quick filters for long lists of catalogue numbers", async () => {
+  const { facetsFor, filterOptions, groupBySection } = await import("../lib/option-facets");
+  const motors = Array.from({ length: 24 }, (_, i) => `M2BA${i} · IE${2 + (i % 3)}`);
+  const info = Object.fromEntries(motors.map((o, i) => [o, { d: `${["Two", "Four", "Six"][Math.floor(i / 8)]} Pole ${[3000, 1500, 1000][Math.floor(i / 8)]} Rpm - ${(i % 4) + 1}.10 kW / 1.50 HP`, g: i % 2 ? "TEFC motors" : "TEFC motors, aluminium winding" }]));
+  const f = facetsFor(motors, info);
+  assert.deepEqual(f.map((x) => x.label), ["Range", "Efficiency", "Poles / speed", "Power"]);
+  assert.deepEqual(f.find((x) => x.key === "speed")!.values, ["2 pole · 3000 rpm", "4 pole · 1500 rpm", "6 pole · 1000 rpm"]);
+  assert.deepEqual(f.find((x) => x.key === "kw")!.values, ["1.1 kW", "2.1 kW", "3.1 kW", "4.1 kW"]);
+  const ie3 = filterOptions(motors, f, { ie: "IE3", kw: "2.1 kW" });
+  assert.ok(ie3.length > 0 && ie3.every((o) => o.endsWith("IE3") && info[o].d.includes("2.10 kW")));
+  assert.deepEqual(groupBySection(motors.slice(0, 4), info).map((g) => g.name), ["TEFC motors, aluminium winding", "TEFC motors"]);
+  // a filter that only repeats the sections is left out
+  const same = Object.fromEntries(motors.map((o, i) => [o, { ...info[o], g: `TEFC motors (IE${2 + (i % 3)})` }]));
+  assert.ok(!facetsFor(motors, same).some((x) => x.key === "ie"));
+  // cables: cores and size from the size names; short lists get no filters
+  const cables = ["2C", "3C", "4C"].flatMap((c) => ["1.5", "2.5", "4", "6", "10", "16"].map((s) => `${c} x ${s} sq mm`));
+  assert.deepEqual(facetsFor(cables).map((x) => x.label), ["Cores / pairs", "Size"]);
+  assert.deepEqual(facetsFor(cables.slice(0, 10)), []);
+});

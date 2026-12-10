@@ -43,7 +43,7 @@ working from the bundled copy, but logins and orders need the project resumed fr
    database connection string (Connect → Session pooler, with your database password), runs the set-up files
    `supabase/migrations/0001` … `0006` that the database is missing, the catalogue (`supabase/seed.sql`) and every price
    list, and reports what is there. Safe to run again. (By hand: run those files in the SQL editor in that order, then
-   `supabase/data/polycab_2026_12.sql` and `combined_2026_12_part01` … `part05.sql`.) `npm run check:db` checks the data any time.
+   `supabase/data/polycab_2026_12.sql` and `combined_2026_12_part01` … `part06.sql`.) `npm run check:db` checks the data any time.
 3. Authentication → URL configuration: Site URL `https://shop.keshavapower.in`; add redirect URL `https://shop.keshavapower.in/auth/callback`
    (and your test address while testing, e.g. `https://main.xxxx.amplifyapp.com/auth/callback`).
 4. Authentication → Email: keep “Confirm email” on. For more than a few sign-ups a day, set up custom SMTP (the built-in sender is rate-limited).
@@ -87,8 +87,8 @@ After that, staff can give other users admin access from Admin → Customers →
   `scripts/pricelists/polycab_2026_12.py`, run it, and run the new SQL.
 - **ABB, Siemens, Legrand, Bonfiglioli and Finolex (ready):** about 20,750 items from the combined price list
   (`data/pricelists/combined_price_list_all_brands.csv`). Run migration `0003_catalogue_numbers.sql` first, then either
-  `npm run load:prices` on your computer (uses `.env.local`; the easy way) or run the five files
-  `supabase/data/combined_2026_12_part01.sql` … `part05.sql` in the SQL editor, in order.
+  `npm run load:prices` on your computer (uses `.env.local`; the easy way) or run the six files
+  `supabase/data/combined_2026_12_part01.sql` … `part06.sql` in the SQL editor, in order.
   ABB, Siemens, Legrand and Bonfiglioli items become 94 product lines (for example “Siemens SENTRON 3VA MCCBs”), each with
   its catalogue numbers, descriptions and standard packs in a searchable table on the product page; searching a catalogue
   number opens the right line. Finolex goes into the existing cable products next to Polycab, plus two new products

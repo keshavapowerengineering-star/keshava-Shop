@@ -2,7 +2,8 @@
 import { itemId } from "@/lib/item-id";
 import { brandImage } from "@/lib/brand-images";
 import Link from "next/link";
-import { createContext, useContext, useEffect, useState } from "react";
+import { Fragment, createContext, useContext, useEffect, useMemo, useState } from "react";
+import { facetsFor, filterOptions, groupBySection } from "@/lib/option-facets";
 import { loadQuote, saveQuote, quoteKey } from "@/lib/quote-list";
 import { effective, lowest, withGst, type Effective, type PRow } from "@/lib/price-pick";
 
@@ -116,7 +117,7 @@ async function postCart(body: { product_id: string; option: string; brand: strin
   }
 }
 
-export type OptionInfo = Record<string, { d?: string; k?: string; n?: string }>;
+export type OptionInfo = Record<string, { d?: string; k?: string; n?: string; g?: string }>;   // g: the price list's section
 
 /** Product page: size chips + details (left/middle) and the buy box (right). Products whose options are brand
  *  catalogue numbers (`info`) also get a searchable table of every catalogue number under the buy box. */
@@ -183,6 +184,19 @@ export function ProductBuy({ id, catId, hasPhoto, name, cat, sub, unit, options,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Quick filters (efficiency, poles, kW, curve, cores, size …) for long lists, worked out from the options themselves
+  const facets = useMemo(() => facetsFor(options, info), [options, info]);
+  const [chosen, setChosen] = useState<Record<string, string>>({});
+  const shownOpts = useMemo(() => filterOptions(options, facets, chosen), [options, facets, chosen]);
+  const filtering = shownOpts.length !== options.length;
+  function narrow(key: string, value: string) {
+    const next = { ...chosen, [key]: value };
+    if (!value) delete next[key];
+    setChosen(next);
+    const left = filterOptions(options, facets, next);
+    if (left.length && !left.includes(opt)) { setOpt(left.find((o) => effective(mine[id], list[id], o, brand)) || left[0]); setMsg(""); }
+  }
+
   function choose(o: string) {
     setOpt(o); setMsg("");
     document.getElementById("buy")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -204,11 +218,32 @@ export function ProductBuy({ id, catId, hasPhoto, name, cat, sub, unit, options,
             <div className="chips" role="group" aria-label="Brand">{brands.map((b) => <button key={b} type="button" className="chip" aria-pressed={b === brand} onClick={() => { setBrand(b); setMsg(""); }}>{b}</button>)}</div></>}
           {options.length > 0 && options.length <= 16 && <><h4>{optLabel}</h4>
             <div className="chips" role="group" aria-label={optLabel}>{options.map((o) => <button key={o} type="button" className="chip" aria-pressed={o === opt} onClick={() => { setOpt(o); setMsg(""); }}>{o}</button>)}</div></>}
-          {options.length > 16 && <><h4><label htmlFor="optsel">{optLabel} ({options.length} available)</label></h4>
+          {options.length > 16 && <>
+            {facets.length > 0 && <div className="facets" role="group" aria-label={`Narrow down the ${options.length} ${optLabel.toLowerCase()}s`}>
+              {facets.map((f) => <div className="facet" key={f.key}>
+                <span className="fl" id={`fl-${f.key}`}>{f.label}</span>
+                {f.values.length <= 6 && f.key !== "range"
+                  ? <div className="fchips" role="group" aria-labelledby={`fl-${f.key}`}>
+                      <button type="button" className="fchip" aria-pressed={!chosen[f.key]} onClick={() => narrow(f.key, "")}>All</button>
+                      {f.values.map((v) => <button key={v} type="button" className="fchip" aria-pressed={chosen[f.key] === v} onClick={() => narrow(f.key, chosen[f.key] === v ? "" : v)}>{v}</button>)}
+                    </div>
+                  : <select className="fsel" aria-labelledby={`fl-${f.key}`} value={chosen[f.key] || ""} onChange={(e) => narrow(f.key, e.target.value)}>
+                      <option value="">All</option>
+                      {f.values.map((v) => <option key={v} value={v}>{v}</option>)}
+                    </select>}
+              </div>)}
+              {filtering && <p className="fcount">{shownOpts.length ? <>{shownOpts.length} of {options.length} match</> : <>Nothing matches all of these</>} · <button type="button" className="linkbtn" onClick={() => setChosen({})}>Clear filters</button></p>}
+            </div>}
+            <h4><label htmlFor="optsel">{optLabel} ({filtering ? `${shownOpts.length} of ${options.length}` : `${options.length} available`})</label></h4>
             <select id="optsel" className="optsel" value={opt} onChange={(e) => { setOpt(e.target.value); setMsg(""); }}>
-              {options.map((o) => { const x = effective(mine[id], list[id], o, brand); const d = info?.[o]?.d; return <option key={o} value={o}>{o}{d ? ` · ${d.slice(0, 50)}` : ""}{x ? ` — ${fmtINR(withGst(x.p, gst))}` : ""}</option>; })}
+              {!shownOpts.includes(opt) && <option value={opt}>{opt}</option>}
+              {(() => {
+                const line = (o: string) => { const x = effective(mine[id], list[id], o, brand); const d = info?.[o]?.d; return <option key={o} value={o}>{o}{d ? ` · ${d.slice(0, 50)}` : ""}{x ? ` — ${fmtINR(withGst(x.p, gst))}` : ""}</option>; };
+                const groups = groupBySection(shownOpts, info);
+                return groups.length > 1 || groups[0]?.name ? groups.map((g) => <optgroup key={g.name || "-"} label={g.name || "Other"}>{g.options.map(line)}</optgroup>) : shownOpts.map(line);
+              })()}
             </select>
-            {catNos && <p className="optnote">{info?.[opt]?.d || "No description in the price list."}{info?.[opt]?.k ? ` · Std pack ${info[opt].k}` : ""}{info?.[opt]?.n ? ` · ${info[opt].n}` : ""}{" "}<a href="#catnos">See all {options.length} →</a></p>}</>}
+            {catNos && <p className="optnote">{info?.[opt]?.d || "No description in the price list."}{info?.[opt]?.k ? ` · Std pack ${info[opt].k}` : ""}{info?.[opt]?.n ? ` · ${info[opt].n}` : ""}{" "}<a href="#catnos">{filtering ? `See the ${shownOpts.length} matching` : `See all ${options.length}`} →</a></p>}</>}
           <a className="btn" href={wa}>Ask on WhatsApp</a>
           <div className="feats">
             <div><Glyph k="gst" />GST invoice, claim input credit</div>
@@ -245,13 +280,13 @@ export function ProductBuy({ id, catId, hasPhoto, name, cat, sub, unit, options,
         <p className="pp-msg" role="status">{msg}</p>
       </aside>
     </div>
-    {catNos && <CatalogueTable id={id} catId={catId} options={options} info={info!} brand={brand} gst={gst} unit={unit} picked={opt} onPick={choose} />}
+    {catNos && <CatalogueTable id={id} catId={catId} options={shownOpts} total={options.length} info={info!} brand={brand} gst={gst} unit={unit} picked={opt} onPick={choose} />}
   </>);
 }
 
 /** Every catalogue number of a product line, searchable, with its price; "Choose" puts it in the buy box. */
-function CatalogueTable({ id, catId, options, info, brand, gst, unit, picked, onPick }: {
-  id: string; catId: string; options: string[]; info: OptionInfo; brand: string; gst: number; unit: string; picked: string; onPick: (o: string) => void;
+function CatalogueTable({ id, catId, options, total, info, brand, gst, unit, picked, onPick }: {
+  id: string; catId: string; options: string[]; total: number; info: OptionInfo; brand: string; gst: number; unit: string; picked: string; onPick: (o: string) => void;
 }) {
   const { state, list, mine } = useContext(Ctx);
   const [q, setQ] = useState("");
@@ -266,30 +301,33 @@ function CatalogueTable({ id, catId, options, info, brand, gst, unit, picked, on
   }, []);
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   const priced = (o: string) => !!(state !== "loading" && effective(mine[id], list[id], o, brand));
-  // price-list order, with the numbers that have a price first
-  const rows = options.filter((o) => { const h = `${o} ${itemId(id, o, brand, catId)} ${info[o]?.d || ""}`.toLowerCase(); return words.every((w) => h.includes(w)); })
-    .map((o, i) => ({ o, i, p: priced(o) })).sort((a, b) => Number(b.p) - Number(a.p) || a.i - b.i).map((x) => x.o);
+  // grouped under the price list's sections, in the list's order; within a section, numbers with a price first
+  const hits = options.filter((o) => { const h = `${o} ${itemId(id, o, brand, catId)} ${info[o]?.d || ""} ${info[o]?.g || ""}`.toLowerCase(); return words.every((w) => h.includes(w)); });
+  const rows = groupBySection(hits, info).flatMap((g) => g.options.map((o, i) => ({ o, i, p: priced(o) })).sort((a, b) => Number(b.p) - Number(a.p) || a.i - b.i).map((x) => x.o));
   const shown = all ? rows : rows.slice(0, 100);
+  const sectioned = groupBySection(rows, info).some((g) => g.name);
   return (
     <section className="catnos" id="catnos" aria-labelledby="catnos-h">
       <div className="catnos-bar">
-        <h2 id="catnos-h">All catalogue numbers <small>({options.length})</small></h2>
+        <h2 id="catnos-h">{options.length === total ? "All catalogue numbers" : "Matching catalogue numbers"} <small>({options.length === total ? total : `${options.length} of ${total}`})</small></h2>
         <label className="vh" htmlFor="catq">Search catalogue numbers</label>
         <input id="catq" type="search" placeholder="Search by catalogue no., Keshava ID or words…" value={q} onChange={(e) => { setQ(e.target.value); setAll(false); }} />
       </div>
       <p className="note">Descriptions are as printed in the {brand || "brand"} price list. Please check the catalogue number against the {brand || "brand"} catalogue; we confirm it in the order or quote.</p>
       <div className="tablewrap"><table className="cattable">
         <thead><tr><th scope="col">Catalogue no.</th><th scope="col">Keshava ID</th><th scope="col">Description</th><th scope="col">Std pack</th><th scope="col" className="num">Price per {unit} (incl GST)</th><th scope="col"><span className="vh">Choose</span></th></tr></thead>
-        <tbody>{shown.map((o) => {
+        <tbody>{shown.map((o, k) => {
           const e = state === "loading" ? null : effective(mine[id], list[id], o, brand);
-          return <tr key={o} className={o === picked ? "on" : ""}>
+          const head = sectioned && (k === 0 || (info[shown[k - 1]]?.g || "") !== (info[o]?.g || ""))
+            ? <tr className="grp"><th colSpan={6} scope="colgroup">{info[o]?.g || "Other"}</th></tr> : null;
+          return <Fragment key={o}>{head}<tr className={o === picked ? "on" : ""}>
             <td className="cn">{o}</td><td className="kidc">{itemId(id, o, brand, catId)}</td><td>{info[o]?.d || ""}{info[o]?.n ? <small className="dim"> ({info[o].n})</small> : null}</td><td>{info[o]?.k || ""}</td>
             <td className="num">{state === "loading" ? "" : e ? <>{fmtINR(withGst(e.p, gst))}{e.mine && <em className="mine"> Your price</em>}</> : <span className="dim">On request</span>}</td>
             <td><button type="button" className="btn sm" aria-label={`Choose ${o}`} onClick={() => onPick(o)}>{o === picked ? "Chosen ✓" : "Choose"}</button></td>
-          </tr>;
+          </tr></Fragment>;
         })}</tbody>
       </table></div>
-      {!rows.length && <p>No catalogue number matches “{q}”. <button type="button" className="linkbtn" onClick={() => setQ("")}>Show all</button></p>}
+      {!rows.length && <p>No catalogue number matches{q ? ` “${q}”` : " these filters"}.{q && <> <button type="button" className="linkbtn" onClick={() => setQ("")}>Clear the search</button></>}</p>}
       {!all && rows.length > shown.length && <p><button type="button" className="btn" onClick={() => setAll(true)}>Show all {rows.length}</button></p>}
     </section>
   );

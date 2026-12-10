@@ -281,6 +281,32 @@ for r in rows:
         v = re.sub(r"\s*for 2 hrs|\s*-\s*", lambda m: "" if "hrs" in m.group(0) else " ", v[-1]).strip() if v else ""
         r["cat"] = f"{r['cat']} · {v}" if v else r["cat"]
 
+# The price list's own section of each row, shown as a group heading on the product page ("g" in option_info).
+# A heading that is only page noise ("Electrification products price list 201") takes the section of the row
+# before it in the same price list.
+NOISE = re.compile(r"(Electrification products )?price list( \d+)?|Selection (&|and) ordering data|Features and Benefits"
+                   r"|\bApplications?:.*$|\bRange:.*$|\bStandards?:.*$|\bNEW!\s*|\bn$", re.I)
+def section_name(g):
+    s = re.split(r"\s*[•#^]\s*", clean(g))[0]
+    s = re.sub(r"\s+", " ", NOISE.sub(" ", s)).strip(" -–:,.")
+    w = s.split(" ")
+    for n in range(len(w) // 2, 1, -1):              # "Fibre Optic Fibre Optic" -> "Fibre Optic"
+        if w[:n] == w[n:2 * n]: w = w[:n] + w[2 * n:]; break
+    s = " ".join(w)
+    for long, short in ((r"Energy Efficient\s*", ""), (r"Totally Enclosed Fan Cooled \(TEFC\)", "TEFC"),
+                        (r"Squirrel Cage Induction Motors", "motors"), (r"Molded case circuit breaker", "MCCB")):
+        s = re.sub(long, short, s, flags=re.I).strip()
+    if len(re.findall(r"[A-Za-z]", s)) < 4: return ""
+    if len(s) <= 72: return s[:1].upper() + s[1:]
+    tail = re.search(r"\s(\([^()]{1,24}\))$", s)                  # keep "(IE3)" and the like when shortening
+    head = s[:72 - (len(tail.group(1)) + 2 if tail else 0)].rsplit(" ", 1)[0] + "…"
+    return (head + (" " + tail.group(1) if tail else ""))[:1].upper() + (head + (" " + tail.group(1) if tail else ""))[1:]
+last = {}
+for r in rows:
+    k, sec = (r["brand"], r["list"]), section_name(r["group"])
+    if sec: last[k] = sec
+    r["section"] = sec or last.get(k, "")
+
 # same catalogue number twice: one row when the prices agree; "price on request" when they do not
 by = collections.defaultdict(list)
 for r in rows: by[(r["brand"], r["cat"].upper())].append(r)
@@ -343,7 +369,7 @@ for r in uniq:
     note = []
     if ".." in opt: note.append("replace .. with the coil-voltage / variant code")
     if r["price"] is None and not r.get("note"): note.append("price on request")
-    info[pid][opt] = {k: v for k, v in dict(d=detail(r["group"], r["desc"]), k=r["pack"], n="; ".join(note)).items() if v}
+    info[pid][opt] = {k: v for k, v in dict(d=detail(r["group"], r["desc"]), k=r["pack"], n="; ".join(note), g=r["section"]).items() if v}
     if r["price"] is not None:
         s, lp = unit_price(r)
         prices.append((pid, opt, b, s, lp))

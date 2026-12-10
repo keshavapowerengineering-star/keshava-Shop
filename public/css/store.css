@@ -693,3 +693,18 @@ form.inline input{padding:9px 10px;background:var(--bg2);border:1px solid var(--
 .row-photo .mini-ic{width:72px;height:72px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:#fff}
 .health th{width:230px;text-align:left}.health td:nth-child(2){width:70px}
 pre.errmsg{white-space:pre-wrap;font-size:.78rem;margin:0;max-height:160px;overflow:auto}
+
+/* Quick filters for long lists of catalogue numbers (efficiency, poles, kW, curve, cores, size …) */
+.facets{display:grid;gap:10px;margin:4px 0 14px;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.facet{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:10px}
+.facet .fl{font-size:.82rem;font-weight:600;color:var(--muted)}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchip{border:1px solid var(--line2);background:#fff;color:var(--text);border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.fchip:hover{border-color:var(--blue)}
+.fchip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.fsel{border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--text);font:inherit;font-size:.9rem;padding:7px 10px;max-width:100%}
+.fsel:focus{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-l);outline:none}
+.fcount{margin:2px 0 0;font-size:.85rem;color:var(--muted)}
+.cattable tr.grp th{background:var(--teal-l);color:var(--blue-d);text-align:left;font-size:.82rem;font-weight:700;letter-spacing:.01em;text-transform:none;padding:9px 12px;border-top:1px solid var(--blue-m)}
+@media (max-width:520px){.facet{grid-template-columns:1fr;gap:6px}}
+@media (max-width:760px){.cattable tr.grp{display:block;padding:8px 0 4px;border-bottom:0}.cattable tr.grp th{display:block;border-radius:8px}}
