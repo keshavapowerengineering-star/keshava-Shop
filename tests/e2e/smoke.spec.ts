@@ -1,6 +1,9 @@
 import { test, expect } from "@playwright/test";
 
 // The pages a visitor uses most. They must load without errors, with or without the database.
+// With a database the shop hides products that have no price; without one (no prices) it shows them all.
+const withDb = !!process.env.NEXT_PUBLIC_SUPABASE_URL;
+
 test.beforeEach(async ({ page }) => {
   page.on("pageerror", (e) => { throw e; });
 });
@@ -20,11 +23,12 @@ test("category page lists products and filters by sub-category", async ({ page }
   await page.locator(".filters .opts a", { hasText: "MCCBs & accessories" }).click();
   await expect(page).toHaveURL(/sub=mccb/);
   expect(await cards.count()).toBeLessThan(all);
-  await expect(cards.first()).toContainText("MCCB");
-  await expect(page.locator("article.pc", { hasText: "Moulded case circuit breaker (MCCB)" })).toHaveCount(0);   // no price: hidden
+  await expect(cards.first()).toContainText(withDb ? "MCCB" : "Moulded case circuit breaker");
+  if (withDb) await expect(page.locator("article.pc", { hasText: "Moulded case circuit breaker (MCCB)" })).toHaveCount(0);   // no price: hidden
 });
 
 test("products without a price are hidden", async ({ page }) => {
+  test.skip(!withDb, "needs the price lists in a database");
   expect((await page.goto("/p/mcb"))?.status()).toBe(404);          // any-brand MCB: no price list entry
   await page.goto("/search?q=helmet");
   await expect(page.locator("article.pc")).toHaveCount(0);
