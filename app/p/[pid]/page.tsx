@@ -38,7 +38,7 @@ export default async function ProductPage({ params }: Props) {
   const attrs = (
     <div className="attrs"><h4>Key Attributes:</h4><table><tbody>{p.specs.slice(0, 5).map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></div>
   );
-  const pic = <div className="pd-pic"><ProductPic p={p} eager /><small>{p.image_path
+  const pic = <div className="pd-pic"><ProductPic p={p} brand="" eager /><small>{p.image_path
     ? <>{p.image_credit || "Product photo"}. Shown for reference; the exact catalogue number is confirmed in the quote or order.</>
     : "Illustration. Make and model are confirmed in the quote or order."}</small></div>;
   return (
@@ -46,7 +46,7 @@ export default async function ProductPage({ params }: Props) {
       <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><Link href={`/${c.id}`}>{c.name}</Link><span>›</span><Link href={`/${c.id}?sub=${s.id}`}>{s.name}</Link><span>›</span><b>{p.name}</b></nav>
       <div className="wrap" style={{ paddingTop: 14, paddingBottom: 40 }}>
         <PriceProvider ids={[p.id]} cards={rel.map((x) => x.id)}>
-          <ProductBuy id={p.id} catId={p.category_id} name={p.name} cat={c.name} sub={s.name} unit={p.unit} options={p.options} brands={p.brands || []} gst={Number(p.gst_rate)} pic={pic} attrs={attrs} wa={wa} info={catNos ? info : undefined} />
+          <ProductBuy id={p.id} catId={p.category_id} hasPhoto={!!p.image_path} name={p.name} cat={c.name} sub={s.name} unit={p.unit} options={p.options} brands={p.brands || []} gst={Number(p.gst_rate)} pic={pic} attrs={attrs} wa={wa} info={catNos ? info : undefined} />
           <Tabs tabs={[
             { label: "Product Specifications", body: <table className="spec"><tbody>{p.specs.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}<tr><th scope="row">Unit</th><td>Per {p.unit}</td></tr>{p.brands?.length > 0 && <tr><th scope="row">Brands</th><td>{p.brands.join(", ")}</td></tr>}{p.hsn && <tr><th scope="row">HSN / SAC</th><td>{p.hsn}</td></tr>}<tr><th scope="row">GST</th><td>{Number(p.gst_rate)}%</td></tr></tbody></table> },
             { label: "Product Details", body: <><p>{p.short}</p>{p.options.length > 0 && (catNos

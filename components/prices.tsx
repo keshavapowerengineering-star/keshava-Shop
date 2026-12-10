@@ -1,5 +1,6 @@
 "use client";
 import { itemId } from "@/lib/item-id";
+import { brandImage } from "@/lib/brand-images";
 import Link from "next/link";
 import { createContext, useContext, useEffect, useState } from "react";
 import { loadQuote, saveQuote, quoteKey } from "@/lib/quote-list";
@@ -112,8 +113,8 @@ export type OptionInfo = Record<string, { d?: string; k?: string; n?: string }>;
 
 /** Product page: size chips + details (left/middle) and the buy box (right). Products whose options are brand
  *  catalogue numbers (`info`) also get a searchable table of every catalogue number under the buy box. */
-export function ProductBuy({ id, catId, name, cat, sub, unit, options, brands, gst, pic, attrs, wa, info }: {
-  id: string; catId: string; name: string; cat: string; sub: string; unit: string; options: string[]; brands: string[]; gst: number;
+export function ProductBuy({ id, catId, hasPhoto, name, cat, sub, unit, options, brands, gst, pic, attrs, wa, info }: {
+  id: string; catId: string; hasPhoto?: boolean; name: string; cat: string; sub: string; unit: string; options: string[]; brands: string[]; gst: number;
   pic: React.ReactNode; attrs: React.ReactNode; wa: string; info?: OptionInfo;
 }) {
   const { state, list, mine } = useContext(Ctx);
@@ -183,7 +184,11 @@ export function ProductBuy({ id, catId, name, cat, sub, unit, options, brands, g
   return (<>
     <div className="pd">
       <div className="pd-main">
-        {pic}
+        {(() => {   // no photo of its own: the brand's image while that brand is chosen
+          const b = hasPhoto ? undefined : brandImage(brand);
+          // eslint-disable-next-line @next/next/no-img-element
+          return b ? <div className="pd-pic"><img className="photo brandpic" src={b.src} alt={`${name}: ${b.alt}`} loading="eager" /><small>{brand} brand image. The exact catalogue number is confirmed in the quote or order.</small></div> : pic;
+        })()}
         <div className="pd-info">
           <span className="lab">{brand || sub}</span>
           <h1>{name}{opt ? ` - ${opt}` : ""}</h1>

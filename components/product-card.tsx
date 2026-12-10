@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Product } from "@/lib/types";
 import { CardAction, PriceTag } from "./prices";
 import { imageUrl } from "@/lib/images";
+import { brandImage } from "@/lib/brand-images";
 
 export function Icon({ svg, className = "pic" }: { svg: string; className?: string }) {
   return <svg className={className} viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: svg }} />;
@@ -10,11 +11,13 @@ export function Icon({ svg, className = "pic" }: { svg: string; className?: stri
 /** Product code shown like a SKU, e.g. KIS-MCCB */
 export const sku = (id: string) => "KIS-" + id.toUpperCase();
 
-/** The product's photo if it has one, else its line drawing. */
-export function ProductPic({ p, className = "pic", eager }: { p: Pick<Product, "name" | "icon_svg" | "image_path">; className?: string; eager?: boolean }) {
+/** The product's photo if it has one, else the image of its (first) brand if there is one, else its line drawing. */
+export function ProductPic({ p, className = "pic", eager, brand }: { p: Pick<Product, "name" | "icon_svg" | "image_path"> & { brands?: string[] }; className?: string; eager?: boolean; brand?: string }) {
   const src = imageUrl(p.image_path);
+  const b = src ? undefined : brandImage(brand ?? p.brands?.[0]);
   // eslint-disable-next-line @next/next/no-img-element
-  return src ? <img className={className + " photo"} src={src} alt={p.name} loading={eager ? "eager" : "lazy"} decoding="async" /> : <Icon svg={p.icon_svg} className={className} />;
+  if (src || b) return <img className={className + " photo" + (b ? " brandpic" : "")} src={src || b!.src} alt={src ? p.name : `${p.name}: ${b!.alt}`} loading={eager ? "eager" : "lazy"} decoding="async" />;
+  return <Icon svg={p.icon_svg} className={className} />;
 }
 
 export function ProductCard({ p, sub, cat, href = `/p/${p.id}` }: { p: Product; sub: string; cat: string; href?: string }) {

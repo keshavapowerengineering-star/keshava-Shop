@@ -586,3 +586,9 @@ body>main+.ftr{margin-top:40px}
 .kid{margin:-6px 0 12px;font-size:.88rem;color:var(--muted)}
 .kid b{font-family:var(--mono);font-size:.9rem;letter-spacing:.02em;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:2px 7px;user-select:all}
 .cattable td.kidc{font-family:var(--mono);font-size:.8rem;white-space:nowrap;color:var(--muted);user-select:all}
+
+/* Brand images (authorised): square brand pictures fill the picture box */
+img.brandpic{object-fit:cover;border-radius:10px}
+.pc-pic{overflow:hidden}
+.pc-pic img.brandpic{padding:0;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 30%}
+.tile .ti img.brandpic{object-fit:cover}
