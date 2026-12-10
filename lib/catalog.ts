@@ -45,13 +45,19 @@ async function loadFromDb(): Promise<Catalog> {
 export { searchProducts } from "./search";
 
 /** Description, standard pack and note of each catalogue number of a product ({} for ordinary products).
- *  Kept out of getCatalog so the cached catalogue stays small; cached per product. */
-export const getOptionInfo = unstable_cache(async (pid: string): Promise<Record<string, { d?: string; k?: string; n?: string }>> => {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return {};
+ *  Kept out of getCatalog so the cached catalogue stays small; cached per product. A failed read is not cached,
+ *  so a short database hiccup does not hide the catalogue-number table for five minutes. */
+const optionInfoCached = unstable_cache(async (pid: string): Promise<Record<string, { d?: string; k?: string; n?: string }>> => {
   const { data, error } = await publicClient().from("products").select("option_info").eq("id", pid).maybeSingle();
-  if (error) { console.error("option_info:", error.message); return {}; }   // e.g. migration 0003 not run yet
+  if (error) throw new Error(error.message);   // e.g. migration 0003 not run yet
   return (data?.option_info as Record<string, { d?: string; k?: string; n?: string }>) || {};
 }, ["option-info"], { revalidate: 300, tags: ["catalog"] });
+
+export async function getOptionInfo(pid: string): Promise<Record<string, { d?: string; k?: string; n?: string }>> {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return {};
+  try { return await optionInfoCached(pid); }
+  catch (e) { console.error("option_info:", (e as Error).message); return {}; }
+}
 
 /** The options of a product that a search matched (for catalogue numbers: "3VA2116" -> the 3VA lines' entries). */
 export function optionHits(p: Product, q: string): string[] {

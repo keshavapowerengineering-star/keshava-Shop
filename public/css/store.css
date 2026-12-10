@@ -302,11 +302,11 @@ main{min-height:60vh}
 .linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit}
 @media (max-width:700px){
   .catnos{padding:14px}
-  .cattable thead,.cattable td:nth-child(3){display:none}
+  .cattable thead,.cattable td:nth-child(4){display:none}
   .cattable tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}
   .cattable td{border:0;padding:1px 2px}
-  .cattable td:nth-child(4){order:2}.cattable td:nth-child(2){order:3;grid-column:1/-1;font-size:.85rem;color:var(--muted)}
-  .cattable td:nth-child(5){order:4;grid-column:1/-1}.cattable td:nth-child(5) .btn{width:100%}
+  .cattable td:nth-child(5){order:2}.cattable td:nth-child(2){order:3;grid-column:1/-1}.cattable td:nth-child(3){order:4;grid-column:1/-1;font-size:.85rem;color:var(--muted)}
+  .cattable td:nth-child(6){order:5;grid-column:1/-1}.cattable td:nth-child(6) .btn{width:100%}
 }
 
 /* Product photos (where a product has one; otherwise the line drawing shows) */
@@ -581,3 +581,8 @@ body>main+.ftr{margin-top:40px}
 @media (max-width:760px){:root{--hdr:0px}}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.pc:hover,.tile:hover,.bnr:hover{transform:none}}
+
+/* Keshava item IDs */
+.kid{margin:-6px 0 12px;font-size:.88rem;color:var(--muted)}
+.kid b{font-family:var(--mono);font-size:.9rem;letter-spacing:.02em;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:2px 7px;user-select:all}
+.cattable td.kidc{font-family:var(--mono);font-size:.8rem;white-space:nowrap;color:var(--muted);user-select:all}

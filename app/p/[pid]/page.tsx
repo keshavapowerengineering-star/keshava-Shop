@@ -46,7 +46,7 @@ export default async function ProductPage({ params }: Props) {
       <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><Link href={`/${c.id}`}>{c.name}</Link><span>›</span><Link href={`/${c.id}?sub=${s.id}`}>{s.name}</Link><span>›</span><b>{p.name}</b></nav>
       <div className="wrap" style={{ paddingTop: 14, paddingBottom: 40 }}>
         <PriceProvider ids={[p.id]} cards={rel.map((x) => x.id)}>
-          <ProductBuy id={p.id} name={p.name} cat={c.name} sub={s.name} unit={p.unit} options={p.options} brands={p.brands || []} gst={Number(p.gst_rate)} pic={pic} attrs={attrs} wa={wa} info={catNos ? info : undefined} />
+          <ProductBuy id={p.id} catId={p.category_id} name={p.name} cat={c.name} sub={s.name} unit={p.unit} options={p.options} brands={p.brands || []} gst={Number(p.gst_rate)} pic={pic} attrs={attrs} wa={wa} info={catNos ? info : undefined} />
           <Tabs tabs={[
             { label: "Product Specifications", body: <table className="spec"><tbody>{p.specs.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}<tr><th scope="row">Unit</th><td>Per {p.unit}</td></tr>{p.brands?.length > 0 && <tr><th scope="row">Brands</th><td>{p.brands.join(", ")}</td></tr>}{p.hsn && <tr><th scope="row">HSN / SAC</th><td>{p.hsn}</td></tr>}<tr><th scope="row">GST</th><td>{Number(p.gst_rate)}%</td></tr></tbody></table> },
             { label: "Product Details", body: <><p>{p.short}</p>{p.options.length > 0 && (catNos

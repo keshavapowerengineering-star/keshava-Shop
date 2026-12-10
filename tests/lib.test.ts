@@ -150,3 +150,21 @@ test("search: trade words, plurals and the any-brand product first", async () =>
   assert.deepEqual(searchProducts(ps, "olr").map((p) => p.id), ["olr"]);
   assert.deepEqual(searchProducts(ps, "rccbs").map((p) => p.id), ["rccb", "abb-rccb"]);
 });
+
+test("Keshava item IDs: 16 characters, unique across the catalogue, same in TypeScript and Python", async () => {
+  const { itemId, ITEM_ID_RE } = await import("../lib/item-id");
+  const { execFileSync } = await import("node:child_process");
+  const cat = (await import("../data/catalog-backup.json", { with: { type: "json" } })).default as unknown as { products: { id: string; category_id: string; options: string[]; brands?: string[] }[] };
+  const seen = new Map<string, string>(), sample: string[][] = [];
+  for (const p of cat.products) for (const o of p.options.length ? p.options : [""]) for (const b of p.brands?.length ? p.brands : [""]) {
+    const id = itemId(p.id, o, b, p.category_id), key = `${p.id}|${o}|${b}`;
+    assert.equal(id.length, 16, id); assert.match(id, ITEM_ID_RE);
+    assert.ok(!seen.has(id), `${id} is given to both ${seen.get(id)} and ${key}`);
+    seen.set(id, key);
+    if (sample.length < 400 && seen.size % 50 === 1) sample.push([p.id, o, b, p.category_id]);
+  }
+  assert.ok(seen.size > 20000);
+  const py = execFileSync("python3", ["-I", "scripts/item_id.py"], { input: sample.map((r) => r.join("\t")).join("\n") + "\n", encoding: "utf8" }).trim().split("\n");
+  assert.deepEqual(py, sample.map(([p, o, b, c]) => itemId(p, o, b, c)));
+  assert.equal(itemId("abb-mcb", "1SFA611605R1100", "ABB", "circuit-protection").slice(0, 9), "KIS-ABCP-");
+});

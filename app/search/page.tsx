@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { itemId, ITEM_ID_RE } from "@/lib/item-id";
 import type { Metadata } from "next";
 import { getCatalog } from "@/lib/shop";
 import { optionHits, searchProducts } from "@/lib/catalog";
@@ -12,6 +14,12 @@ type Props = { searchParams: Promise<{ q?: string }> };
 export default async function Search({ searchParams }: Props) {
   const q = ((await searchParams).q || "").slice(0, 100);
   const { categories, subcategories, products } = await getCatalog();
+  // A Keshava item ID (KIS-ABCP-7K3QF2X): open that product with that catalogue number / size and brand chosen.
+  const kid = q.trim().toUpperCase();
+  if (ITEM_ID_RE.test(kid)) {
+    for (const p of products) for (const o of p.options.length ? p.options : [""]) for (const b of p.brands?.length ? p.brands : [""])
+      if (itemId(p.id, o, b, p.category_id) === kid) redirect(`/p/${p.id}?find=${kid}`);
+  }
   const res = searchProducts(products, q, {
     sub: Object.fromEntries(subcategories.map((s) => [s.id, s.name])), cat: Object.fromEntries(categories.map((c) => [c.id, c.name])) });
   // sub-categories that the search names ("mccb", "surge protection", "house wire"), offered as shortcuts

@@ -1,10 +1,11 @@
 "use client";
+import { itemId } from "@/lib/item-id";
 import Link from "next/link";
 import { createContext, useContext, useEffect, useState } from "react";
 import { loadQuote, saveQuote, quoteKey } from "@/lib/quote-list";
 import { effective, lowest, withGst, type Effective, type PRow } from "@/lib/price-pick";
 
-type PriceState = "loading" | "anon" | "nocompany" | "pending" | "approved" | "suspended";
+type PriceState = "loading" | "unknown" | "anon" | "nocompany" | "pending" | "approved" | "suspended";   // unknown: the price check failed
 type Map = Record<string, PRow[]>;
 type Lo = Record<string, Effective & { varies: boolean }>;
 type Ctx = { state: PriceState; list: Map; mine: Map; lo: Lo };
@@ -21,8 +22,10 @@ export function PriceProvider({ ids = [], cards = [], children }: { ids?: string
   useEffect(() => {
     let live = true;
     fetch(`/api/prices?${key}`, { cache: "no-store" })
-      .then((r) => r.json()).then((j) => live && setV({ state: j.state, list: j.list || {}, mine: j.mine || {}, lo: j.lo || {} }))
-      .catch(() => live && setV({ state: "anon", list: {}, mine: {}, lo: {} }));
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then((j) => live && setV({ state: j.state || "unknown", list: j.list || {}, mine: j.mine || {}, lo: j.lo || {} }))
+      // Do not assume "logged out" when the check fails: the cart itself then says what is needed.
+      .catch(() => live && setV({ state: "unknown", list: {}, mine: {}, lo: {} }));
     return () => { live = false; };
   }, [key]);
   return <Ctx.Provider value={v}>{children}</Ctx.Provider>;
@@ -87,18 +90,30 @@ export function CardAction({ id, name, cat, unit, options, brands }: { id: strin
   if (state === "anon") return <Link className="btn" href={`/login?next=/p/${id}`}>Add To Cart</Link>;
   if (state === "nocompany") return <Link className="btn" href="/account/company">Add To Cart</Link>;
   return <button type="button" className="btn" onClick={async () => {
-    const r = await fetch("/api/cart", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ product_id: id, option: "", brand: brands[0] || "", qty: 1, mode: "add" }) });
-    if (r.ok) { setMsg("Added ✓"); window.dispatchEvent(new CustomEvent("kp-cart")); setTimeout(() => setMsg(""), 2000); }
-    else setMsg((await r.json().catch(() => ({}))).error || "Could not add");
+    const res = await postCart({ product_id: id, option: "", brand: brands[0] || "", qty: 1, mode: "add" });
+    if (res.ok) { setMsg("Added ✓"); window.dispatchEvent(new CustomEvent("kp-cart")); setTimeout(() => setMsg(""), 2000); }
+    else if (res.status === 401) window.location.href = `/login?next=/p/${id}`;
+    else setMsg(res.error);
   }}>{msg || "Add To Cart"}</button>;
+}
+
+/** POST /api/cart; never throws, always ends with a message to show. */
+async function postCart(body: { product_id: string; option: string; brand: string; qty: number; mode: string }): Promise<{ ok: boolean; status: number; error: string }> {
+  try {
+    const r = await fetch("/api/cart", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({})) as { error?: string };
+    return { ok: r.ok, status: r.status, error: j.error || (r.ok ? "" : `Could not add to cart (error ${r.status}). Please try again, or add it to your quote list.`) };
+  } catch {
+    return { ok: false, status: 0, error: "Could not reach the shop. Please check your internet connection and try again." };
+  }
 }
 
 export type OptionInfo = Record<string, { d?: string; k?: string; n?: string }>;
 
 /** Product page: size chips + details (left/middle) and the buy box (right). Products whose options are brand
  *  catalogue numbers (`info`) also get a searchable table of every catalogue number under the buy box. */
-export function ProductBuy({ id, name, cat, sub, unit, options, brands, gst, pic, attrs, wa, info }: {
-  id: string; name: string; cat: string; sub: string; unit: string; options: string[]; brands: string[]; gst: number;
+export function ProductBuy({ id, catId, name, cat, sub, unit, options, brands, gst, pic, attrs, wa, info }: {
+  id: string; catId: string; name: string; cat: string; sub: string; unit: string; options: string[]; brands: string[]; gst: number;
   pic: React.ReactNode; attrs: React.ReactNode; wa: string; info?: OptionInfo;
 }) {
   const { state, list, mine } = useContext(Ctx);
@@ -113,12 +128,13 @@ export function ProductBuy({ id, name, cat, sub, unit, options, brands, gst, pic
     setMoved(true);
     const find = (new URLSearchParams(window.location.search).get("find") || "").toLowerCase();
     if (find && options.some((o) => o.toLowerCase() === find)) return;          // came from search with an exact number
+    if (find.startsWith("kis-") && options.some((o) => (brands.length ? brands : [""]).some((b) => itemId(id, o, b, catId).toLowerCase() === find))) return;   // or with a Keshava item ID
     if (!find && effective(mine[id], list[id], opt, brand)) return;
     const words = find.split(/\s+/).filter(Boolean);
     const fits = (o: string) => words.every((w) => `${o} ${info?.[o]?.d || ""}`.toLowerCase().includes(w));
     const first = options.find((o) => fits(o) && effective(mine[id], list[id], o, brand)) || options.find((o) => effective(mine[id], list[id], o, brand));
     if (first) setOpt(first);
-  }, [catNos, moved, state, mine, list, id, opt, brand, options, info]);
+  }, [catNos, moved, state, mine, list, id, opt, brand, options, info, brands, catId]);
   const [qty, setQty] = useState(1);
   const [msg, setMsg] = useState<React.ReactNode>("");
   const [busy, setBusy] = useState(false);
@@ -127,26 +143,37 @@ export function ProductBuy({ id, name, cat, sub, unit, options, brands, gst, pic
   const price = e?.p ?? null;
   const ok = Number.isFinite(qty) && qty > 0;
 
+  const here = `/p/${id}`;
+  const needLogin = <><b>Please log in to buy online.</b> <Link href={`/login?next=${encodeURIComponent(here)}`}>Log in</Link> or <Link href={`/signup?next=${encodeURIComponent(here)}`}>open a business account</Link>. You can also add it to your quote list without logging in.</>;
   async function addCart() {
     if (!ok) { setMsg("Please enter a quantity."); return; }
-    if (state === "anon") { window.location.href = `/login?next=/p/${id}`; return; }
+    if (state === "anon") { setMsg(needLogin); return; }
     if (state === "nocompany") { setMsg(<>Please <Link href="/account/company">add your company</Link> first, for the GST invoice.</>); return; }
     setBusy(true); setMsg("");
-    const r = await fetch("/api/cart", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ product_id: id, option: opt, brand, qty, mode: "add" }) });
-    const j = await r.json().catch(() => ({}));
+    const res = await postCart({ product_id: id, option: opt, brand, qty, mode: "add" });
     setBusy(false);
-    if (!r.ok) { setMsg(j.error || "Could not add to cart."); return; }
+    if (res.status === 401) { setMsg(needLogin); return; }
+    if (!res.ok) { setMsg(res.error); return; }
     window.dispatchEvent(new CustomEvent("kp-cart"));
-    setMsg(<>Added to your cart. <Link href="/cart">Go to cart →</Link></>);
+    setMsg(<>Added {qty} {unit} to your cart. <Link href="/cart">Go to cart →</Link></>);
   }
   function addQuote() {
     const d = info?.[opt]?.d;
-    const item = { n: brand ? `${name} (${brand})` : name, c: cat, u: unit, q: ok ? String(qty) : "", id, o: opt ? (d ? `${opt} (${d.slice(0, 60)})` : opt) : undefined };
+    const kid = itemId(id, opt, brand, catId);
+    const item = { n: brand ? `${name} (${brand})` : name, c: cat, u: unit, q: ok ? String(qty) : "", id, o: `${opt ? (d ? `${opt} (${d.slice(0, 60)})` : opt) + " · " : ""}${kid}` };
     const l = loadQuote().slice(); const i = l.findIndex((x) => quoteKey(x) === quoteKey(item));
     if (i > -1) l[i] = item; else l.push(item);
     saveQuote(l);
     setMsg(<>Added to your quote list. <Link href="/quote">Open quote list →</Link></>);
   }
+
+  useEffect(() => {   // arriving from a search for a Keshava item ID: pick that size and brand
+    const f = (new URLSearchParams(window.location.search).get("find") || "").toUpperCase();
+    if (!f.startsWith("KIS-")) return;
+    for (const o of options.length ? options : [""]) for (const b of brands.length ? brands : [""])
+      if (itemId(id, o, b, catId) === f) { setOpt(o); setBrand(b); return; }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function choose(o: string) {
     setOpt(o); setMsg("");
@@ -182,6 +209,7 @@ export function ProductBuy({ id, name, cat, sub, unit, options, brands, gst, pic
       </div>
       <aside className="buybox" id="buy" aria-label="Buy">
         <div className="row"><span>Delivery: <b>Odisha &amp; all India</b></span><Link href="/quote">Bulk quote</Link></div>
+        <p className="kid">Keshava item ID: <b>{itemId(id, opt, brand, catId)}</b></p>
         <p className="b">Unit: per {unit}{[opt, brand].filter(Boolean).length ? ` · ${[opt, brand].filter(Boolean).join(" · ")}` : ""}</p>
         <label className="vh" htmlFor="qty">Quantity</label>
         <p style={{ margin: 0 }}>Select Quantity</p>
@@ -205,13 +233,13 @@ export function ProductBuy({ id, name, cat, sub, unit, options, brands, gst, pic
         <p className="pp-msg" role="status">{msg}</p>
       </aside>
     </div>
-    {catNos && <CatalogueTable id={id} options={options} info={info!} brand={brand} gst={gst} unit={unit} picked={opt} onPick={choose} />}
+    {catNos && <CatalogueTable id={id} catId={catId} options={options} info={info!} brand={brand} gst={gst} unit={unit} picked={opt} onPick={choose} />}
   </>);
 }
 
 /** Every catalogue number of a product line, searchable, with its price; "Choose" puts it in the buy box. */
-function CatalogueTable({ id, options, info, brand, gst, unit, picked, onPick }: {
-  id: string; options: string[]; info: OptionInfo; brand: string; gst: number; unit: string; picked: string; onPick: (o: string) => void;
+function CatalogueTable({ id, catId, options, info, brand, gst, unit, picked, onPick }: {
+  id: string; catId: string; options: string[]; info: OptionInfo; brand: string; gst: number; unit: string; picked: string; onPick: (o: string) => void;
 }) {
   const { state, list, mine } = useContext(Ctx);
   const [q, setQ] = useState("");
@@ -220,14 +248,14 @@ function CatalogueTable({ id, options, info, brand, gst, unit, picked, onPick }:
     const f = new URLSearchParams(window.location.search).get("find");
     if (!f) return;
     setQ(f);
-    const exact = options.find((o) => o.toLowerCase() === f.toLowerCase());
+    const exact = options.find((o) => o.toLowerCase() === f.toLowerCase() || itemId(id, o, brand, catId) === f.toUpperCase());
     if (exact) onPick(exact);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   const priced = (o: string) => !!(state !== "loading" && effective(mine[id], list[id], o, brand));
   // price-list order, with the numbers that have a price first
-  const rows = options.filter((o) => { const h = `${o} ${info[o]?.d || ""}`.toLowerCase(); return words.every((w) => h.includes(w)); })
+  const rows = options.filter((o) => { const h = `${o} ${itemId(id, o, brand, catId)} ${info[o]?.d || ""}`.toLowerCase(); return words.every((w) => h.includes(w)); })
     .map((o, i) => ({ o, i, p: priced(o) })).sort((a, b) => Number(b.p) - Number(a.p) || a.i - b.i).map((x) => x.o);
   const shown = all ? rows : rows.slice(0, 100);
   return (
@@ -235,15 +263,15 @@ function CatalogueTable({ id, options, info, brand, gst, unit, picked, onPick }:
       <div className="catnos-bar">
         <h2 id="catnos-h">All catalogue numbers <small>({options.length})</small></h2>
         <label className="vh" htmlFor="catq">Search catalogue numbers</label>
-        <input id="catq" type="search" placeholder="Search by catalogue no., rating or words…" value={q} onChange={(e) => { setQ(e.target.value); setAll(false); }} />
+        <input id="catq" type="search" placeholder="Search by catalogue no., Keshava ID or words…" value={q} onChange={(e) => { setQ(e.target.value); setAll(false); }} />
       </div>
       <p className="note">Descriptions are as printed in the {brand || "brand"} price list. Please check the catalogue number against the {brand || "brand"} catalogue; we confirm it in the order or quote.</p>
       <div className="tablewrap"><table className="cattable">
-        <thead><tr><th scope="col">Catalogue no.</th><th scope="col">Description</th><th scope="col">Std pack</th><th scope="col" className="num">Price per {unit} (incl GST)</th><th scope="col"><span className="vh">Choose</span></th></tr></thead>
+        <thead><tr><th scope="col">Catalogue no.</th><th scope="col">Keshava ID</th><th scope="col">Description</th><th scope="col">Std pack</th><th scope="col" className="num">Price per {unit} (incl GST)</th><th scope="col"><span className="vh">Choose</span></th></tr></thead>
         <tbody>{shown.map((o) => {
           const e = state === "loading" ? null : effective(mine[id], list[id], o, brand);
           return <tr key={o} className={o === picked ? "on" : ""}>
-            <td className="cn">{o}</td><td>{info[o]?.d || ""}{info[o]?.n ? <small className="dim"> ({info[o].n})</small> : null}</td><td>{info[o]?.k || ""}</td>
+            <td className="cn">{o}</td><td className="kidc">{itemId(id, o, brand, catId)}</td><td>{info[o]?.d || ""}{info[o]?.n ? <small className="dim"> ({info[o].n})</small> : null}</td><td>{info[o]?.k || ""}</td>
             <td className="num">{state === "loading" ? "" : e ? <>{fmtINR(withGst(e.p, gst))}{e.mine && <em className="mine"> Your price</em>}</> : <span className="dim">On request</span>}</td>
             <td><button type="button" className="btn sm" aria-label={`Choose ${o}`} onClick={() => onPick(o)}>{o === picked ? "Chosen ✓" : "Choose"}</button></td>
           </tr>;
