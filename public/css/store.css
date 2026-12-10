@@ -598,3 +598,7 @@ img.brandpic{object-fit:cover;border-radius:10px}
 .tile .ti.art svg,.cat-group .tile .ti.art svg{width:100%;height:100%;stroke-width:initial}
 .cat-group .tile .ti.art{width:104px;height:104px}
 @media (max-width:520px){.cat-group .tile .ti.art{width:92px;height:92px}}
+
+/* Brand logos (authorised): shown whole on white, with space around */
+img.brandpic.brandlogo,.pc-pic img.brandpic.brandlogo{object-fit:contain;background:#fff;padding:14%}
+.pd-pic img.brandpic.brandlogo{padding:18%}

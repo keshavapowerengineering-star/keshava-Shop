@@ -16,7 +16,7 @@ export function ProductPic({ p, className = "pic", eager, brand }: { p: Pick<Pro
   const src = imageUrl(p.image_path);
   const b = src ? undefined : brandImage(brand ?? p.brands?.[0]);
   // eslint-disable-next-line @next/next/no-img-element
-  if (src || b) return <img className={className + " photo" + (b ? " brandpic" : "")} src={src || b!.src} alt={src ? p.name : `${p.name}: ${b!.alt}`} loading={eager ? "eager" : "lazy"} decoding="async" />;
+  if (src || b) return <img className={className + " photo" + (b ? " brandpic" + (b.logo ? " brandlogo" : "") : "")} src={src || b!.src} alt={src ? p.name : `${p.name}: ${b!.alt}`} loading={eager ? "eager" : "lazy"} decoding="async" />;
   return <Icon svg={p.icon_svg} className={className} />;
 }
 

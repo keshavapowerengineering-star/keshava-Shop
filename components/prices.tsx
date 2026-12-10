@@ -194,7 +194,7 @@ export function ProductBuy({ id, catId, hasPhoto, name, cat, sub, unit, options,
         {(() => {   // no photo of its own: the brand's image while that brand is chosen
           const b = hasPhoto ? undefined : brandImage(brand);
           // eslint-disable-next-line @next/next/no-img-element
-          return b ? <div className="pd-pic"><img className="photo brandpic" src={b.src} alt={`${name}: ${b.alt}`} loading="eager" /><small>{brand} brand image. The exact catalogue number is confirmed in the quote or order.</small></div> : pic;
+          return b ? <div className="pd-pic"><img className={"photo brandpic" + (b.logo ? " brandlogo" : "")} src={b.src} alt={`${name}: ${b.alt}`} loading="eager" /><small>{brand} brand image. The exact catalogue number is confirmed in the quote or order.</small></div> : pic;
         })()}
         <div className="pd-info">
           <span className="lab">{brand || sub}</span>
