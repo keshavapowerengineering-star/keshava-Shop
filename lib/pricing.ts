@@ -1,6 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
-import { getCatalog } from "./catalog";
+import { getFullCatalog } from "./catalog";
 import { adminClient } from "./supabase/server";
 import { selectAll } from "./supabase/all";
 import { effective, lowest, type Effective, type PRow } from "./price-pick";
@@ -60,7 +60,7 @@ export function lowestFor(m: { list: PriceMap; mine: PriceMap }, products: Pick<
 
 /** Lowest public list price of every product, cached for 5 minutes (and refreshed when admin changes prices). */
 export const listLowest = unstable_cache(async (): Promise<Lowest> => {
-  const [list, { products }] = await Promise.all([listPrices(), getCatalog()]);
+  const [list, { products }] = await Promise.all([listPrices(), getFullCatalog()]);
   return lowestFor({ list, mine: {} }, products);
 }, ["list-lowest"], { revalidate: 300, tags: ["prices", "catalog"] });
 
@@ -75,6 +75,6 @@ export async function cardPrices(company: Company | null, ids: string[]): Promis
   const mine = await companyPrices(company.id, ids);
   const own = Object.keys(mine).filter((id) => want.has(id));
   if (!own.length) return out;
-  const [list, { products }] = await Promise.all([listPrices(own), getCatalog()]);
+  const [list, { products }] = await Promise.all([listPrices(own), getFullCatalog()]);
   return { ...out, ...lowestFor({ list, mine }, products.filter((p) => own.includes(p.id))) };
 }

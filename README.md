@@ -176,3 +176,10 @@ From now on, the admin area is the place to edit products.
 - E-invoice IRN generation is manual (field provided). E-way bills are made outside the shop.
 - Emails to customers (order confirmed, quote sent) need an email provider; staff alerts are already supported via Resend.
 - Terms of sale page is a draft for your lawyer.
+
+## Products without a price are hidden (December 2026)
+
+The shop shows only products that have at least one public list price (`lib/shop.ts`). Products without one
+stay in the database and in Admin; give one a price in Admin → Prices and it appears within five minutes,
+with its sub-category and category. If no prices are loaded at all, the shop shows every product rather
+than an empty page.

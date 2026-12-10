@@ -20,7 +20,15 @@ test("category page lists products and filters by sub-category", async ({ page }
   await page.locator(".filters .opts a", { hasText: "MCCBs & accessories" }).click();
   await expect(page).toHaveURL(/sub=mccb/);
   expect(await cards.count()).toBeLessThan(all);
-  await expect(cards.first()).toContainText("Moulded case circuit breaker");   // the any-brand product leads
+  await expect(cards.first()).toContainText("MCCB");
+  await expect(page.locator("article.pc", { hasText: "Moulded case circuit breaker (MCCB)" })).toHaveCount(0);   // no price: hidden
+});
+
+test("products without a price are hidden", async ({ page }) => {
+  expect((await page.goto("/p/mcb"))?.status()).toBe(404);          // any-brand MCB: no price list entry
+  await page.goto("/search?q=helmet");
+  await expect(page.locator("article.pc")).toHaveCount(0);
+  expect((await page.goto("/p/abb-mcb"))?.status()).toBe(200);      // brand line with prices
 });
 
 test("old category addresses redirect to the new structure", async ({ page }) => {

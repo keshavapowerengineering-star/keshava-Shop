@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SELLER, siteUrl, siteEmail } from "@/lib/config";
 import { CategoriesMenu, HeaderIcons, LoginButton } from "@/components/chrome";
 import { I } from "@/components/icons";
-import { getCatalog } from "@/lib/catalog";
+import { getCatalog } from "@/lib/shop";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),

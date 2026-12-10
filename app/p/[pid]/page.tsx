@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
-import { getCatalog, getOptionInfo } from "@/lib/catalog";
+import { getCatalog } from "@/lib/shop";
+import { getOptionInfo } from "@/lib/catalog";
 import { RETIRED_PRODUCT } from "@/lib/catalogue-redirects";
 import { SELLER } from "@/lib/config";
 import { ProductCard, ProductPic } from "@/components/product-card";

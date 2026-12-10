@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getCatalog } from "@/lib/catalog";
+import { getCatalog } from "@/lib/shop";
 import { siteUrl } from "@/lib/config";
 
 export const revalidate = 3600;

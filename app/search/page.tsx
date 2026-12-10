@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getCatalog, optionHits, searchProducts } from "@/lib/catalog";
+import { getCatalog } from "@/lib/shop";
+import { optionHits, searchProducts } from "@/lib/catalog";
 import { SELLER } from "@/lib/config";
 import { ProductCard } from "@/components/product-card";
 import { PriceProvider } from "@/components/prices";

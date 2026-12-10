@@ -22,8 +22,9 @@ export function bundledCatalog(): Catalog {
   };
 }
 
-/** Whole public catalogue (about 90 rows), cached for 5 minutes and refreshed when admin edits products. */
-export const getCatalog = unstable_cache(async (): Promise<Catalog> => {
+/** Whole catalogue of active products, priced or not, cached for 5 minutes and refreshed when admin edits products.
+ *  The shop's pages use getCatalog from lib/shop.ts instead, which leaves out products with no price. */
+export const getFullCatalog = unstable_cache(async (): Promise<Catalog> => {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return bundledCatalog();
   try { return await loadFromDb(); }
   catch (e) { console.error("Catalogue from database failed, using bundled copy:", (e as Error).message); return bundledCatalog(); }

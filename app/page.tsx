@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getCatalog } from "@/lib/catalog";
+import { getCatalog } from "@/lib/shop";
 import { SELLER } from "@/lib/config";
 import { ProductCard, ProductPic } from "@/components/product-card";
 import { PriceProvider } from "@/components/prices";

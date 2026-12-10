@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { OLD_CATEGORY, OLD_SUB } from "@/lib/catalogue-redirects";
 import type { Metadata } from "next";
-import { getCatalog } from "@/lib/catalog";
+import { getCatalog } from "@/lib/shop";
 import { ProductCard } from "@/components/product-card";
 import { PriceProvider } from "@/components/prices";
 import { I } from "@/components/icons";
