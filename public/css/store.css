@@ -6,7 +6,7 @@
   --text:#0F172A; --muted:#475569; --dim:#64748B; --line:#E7ECF2; --line2:#D5DDE7; --bg:#F7F9FB; --bg2:#F1F5F9; --panel:#FFFFFF; --panel2:#F1F5F9;
   --ok:#15803D; --amber:#B45309; --indigo:#0E7490; --sky:#0E7490; --red:#DC2626;
   --sans:'Plus Jakarta Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --pad:clamp(16px,3.6vw,56px); --wrap:1400px; --r:16px; --r-s:10px;
+  --pad:clamp(14px,2.2vw,40px); --wrap:100%; --hdr:150px; --r:16px; --r-s:10px;
   --sh1:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.06);
   --sh2:0 10px 30px -8px rgba(15,23,42,.14),0 2px 6px rgba(15,23,42,.05);
 }
@@ -508,4 +508,76 @@ img.photo{background:transparent}
 .ftr .logo img{background:#fff;border-radius:12px;padding:4px}
 html{scroll-padding-top:140px}
 @media (max-width:760px){.hdr{position:relative}html{scroll-padding-top:0}.cat-btn{padding:8px 14px 8px 10px}}
+/* =====================================================================
+   Full screen (Dec 2026): every page uses the whole width and height of the window.
+   Catalogue pages grow to as many columns as fit; forms and reading text keep a comfortable width.
+   ===================================================================== */
+html,body{min-height:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body>main{flex:1 0 auto;width:100%}
+.ftr{margin-top:auto}
+body>main+.ftr{margin-top:40px}
+.wrap,.sec,.crumbs:not(.flat),.ftr .g,.ftr .fb{max-width:none}
+.narrow .sec{max-width:780px}
+.sec-head,.prose p{max-width:80ch}
+
+/* header across the full width */
+.hdr-1,.hdr-2{gap:clamp(12px,2vw,32px)}
+.search{max-width:none}
+.catmenu{left:var(--pad)}
+
+/* home */
+.banners{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.bnr{min-height:clamp(200px,22vh,300px)}
+.cat-groups{display:grid;gap:22px}
+.cat-groups .cat-group{margin:0}
+@media (min-width:1800px){.cat-groups{grid-template-columns:1fr 1fr;align-items:start}.cat-groups .cat-group{margin:0;height:100%}}
+.cat-group .tiles{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+.usp{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+
+/* product grids: as many columns as fit */
+.pgrid,.pgrid.two,.results .pgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.pgrid.list,.results .pgrid.list{grid-template-columns:1fr}
+@media (min-width:2200px){.pgrid,.results .pgrid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}}
+
+/* category page: catalogue header, sticky filters */
+.cat-hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px;background:linear-gradient(120deg,#0B3B4A 0%,#0E5C70 55%,#0E7490 100%);color:#fff;border-radius:22px;padding:clamp(20px,2.4vw,34px) clamp(20px,2.6vw,40px);margin:0 0 22px;box-shadow:var(--sh2);position:relative;overflow:hidden}
+.cat-hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+.cat-hero .ch-text{max-width:70ch;position:relative;z-index:1}
+.cat-hero .lab{color:#9DE3F0}
+.cat-hero h1{color:#fff;margin:6px 0 6px;font-size:clamp(1.6rem,2.4vw,2.4rem)}
+.cat-hero p{color:rgba(255,255,255,.82);margin:0}
+.subchips{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1;flex:1 1 420px;justify-content:flex-end}
+.subchips .chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-size:.86rem;padding:7px 14px}
+.subchips .chip:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5)}
+.subchips .chip.on{background:#fff;color:var(--blue-d);border-color:#fff;font-weight:600}
+.listing{gap:clamp(16px,1.6vw,28px)}
+.listing>*{min-width:0}
+@media (max-width:1000px){.listing{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1001px){.listing{grid-template-columns:clamp(260px,18vw,320px) minmax(0,1fr)}}
+@media (min-width:1001px){
+  .filters{position:sticky;top:calc(var(--hdr) + 16px);max-height:calc(100vh - var(--hdr) - 32px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
+.results{padding:clamp(18px,1.8vw,28px)}
+@media (max-width:760px){.subchips{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin:0;padding:2px 0 4px;scrollbar-width:none;max-width:100%}.subchips .chip{white-space:nowrap}}
+
+/* product page: wide picture and details, sticky buy box */
+.pd{gap:clamp(16px,1.6vw,28px)}
+@media (min-width:1101px){.pd{grid-template-columns:minmax(0,1fr) clamp(320px,24vw,400px)}}
+@media (min-width:761px){.pd-main{grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr)}}
+@media (min-width:761px){.pd-pic{min-height:clamp(360px,52vh,620px)}}
+@media (min-width:1101px){.buybox{position:sticky;top:calc(var(--hdr) + 16px)}}
+.feats{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))}
+.related .pgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+
+/* quote, cart, account: wide tables, readable forms */
+@media (min-width:901px){.cgrid{grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr)}}
+.two-col{max-width:1600px}
+
+/* footer across the full width */
+.ftr .g{grid-template-columns:minmax(260px,1.4fr) repeat(3,minmax(180px,1fr))}
+@media (max-width:860px){.ftr .g{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.ftr .g{grid-template-columns:1fr}}
+@media (max-width:760px){:root{--hdr:0px}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.pc:hover,.tile:hover,.bnr:hover{transform:none}}

@@ -24,7 +24,7 @@ export default async function Home() {
         </div>
 
         <h2 className="h-sec" id="categories">Explore Categories</h2>
-        {categories.map((c) => {
+        <div className="cat-groups">{categories.map((c) => {
           const subs = subcategories.filter((s) => s.category_id === c.id && products.some((p) => p.subcategory_id === s.id));
           if (!subs.length) return null;
           return <section key={c.id} className="cat-group" aria-labelledby={`cg-${c.id}`}>
@@ -35,7 +35,7 @@ export default async function Home() {
               return <Link key={s.id} className="tile" href={`/${c.id}?sub=${s.id}`}><span className="ti"><ProductPic p={first} className="tpic" /></span>{s.name}</Link>;
             })}</div>
           </section>;
-        })}
+        })}</div>
 
         <div className="usp">
           <div>{I.gst}<b>GST invoice</b><span>Claim input credit on every order</span></div>

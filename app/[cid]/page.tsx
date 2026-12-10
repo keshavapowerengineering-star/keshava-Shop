@@ -56,7 +56,14 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   return (
     <main id="main">
       <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span>{sub ? <><Link href={`/${c.id}`}>{c.name}</Link><span>›</span><b>{sub.name}</b></> : <b>{c.name}</b>}</nav>
-      <div className="wrap" style={{ paddingTop: 14, paddingBottom: 40 }}>
+      <div className="wrap" style={{ paddingTop: 10, paddingBottom: 40 }}>
+        <header className="cat-hero">
+          <div className="ch-text"><span className="lab">{all.length} product line{all.length === 1 ? "" : "s"}</span><h1>{sub ? sub.name : c.name}</h1><p>{(sub && sub.description) || c.blurb}</p></div>
+          <nav className="subchips" aria-label="Sub-categories">
+            <Link className={sub ? "chip" : "chip on"} href={`/${c.id}`}>All</Link>
+            {subs.map((s) => <Link key={s.id} className={sub?.id === s.id ? "chip on" : "chip"} href={`/${c.id}?sub=${s.id}`}>{s.name}</Link>)}
+          </nav>
+        </header>
         <div className="listing">
           <aside className="filters" aria-label="Filters"><h2>Filters</h2>
             <details open><summary>Sub Categories</summary><div className="opts">
