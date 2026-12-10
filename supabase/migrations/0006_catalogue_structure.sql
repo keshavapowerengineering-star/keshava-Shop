@@ -285,3 +285,6 @@ delete from subcategories s where s.id not in ('mcb-rccb', 'distribution-boards'
 delete from categories c where c.id not in ('circuit-protection', 'motor-control', 'cables', 'cable-management', 'wiring-devices', 'metering-power-quality', 'lighting', 'motors-pumps', 'fire', 'safety') and not exists (select 1 from subcategories s where s.category_id = c.id) and not exists (select 1 from products p where p.category_id = c.id);
 
 commit;
+
+-- Tell the Supabase API (PostgREST) to re-read the tables now, so the new columns work straight away.
+notify pgrst, 'reload schema';

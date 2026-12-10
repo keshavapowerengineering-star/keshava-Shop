@@ -9,3 +9,6 @@ alter table products add column if not exists image_credit text not null default
 insert into storage.buckets (id, name, public, file_size_limit)
 values ('product-images', 'product-images', true, 2097152)
 on conflict (id) do update set public = true, file_size_limit = 2097152;
+
+-- Tell the Supabase API (PostgREST) to re-read the tables now, so the new columns work straight away.
+notify pgrst, 'reload schema';

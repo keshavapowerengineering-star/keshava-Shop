@@ -90,3 +90,12 @@ expected until those are set up.
 | Prices show "Price on request" everywhere | `npm run load:prices` (online) or `npx supabase db reset` (on this Mac) |
 | Sign-up email never arrives | Online: turn Confirm email off (3A). On this Mac: emails are at http://127.0.0.1:54324 |
 | Anything else | Copy the error text (never your keys) and send it to Claude |
+
+## Check all the data in the database
+
+```
+npm run check:db
+```
+
+Read-only: it changes nothing. It checks the tables, categories, products, prices, customers, orders,
+storage and the errors the shop logged in the last 7 days, then lists what to fix.

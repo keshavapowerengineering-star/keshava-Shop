@@ -19,7 +19,7 @@ const chunks = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) 
 const say = (s) => process.stdout.write(s);
 
 { const { error } = await db.from("products").select("option_info").limit(1);
-  if (error) fail("Checking migration 0003 (run supabase/migrations/0003_catalogue_numbers.sql in the SQL editor first)", error); }
+  if (error) fail("Checking migration 0003. Run supabase/migrations/0003_catalogue_numbers.sql in the SQL editor of the project in .env.local. If you already did, run  notify pgrst, 'reload schema';  there, wait 10 seconds and try again", error); }
 
 say(`Loading ${file}\n`);
 if (data.categories?.length) {

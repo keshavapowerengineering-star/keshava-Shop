@@ -31,3 +31,6 @@ alter table cart_items add constraint cart_items_user_product_option_brand_key u
 
 alter table order_items add column if not exists brand text not null default '';
 alter table quote_items add column if not exists brand text not null default '';
+
+-- Tell the Supabase API (PostgREST) to re-read the tables now, so the new columns work straight away.
+notify pgrst, 'reload schema';

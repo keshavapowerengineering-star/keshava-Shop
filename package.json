@@ -13,7 +13,8 @@
     "load:images": "node --env-file=.env.local scripts/load-images.mjs",
     "backup:catalog": "node --env-file=.env.local scripts/backup-catalog.mjs",
     "test:e2e": "playwright test",
-    "setup": "node scripts/setup-local.mjs"
+    "setup": "node scripts/setup-local.mjs",
+    "check:db": "node --env-file=.env.local scripts/check-db.mjs"
   },
   "engines": {
     "node": ">=20"

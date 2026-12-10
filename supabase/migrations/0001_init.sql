@@ -389,3 +389,6 @@ grant all on all tables in schema public to service_role;
 grant usage, select on all sequences in schema public to service_role;
 grant execute on function my_company(), my_company_approved(), is_staff() to anon, authenticated, service_role;
 grant execute on function issue_invoice(uuid, uuid) to service_role;
+
+-- Tell the Supabase API (PostgREST) to re-read the tables now, so the new columns work straight away.
+notify pgrst, 'reload schema';

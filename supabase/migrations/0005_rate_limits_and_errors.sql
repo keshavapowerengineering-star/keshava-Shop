@@ -62,3 +62,6 @@ grant execute on function db_size_bytes() to service_role;
 
 grant all on rate_hits, error_log to service_role;
 grant usage, select on all sequences in schema public to service_role;
+
+-- Tell the Supabase API (PostgREST) to re-read the tables now, so the new columns work straight away.
+notify pgrst, 'reload schema';

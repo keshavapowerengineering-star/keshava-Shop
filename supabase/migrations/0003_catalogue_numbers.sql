@@ -15,3 +15,6 @@ create or replace function list_price_summary() returns json language sql stable
 $$;
 revoke execute on function list_price_summary() from public, anon, authenticated;
 grant execute on function list_price_summary() to service_role;
+
+-- Tell the Supabase API (PostgREST) to re-read the tables now, so the new columns work straight away.
+notify pgrst, 'reload schema';
