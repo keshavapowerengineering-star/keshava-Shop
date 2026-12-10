@@ -12,7 +12,8 @@
     "load:prices": "node --env-file=.env.local scripts/load-prices.mjs",
     "load:images": "node --env-file=.env.local scripts/load-images.mjs",
     "backup:catalog": "node --env-file=.env.local scripts/backup-catalog.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "setup": "node scripts/setup-local.mjs"
   },
   "engines": {
     "node": ">=20"
