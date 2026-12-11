@@ -1,8 +1,17 @@
 "use server";
 import { requireBuyer } from "@/lib/auth";
 import { adminClient } from "@/lib/supabase/server";
-import { cfConfigured, cfCreateOrder, cfEnv, cfOrderIdFor } from "@/lib/cashfree";
+import { headers } from "next/headers";
+import { cfConfigured, cfCreateOrder, cfEnv, cfOrderIdFor, cfReason } from "@/lib/cashfree";
 import { siteUrl } from "@/lib/config";
+
+/** Where Cashfree sends the buyer back: this shop's address, or localhost while testing on a computer. */
+async function origin(): Promise<string> {
+  const h = await headers();
+  const host = (h.get("x-forwarded-host") || h.get("host") || "").toLowerCase();
+  if (/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host)) return `http://${host}`;
+  return siteUrl();
+}
 
 /** Opens (or re-uses) a Cashfree payment session for an unpaid online order of the buyer's company. */
 export async function startPayment(orderId: string): Promise<{ sessionId: string; mode: "sandbox" | "production" } | { error: string }> {
@@ -22,17 +31,18 @@ export async function startPayment(orderId: string): Promise<{ sessionId: string
   const gatewayOrderId = cfOrderIdFor(o.number, (count || 0) + 1);
   const phone = (me.profile.phone || "").replace(/\D/g, "").slice(-10);
   if (phone.length !== 10) return { error: "Please add a 10-digit mobile number to your account first (needed by the payment gateway)." };
+  const site = await origin();
   try {
     const cf = await cfCreateOrder({
       orderId: gatewayOrderId, amount: Number(o.total), customerId: me.company.id.replace(/-/g, ""), phone,
       name: me.profile.full_name || undefined, email: me.email || undefined,
-      returnUrl: `${siteUrl()}/pay/${o.id}/return?cf=${gatewayOrderId}`, notifyUrl: `${siteUrl()}/api/cashfree/webhook`, note: `Keshava order ${o.number}`,
+      returnUrl: `${site}/pay/${o.id}/return?cf=${gatewayOrderId}`, notifyUrl: `${site}/api/cashfree/webhook`, note: `Keshava order ${o.number}`,
     }, crypto.randomUUID());
     if (!cf.payment_session_id) throw new Error("No payment session returned");
     await db.from("payments").insert({ order_id: o.id, env, gateway_order_id: gatewayOrderId, payment_session_id: cf.payment_session_id, amount: o.total, raw: cf });
     return { sessionId: cf.payment_session_id, mode: env };
   } catch (e) {
     console.error(e);
-    return { error: "The payment gateway did not respond. Please try again in a minute, or choose bank transfer." };
+    return { error: cfReason(e) };
   }
 }

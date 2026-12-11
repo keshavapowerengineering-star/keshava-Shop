@@ -31,7 +31,7 @@ export type CfOrder = {
 
 export async function cfCreateOrder(input: {
   orderId: string; amount: number; customerId: string; phone: string; name?: string; email?: string;
-  returnUrl: string; notifyUrl: string; note?: string;
+  returnUrl: string; notifyUrl?: string; note?: string;
 }, idempotencyKey?: string): Promise<CfOrder> {
   const body = {
     order_id: input.orderId,
@@ -43,7 +43,9 @@ export async function cfCreateOrder(input: {
       ...(input.name && input.name.length >= 3 ? { customer_name: input.name.slice(0, 100) } : {}),
       ...(input.email ? { customer_email: input.email.slice(0, 100) } : {}),
     },
-    order_meta: { return_url: input.returnUrl, notify_url: input.notifyUrl },
+    // Cashfree only accepts an https notify_url, so on a computer (http://localhost) it is left out;
+    // the return page still reads the status from Cashfree, so payments work without it.
+    order_meta: { return_url: input.returnUrl, ...(input.notifyUrl?.startsWith("https://") ? { notify_url: input.notifyUrl } : {}) },
     ...(input.note ? { order_note: input.note.slice(0, 200) } : {}),
   };
   const res = await fetch(`${base()}/orders`, {
@@ -53,8 +55,26 @@ export async function cfCreateOrder(input: {
     cache: "no-store",
   });
   const json = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`Cashfree create order failed (${res.status}): ${json?.message || "unknown error"}`);
+  if (!res.ok) throw new CfError(res.status, json?.message || "unknown error", json?.code);
   return json as CfOrder;
+}
+
+export class CfError extends Error {
+  constructor(public status: number, public cfMessage: string, public code?: string) { super(`Cashfree create order failed (${status}): ${cfMessage}`); }
+}
+
+/** A plain-words reason for a failed payment start. Cashfree's own message is shown only in test mode. */
+export function cfReason(e: unknown): string {
+  const test = cfEnv() === "sandbox";
+  if (e instanceof CfError) {
+    if (e.status === 401 || e.status === 403)
+      return test ? "Cashfree did not accept the test keys. Check CASHFREE_CLIENT_ID / CASHFREE_CLIENT_SECRET are the Test (sandbox) keys."
+                  : "The payment gateway is not set up correctly. Please choose bank transfer, or call us.";
+    if (test) return `Cashfree (test mode) refused the payment: ${e.cfMessage}`;
+  }
+  if (e instanceof Error && test && /production key/.test(e.message)) return e.message;
+  if (e instanceof TypeError && test) return "The shop could not reach Cashfree (network). Check the internet connection and try again.";
+  return "The payment gateway did not respond. Please try again in a minute, or choose bank transfer.";
 }
 
 export async function cfGetOrder(orderId: string): Promise<CfOrder> {

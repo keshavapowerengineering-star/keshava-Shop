@@ -174,6 +174,7 @@ Stop with `npx supabase stop`; `npx supabase db reset` starts the data again fro
 | `npm run dev` | Runs the shop on your computer at http://localhost:3000 |
 | `npm run load:all` | Brings the database fully up to date: set-up files, catalogue, every price list |
 | `npm run check:db` | Checks all the data in the database (read-only) and lists what to fix |
+| `npm run check:pay` | Checks the Cashfree keys in `.env.local`; in test mode opens one ₹1 test order (never charged) |
 | `npm run load:prices` | Loads the brand price lists only (needs set-up files 0003 to 0006) |
 | `npm run load:images -- <folder> --allowed` | Uploads product photos named after product codes |
 | `npm run backup:catalog` | Refreshes `data/catalog-backup.json`, shown if the database is down |

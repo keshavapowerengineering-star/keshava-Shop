@@ -188,3 +188,27 @@ test("quick filters for long lists of catalogue numbers", async () => {
   assert.deepEqual(facetsFor(cables).map((x) => x.label), ["Cores / pairs", "Size"]);
   assert.deepEqual(facetsFor(cables.slice(0, 10)), []);
 });
+
+test("payment errors are explained in plain words", async () => {
+  const { CfError, cfReason } = await import("../lib/cashfree");
+  delete process.env.CASHFREE_ENV;
+  assert.match(cfReason(new CfError(401, "authentication Failed")), /test keys/);
+  assert.match(cfReason(new CfError(400, "order_meta.notify_url : url should be https")), /notify_url/);
+  process.env.CASHFREE_ENV = "production";
+  assert.doesNotMatch(cfReason(new CfError(400, "order_meta.notify_url : url should be https")), /notify_url/);
+  delete process.env.CASHFREE_ENV;
+});
+
+test("Cashfree gets no notify_url from a computer (http), and gets one from the live https site", async () => {
+  const { cfCreateOrder } = await import("../lib/cashfree");
+  const sent: Record<string, unknown>[] = [], real = globalThis.fetch;
+  process.env.CASHFREE_CLIENT_ID = "TEST123"; process.env.CASHFREE_CLIENT_SECRET = "cfsk_test";
+  globalThis.fetch = (async (_u: unknown, init: RequestInit) => { sent.push(JSON.parse(String(init.body))); return new Response(JSON.stringify({ order_id: "x", payment_session_id: "s" })); }) as typeof fetch;
+  try {
+    const base = { orderId: "KO-1", amount: 10, customerId: "c", phone: "9999999999" };
+    await cfCreateOrder({ ...base, returnUrl: "http://localhost:3000/pay/1/return", notifyUrl: "http://localhost:3000/api/cashfree/webhook" });
+    await cfCreateOrder({ ...base, returnUrl: "https://shop.keshavapower.in/pay/1/return", notifyUrl: "https://shop.keshavapower.in/api/cashfree/webhook" });
+  } finally { globalThis.fetch = real; delete process.env.CASHFREE_CLIENT_ID; delete process.env.CASHFREE_CLIENT_SECRET; }
+  assert.deepEqual(sent[0].order_meta, { return_url: "http://localhost:3000/pay/1/return" });
+  assert.equal((sent[1].order_meta as { notify_url: string }).notify_url, "https://shop.keshavapower.in/api/cashfree/webhook");
+});
