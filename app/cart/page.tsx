@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { requireBuyer } from "@/lib/auth";
+import { requireBuyer, getMe } from "@/lib/auth";
+import { GuestCartView } from "@/components/guest-cart-view";
 import { adminClient } from "@/lib/supabase/server";
 import { priceFor, pricesFor } from "@/lib/pricing";
 import { cfConfigured, cfEnv } from "@/lib/cashfree";
@@ -14,6 +15,17 @@ export const dynamic = "force-dynamic";
 type Props = { searchParams: Promise<{ reordered?: string; skipped?: string }> };
 
 export default async function Cart({ searchParams }: Props) {
+  // Visitors (not logged in, or no company yet) get the cart kept in their browser; checkout asks them to log in.
+  const who = await getMe().catch(() => null);
+  if (!who || !who.company) return (
+    <main id="main">
+      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>›</span><b>Cart</b></nav>
+      <div className="wrap cart-page">
+        <header className="cart-title"><h1>Your cart</h1><p>{who ? "Add your company to order with a GST invoice." : <>Shopping as a visitor · <Link href="/login?next=%2Fcart">Log in</Link> to check out</>}</p></header>
+        <GuestCartView state={who ? "nocompany" : "anon"} />
+      </div>
+    </main>
+  );
   const me = await requireBuyer("/cart");
   const sp = await searchParams;
   const db = adminClient();

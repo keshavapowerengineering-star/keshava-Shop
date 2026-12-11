@@ -2,21 +2,32 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { loadQuote } from "@/lib/quote-list";
+import { guestCount, mergeGuestCart } from "@/lib/guest-cart";
 import { I } from "./icons";
 
 type MeInfo = { user: { name: string } | null; company: { name: string; status: string } | null; staff: boolean; cart: number };
 
+let mergedOnce = false;   // the browser cart is moved into the account once per page load
+
 function useMe() {
   const [me, setMe] = useState<MeInfo | null>(null);
   const [q, setQ] = useState(0);
+  const [g, setG] = useState(0);
   useEffect(() => {
-    const sync = () => setQ(loadQuote().length);
-    const loadMe = () => fetch("/api/me", { cache: "no-store" }).then((r) => r.json()).then(setMe).catch(() => setMe({ user: null, company: null, staff: false, cart: 0 }));
+    const sync = () => { setQ(loadQuote().length); setG(guestCount()); };
+    const loadMe = () => fetch("/api/me", { cache: "no-store" }).then((r) => r.json()).then(async (m: MeInfo) => {
+      setMe(m); setG(guestCount());
+      // Just logged in with a company: move what was put in the cart before logging in into the account's cart
+      if (!mergedOnce && m.user && m.company && m.company.status !== "suspended" && guestCount() > 0) {
+        mergedOnce = true;
+        if (await mergeGuestCart() > 0 && window.location.pathname === "/cart") window.location.reload();
+      }
+    }).catch(() => setMe({ user: null, company: null, staff: false, cart: 0 }));
     sync(); loadMe();
-    window.addEventListener("kp-rfq", sync); window.addEventListener("storage", sync); window.addEventListener("kp-cart", loadMe);
-    return () => { window.removeEventListener("kp-rfq", sync); window.removeEventListener("storage", sync); window.removeEventListener("kp-cart", loadMe); };
+    window.addEventListener("kp-rfq", sync); window.addEventListener("storage", sync); window.addEventListener("kp-cart", loadMe); window.addEventListener("kp-cart", sync);
+    return () => { window.removeEventListener("kp-rfq", sync); window.removeEventListener("storage", sync); window.removeEventListener("kp-cart", loadMe); window.removeEventListener("kp-cart", sync); };
   }, []);
-  return { me, q };
+  return { me, q, g };
 }
 
 /** "Login / Register" button (or "My account") at the right of the first header row. */
@@ -55,17 +66,16 @@ export function CategoriesMenu({ cats }: { cats: { id: string; name: string; sub
   );
 }
 
-/** Track Order · Quick Order · Cart (approved buyers) or Quote list (everyone else). */
+/** Track Order · Quick Order (the quote list) · Cart. Cart asks visitors to log in; the cart is for approved business accounts. */
 export function HeaderIcons() {
-  const { me, q } = useMe();
+  const { me, q, g } = useMe();
   const buyer = !!me?.user && !!me.company && me.company.status !== "suspended";
+  const n = buyer ? me!.cart : g;
   return (
     <div className="hicons">
       <Link className="hicon" href="/account/orders">{I.track}<span className="l">Track Order</span></Link>
-      <Link className="hicon" href="/quote">{I.bolt}<span className="l">Quick Order</span>{buyer && q > 0 && <b className="cnt">{q}</b>}</Link>
-      {buyer
-        ? <Link className="hicon" href="/cart">{I.cart}<span className="l">Cart</span>{me!.cart > 0 && <b className="cnt">{me!.cart}</b>}</Link>
-        : <Link className="hicon" href="/quote">{I.cart}<span className="l">Quote list</span>{q > 0 && <b className="cnt">{q}</b>}</Link>}
+      <Link className="hicon" href="/quote">{I.bolt}<span className="l">Quick Order</span>{q > 0 && <b className="cnt">{q}</b>}</Link>
+      <Link className="hicon" href="/cart">{I.cart}<span className="l">Cart</span>{n > 0 && <b className="cnt">{n}</b>}</Link>
       {me?.staff && <Link className="hicon" href="/admin">{I.list}<span className="l">Admin</span></Link>}
     </div>
   );

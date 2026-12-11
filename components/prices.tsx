@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Fragment, createContext, useContext, useEffect, useMemo, useState } from "react";
 import { facetsFor, filterOptions, groupBySection } from "@/lib/option-facets";
 import { loadQuote, saveQuote, quoteKey } from "@/lib/quote-list";
+import { addGuest } from "@/lib/guest-cart";
 import { effective, lowest, withGst, type Effective, type PRow } from "@/lib/price-pick";
 
 type PriceState = "loading" | "public" | "unknown" | "anon" | "nocompany" | "pending" | "approved" | "suspended";   // unknown: the price check failed
@@ -89,15 +90,18 @@ export function AddToQuote({ name, cat, unit, id, className = "btn" }: { name: s
 }
 
 /** Button at the foot of a product card. */
-export function CardAction({ id, name, cat, unit, options, brands }: { id: string; name: string; cat: string; unit: string; options: string[]; brands: string[] }) {
+export function CardAction({ id, name, cat, unit, options, brands, gst = 18, catId = "", photo = "", icon = "" }: { id: string; name: string; cat: string; unit: string; options: string[]; brands: string[]; gst?: number; catId?: string; photo?: string; icon?: string }) {
   const { state } = useContext(Ctx);
   const [msg, setMsg] = useState("");
   const lo = useLowest(id, options, brands);
   const priced = state !== "loading" && !!lo;
   if (!priced) return <AddToQuote name={name} cat={cat} unit={unit} id={id} />;
   if (options.length || brands.length > 1) return <Link className="btn" href={`/p/${id}`}>Select options</Link>;
-  if (state === "anon") return <Link className="btn" href={`/login?next=/p/${id}`}>Add To Cart</Link>;
-  if (state === "nocompany") return <Link className="btn" href="/account/company">Add To Cart</Link>;
+  if (state === "anon" || state === "nocompany") return <button type="button" className="btn" onClick={() => {
+    const brand = brands[0] || "", b = photo ? null : brandImage(brand);
+    addGuest({ pid: id, option: "", brand, qty: 1, name, unit, gst, kid: itemId(id, "", brand, catId), pic: photo ? { src: photo } : b ? { src: b.src, logo: b.logo } : null, icon });
+    setMsg("Added ✓"); setTimeout(() => setMsg(""), 2000);
+  }}>{msg || "Add To Cart"}</button>;
   return <button type="button" className="btn" onClick={async () => {
     const res = await postCart({ product_id: id, option: "", brand: brands[0] || "", qty: 1, mode: "add" });
     if (res.ok) { setMsg("Added ✓"); window.dispatchEvent(new CustomEvent("kp-cart")); setTimeout(() => setMsg(""), 2000); }
@@ -121,8 +125,8 @@ export type OptionInfo = Record<string, { d?: string; k?: string; n?: string; g?
 
 /** Product page: size chips + details (left/middle) and the buy box (right). Products whose options are brand
  *  catalogue numbers (`info`) also get a searchable table of every catalogue number under the buy box. */
-export function ProductBuy({ id, catId, hasPhoto, name, cat, sub, unit, options, brands, gst, pic, attrs, wa, info }: {
-  id: string; catId: string; hasPhoto?: boolean; name: string; cat: string; sub: string; unit: string; options: string[]; brands: string[]; gst: number;
+export function ProductBuy({ id, catId, hasPhoto, photo = "", icon = "", name, cat, sub, unit, options, brands, gst, pic, attrs, wa, info }: {
+  id: string; catId: string; hasPhoto?: boolean; photo?: string; icon?: string; name: string; cat: string; sub: string; unit: string; options: string[]; brands: string[]; gst: number;
   pic: React.ReactNode; attrs: React.ReactNode; wa: string; info?: OptionInfo;
 }) {
   const { state, list, mine } = useContext(Ctx);
@@ -152,16 +156,18 @@ export function ProductBuy({ id, catId, hasPhoto, name, cat, sub, unit, options,
   const price = e?.p ?? null;
   const ok = Number.isFinite(qty) && qty > 0;
 
-  const here = `/p/${id}`;
-  const needLogin = <><b>Please log in to buy online.</b> <Link href={`/login?next=${encodeURIComponent(here)}`}>Log in</Link> or <Link href={`/signup?next=${encodeURIComponent(here)}`}>open a business account</Link>. You can also add it to your quote list without logging in.</>;
   async function addCart() {
     if (!ok) { setMsg("Please enter a quantity."); return; }
-    if (state === "anon") { setMsg(needLogin); return; }
-    if (state === "nocompany") { setMsg(<>Please <Link href="/account/company">add your company</Link> first, for the GST invoice.</>); return; }
+    const addLocal = () => {   // visitors: kept in this browser, moved to the account's cart after login
+      const b = photo ? null : brandImage(brand);
+      addGuest({ pid: id, option: opt, brand, qty, name, unit, gst, kid: itemId(id, opt, brand, catId), pic: photo ? { src: photo } : b ? { src: b.src, logo: b.logo } : null, icon });
+      setMsg(<>Added {qty} {unit} to your cart. <Link href="/cart">Go to cart →</Link></>);
+    };
+    if (state === "anon" || state === "nocompany") { addLocal(); return; }
     setBusy(true); setMsg("");
     const res = await postCart({ product_id: id, option: opt, brand, qty, mode: "add" });
     setBusy(false);
-    if (res.status === 401) { setMsg(needLogin); return; }
+    if (res.status === 401) { addLocal(); return; }
     if (!res.ok) { setMsg(res.error); return; }
     window.dispatchEvent(new CustomEvent("kp-cart"));
     setMsg(<>Added {qty} {unit} to your cart. <Link href="/cart">Go to cart →</Link></>);
@@ -270,7 +276,7 @@ export function ProductBuy({ id, catId, hasPhoto, name, cat, sub, unit, options,
               <span className="tot">{fmtINR(e.p)} + {gst}% GST per {unit}{ok && qty !== 1 ? ` · ${fmtINR(withGst(e.p * qty, gst))} incl GST for ${qty} ${unit}` : ""}</span>
               {e.mine && <span className="tot mine">Your company&#8217;s price</span>}</p>
           : <p className="price na">Price on request</p>}
-        {state === "anon" && <p className="lognote"><b>Note:</b> Please <Link href={`/login?next=/p/${id}`}>log in</Link> to view your personalised, account-specific prices.</p>}
+        {state === "anon" && <p className="lognote"><b>Note:</b> You can add to the cart now and <Link href={`/login?next=/p/${id}`}>log in</Link> at checkout. Logging in also shows your account-specific prices.</p>}
         {state === "nocompany" && <p className="lognote"><b>Note:</b> <Link href="/account/company">Add your company</Link> to order and get account-specific prices.</p>}
         {state === "pending" && <p className="lognote"><b>Note:</b> Your company account is awaiting approval; account-specific prices appear once approved.</p>}
         {state === "approved" && price === null && <p className="lognote">Add it to your quote list and we will quote it.</p>}

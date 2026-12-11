@@ -88,3 +88,20 @@ test("security headers are sent", async ({ request }) => {
   expect(r.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
   expect(r.headers()["x-content-type-options"]).toBe("nosniff");
 });
+
+test("visitors can add to the cart without logging in, and log in at checkout", async ({ page }) => {
+  test.skip(!withDb, "needs prices");
+  await page.goto("/p/siemens-3va-mccb");
+  await expect(page.locator(".buybox .price")).toContainText("₹");
+  await page.getByRole("button", { name: /Add to Cart/ }).click();
+  await expect(page.locator(".pp-msg")).toContainText("to your cart");
+  await expect(page.locator(".hicons a", { hasText: "Cart" }).locator(".cnt")).toHaveText("1");
+  await page.goto("/cart");
+  await expect(page.locator(".cart-line")).toHaveCount(1);
+  await expect(page.locator(".cart-line .cl-rate")).toContainText("₹");
+  await page.getByRole("button", { name: "More" }).click();
+  await expect(page.locator(".cart-line input")).toHaveValue("2");
+  await expect(page.getByRole("link", { name: "Log in to check out" }).first()).toHaveAttribute("href", "/login?next=%2Fcart");
+  await page.getByRole("button", { name: "Remove" }).click();
+  await expect(page.getByRole("heading", { name: "Your cart is empty" })).toBeVisible();
+});

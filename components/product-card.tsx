@@ -32,7 +32,7 @@ export function ProductCard({ p, sub, cat, href = `/p/${p.id}` }: { p: Product; 
         {key && <p className="pc-k"><b>{key[0]}:</b> {key[1]}</p>}
         <PriceTag id={p.id} unit={p.unit} gst={Number(p.gst_rate)} options={p.options} brands={p.brands || []} />
       </div>
-      <div className="pc-f"><CardAction id={p.id} name={p.name} cat={cat} unit={p.unit} options={p.options} brands={p.brands || []} /></div>
+      <div className="pc-f"><CardAction id={p.id} name={p.name} cat={cat} unit={p.unit} options={p.options} brands={p.brands || []} gst={Number(p.gst_rate)} catId={p.category_id} photo={imageUrl(p.image_path)} icon={p.icon_svg} /></div>
     </article>
   );
 }
